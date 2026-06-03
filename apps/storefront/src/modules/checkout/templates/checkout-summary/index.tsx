@@ -15,9 +15,13 @@ const CheckoutSummary = ({ cart }: { cart: HttpTypes.StoreCart }) => {
           level="h2"
           className="flex flex-row text-3xl-regular items-baseline"
         >
-          In your Cart
+          Состав заявки
         </Heading>
         <Divider className="my-6" />
+        <div className="mb-6 rounded-[24px] border border-stone-200 bg-stone-50 px-4 py-4 text-sm leading-7 text-stone-700">
+          После оформления менеджер проверит комплектацию, способ доставки,
+          монтаж и свяжется с вами для подтверждения итоговых условий.
+        </div>
         <CartTotals totals={cart} />
         <ItemsPreviewTemplate cart={cart} />
         <div className="my-6">

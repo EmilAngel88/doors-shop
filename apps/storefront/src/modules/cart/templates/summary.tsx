@@ -28,16 +28,26 @@ const Summary = ({ cart }: SummaryProps) => {
   return (
     <div className="flex flex-col gap-y-4">
       <Heading level="h2" className="text-[2rem] leading-[2.75rem]">
-        Summary
+        Заявка на комплектацию
       </Heading>
+      <p className="text-sm leading-7 text-stone-600">
+        На следующем шаге вы оставите контакты и параметры объекта. Менеджер
+        подтвердит размеры, доставку, монтаж и итоговую смету.
+      </p>
       <DiscountCode cart={cart} />
       <Divider />
       <CartTotals totals={cart} />
+      <div className="rounded-[24px] border border-stone-200 bg-stone-50 px-4 py-4 text-sm leading-7 text-stone-700">
+        Предварительная сумма на сайте может уточняться после замера, выбора
+        открывания, доборов, наличников и монтажных работ.
+      </div>
       <LocalizedClientLink
         href={"/checkout?step=" + step}
         data-testid="checkout-button"
       >
-        <Button className="w-full h-10">Go to checkout</Button>
+        <Button className="w-full h-12 rounded-full bg-stone-950 hover:bg-stone-800">
+          Перейти к подтверждению заявки
+        </Button>
       </LocalizedClientLink>
     </div>
   )

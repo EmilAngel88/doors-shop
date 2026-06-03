@@ -7,7 +7,7 @@ import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 export const metadata: Metadata = {
-  title: "Checkout",
+  title: "Подтверждение заявки",
 }
 
 export default async function Checkout() {
@@ -20,11 +20,26 @@ export default async function Checkout() {
   const customer = await retrieveCustomer()
 
   return (
-    <div className="grid grid-cols-1 small:grid-cols-[1fr_416px] content-container gap-x-40 py-12">
+    <div className="content-container py-12">
+      <div className="mb-10 rounded-[28px] border border-stone-200 bg-white p-7 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
+        <p className="text-xs uppercase tracking-[0.24em] text-stone-500">
+          Подтверждение заказа
+        </p>
+        <h1 className="mt-4 font-serif text-4xl text-stone-950">
+          Оформление заявки на двери, комплектующие и монтаж
+        </h1>
+        <p className="mt-4 max-w-3xl text-sm leading-7 text-stone-600">
+          После заполнения контактов и параметров заказа менеджер проверит
+          состав комплектации, уточнит размеры проёма, доставку и монтаж.
+          Оплата и окончательная смета подтверждаются после согласования.
+        </p>
+      </div>
+      <div className="grid grid-cols-1 gap-x-40 small:grid-cols-[1fr_416px]">
       <PaymentWrapper cart={cart}>
         <CheckoutForm cart={cart} customer={customer} />
       </PaymentWrapper>
       <CheckoutSummary cart={cart} />
+      </div>
     </div>
   )
 }

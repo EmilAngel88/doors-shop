@@ -32,7 +32,7 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
             }
           )}
         >
-          Review
+          Финальное подтверждение
         </Heading>
       </div>
       {isOpen && previousStepsCompleted && (
@@ -40,10 +40,10 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
           <div className="flex items-start gap-x-1 w-full mb-6">
             <div className="w-full">
               <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                By clicking the Place Order button, you confirm that you have
-                read, understand and accept our Terms of Use, Terms of Sale and
-                Returns Policy and acknowledge that you have read Medusa
-                Store&apos;s Privacy Policy.
+                Нажимая кнопку подтверждения, вы отправляете заказ на проверку
+                менеджеру. После этого мы уточним размеры, открывание,
+                комплектующие, доставку и монтаж, а затем подтвердим итоговую
+                смету и дальнейшие действия по оплате.
               </Text>
             </div>
           </div>
