@@ -8,6 +8,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import LeadForm from "@modules/site/components/lead-form"
 import { CATALOG_BRANCHES } from "@lib/catalog-structure"
 import { isDemoCommerceLabel } from "@lib/demo-guards"
+import { SERVICE_CARDS, WORKFLOW_STEPS } from "@lib/door-shop"
 
 export const metadata: Metadata = {
   title: "Империя Дверей",
@@ -107,6 +108,64 @@ export default async function Home(props: {
               </span>
             </LocalizedClientLink>
           ))}
+        </div>
+      </section>
+      <section className="content-container py-8">
+        <div className="mb-10 flex items-end justify-between gap-6">
+          <div>
+            <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
+              Услуги
+            </p>
+            <h2 className="mt-3 font-serif text-3xl text-stone-950 md:text-4xl">
+              Сайт уже собирается не только вокруг каталога, но и вокруг сервиса
+            </h2>
+          </div>
+          <LocalizedClientLink
+            href="/services"
+            className="text-sm font-medium text-stone-700 hover:text-stone-950"
+          >
+            Смотреть услуги
+          </LocalizedClientLink>
+        </div>
+        <div className="grid gap-6 lg:grid-cols-3">
+          {SERVICE_CARDS.map((service) => (
+            <div
+              key={service.slug}
+              className="rounded-[28px] border border-stone-200 bg-white p-7 shadow-[0_24px_60px_rgba(15,23,42,0.06)]"
+            >
+              <p className="text-xs uppercase tracking-[0.24em] text-stone-500">
+                {service.label}
+              </p>
+              <h3 className="mt-4 font-serif text-3xl text-stone-950">
+                {service.title}
+              </h3>
+              <p className="mt-4 text-sm leading-7 text-stone-600">
+                {service.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="content-container py-8">
+        <div className="rounded-[36px] border border-stone-200 bg-stone-950 px-8 py-10 text-white shadow-[0_24px_60px_rgba(15,23,42,0.06)] lg:px-12">
+          <p className="text-xs uppercase tracking-[0.3em] text-stone-400">
+            Как идёт заказ
+          </p>
+          <div className="mt-8 grid gap-5 lg:grid-cols-4">
+            {WORKFLOW_STEPS.map((step, index) => (
+              <div key={step.title} className="rounded-[24px] bg-white/5 p-5">
+                <p className="text-xs uppercase tracking-[0.24em] text-stone-400">
+                  0{index + 1}
+                </p>
+                <h3 className="mt-4 font-serif text-2xl text-white">
+                  {step.title}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-stone-300">
+                  {step.description}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
       {!!curatedCollections.length && (

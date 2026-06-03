@@ -48,6 +48,11 @@ export default async function Footer() {
                   </LocalizedClientLink>
                 </li>
               ))}
+              <li>
+                <LocalizedClientLink href="/request" className="hover:text-white">
+                  Заявка на подбор
+                </LocalizedClientLink>
+              </li>
             </ul>
           </div>
           {!!rootCategories.length && (
