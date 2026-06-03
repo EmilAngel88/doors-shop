@@ -43,8 +43,8 @@ export default async function initial_data_seed({
     input: {
       salesChannelsData: [
         {
-          name: "Default Sales Channel",
-          description: "Created by Medusa",
+          name: "Основной канал продаж",
+          description: "Онлайн-витрина и заявки дверного магазина",
         },
       ],
     },
@@ -56,7 +56,7 @@ export default async function initial_data_seed({
     input: {
       api_keys: [
         {
-          title: "Default Publishable API Key",
+          title: "Storefront Publishable API Key",
           type: "publishable",
           created_by: "",
         },
@@ -77,7 +77,7 @@ export default async function initial_data_seed({
     input: {
       stores: [
         {
-          name: "Default Store",
+          name: "Империя Дверей",
           supported_currencies: [
             {
               currency_code: "eur",
@@ -126,9 +126,9 @@ export default async function initial_data_seed({
     input: {
       locations: [
         {
-          name: "European Warehouse",
+          name: "Склад дверных комплектов",
           address: {
-            city: "Copenhagen",
+            city: "Krasnodar",
             country_code: "DK",
             address_1: "",
           },
@@ -156,7 +156,7 @@ export default async function initial_data_seed({
   const shippingProfile = shippingProfileResult[0];
 
   const fulfillmentSet = await fulfillmentModuleService.createFulfillmentSets({
-    name: "European Warehouse delivery",
+    name: "Door showroom delivery",
     type: "shipping",
     service_zones: [
       {
@@ -207,15 +207,15 @@ export default async function initial_data_seed({
   await createShippingOptionsWorkflow(container).run({
     input: [
       {
-        name: "Standard Shipping",
+        name: "Доставка по согласованию",
         price_type: "flat",
         provider_id: "manual_manual",
         service_zone_id: fulfillmentSet.service_zones[0].id,
         shipping_profile_id: shippingProfile.id,
         type: {
-          label: "Standard",
-          description: "Ship in 2-3 days.",
-          code: "standard",
+          label: "Согласовать доставку",
+          description: "Менеджер подтверждает дату доставки после уточнения заказа.",
+          code: "door-delivery",
         },
         prices: [
           {
@@ -245,15 +245,15 @@ export default async function initial_data_seed({
         ],
       },
       {
-        name: "Express Shipping",
+        name: "Доставка и монтаж",
         price_type: "flat",
         provider_id: "manual_manual",
         service_zone_id: fulfillmentSet.service_zones[0].id,
         shipping_profile_id: shippingProfile.id,
         type: {
-          label: "Express",
-          description: "Ship in 24 hours.",
-          code: "express",
+          label: "С доставкой и монтажом",
+          description: "Заявка уходит на подтверждение менеджеру и монтажной группе.",
+          code: "door-installation",
         },
         prices: [
           {
