@@ -92,6 +92,15 @@ export const WORKFLOW_STEPS = [
   },
 ]
 
+export const CATALOG_NAV_LINKS = [
+  { href: "/catalog/ferroni", label: "Входные двери Ferroni" },
+  { href: "/catalog/moi-dveri", label: "Межкомнатные двери Мои Двери" },
+  { href: "/store?branch=ferroni", label: "Подборки входных дверей" },
+  { href: "/store?branch=moi-dveri", label: "Подборки межкомнатных дверей" },
+  { href: "/services", label: "Замер и монтаж" },
+  { href: "/request", label: "Заявка на подбор" },
+]
+
 const metadataLabels: Record<string, string> = {
   manufacturer: "Производитель",
   collection: "Коллекция",

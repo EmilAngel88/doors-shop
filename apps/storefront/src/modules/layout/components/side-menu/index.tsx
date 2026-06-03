@@ -6,18 +6,15 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import { Text } from "@modules/common/components/ui"
 import { Fragment } from "react"
 import { MAIN_NAV_LINKS, COMPANY_INFO } from "@lib/door-shop"
-import { HttpTypes } from "@medusajs/types"
 
 type SideMenuProps = {
-  categories: HttpTypes.StoreProductCategory[]
+  catalogLinks: {
+    href: string
+    label: string
+  }[]
 }
 
-const SideMenu = ({ categories }: SideMenuProps) => {
-  const categoryLinks = categories.map((category) => ({
-    href: `/categories/${category.handle}`,
-    label: category.name,
-  }))
-
+const SideMenu = ({ catalogLinks }: SideMenuProps) => {
   return (
     <div className="h-full">
       <div className="flex items-center h-full">
@@ -96,7 +93,7 @@ const SideMenu = ({ categories }: SideMenuProps) => {
                               Заявка на подбор
                             </LocalizedClientLink>
                           </li>
-                          {categoryLinks.map((link) => {
+                          {catalogLinks.map((link) => {
                             return (
                               <li key={link.href}>
                                 <LocalizedClientLink

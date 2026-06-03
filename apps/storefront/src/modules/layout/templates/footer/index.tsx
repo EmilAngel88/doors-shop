@@ -1,20 +1,9 @@
-import { listCategories } from "@lib/data/categories"
 import { Text } from "@modules/common/components/ui"
-import { COMPANY_INFO, MAIN_NAV_LINKS } from "@lib/door-shop"
+import { COMPANY_INFO, MAIN_NAV_LINKS, CATALOG_NAV_LINKS } from "@lib/door-shop"
 import { CATALOG_BRANCHES } from "@lib/catalog-structure"
-import { isDemoCommerceLabel } from "@lib/demo-guards"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export default async function Footer() {
-  const productCategories = await listCategories()
-  const rootCategories =
-    productCategories
-      ?.filter(
-        (category) =>
-          !category.parent_category && !isDemoCommerceLabel(category.name)
-      )
-      .slice(0, 6) ?? []
-
   return (
     <footer className="mt-20 w-full border-t border-stone-200 bg-stone-950 text-stone-100">
       <div className="content-container flex w-full flex-col">
@@ -55,25 +44,20 @@ export default async function Footer() {
               </li>
             </ul>
           </div>
-          {!!rootCategories.length && (
-            <div>
-              <p className="mb-4 text-xs uppercase tracking-[0.3em] text-stone-400">
-                Каталог
-              </p>
-              <ul className="grid gap-3 text-sm text-stone-300" data-testid="footer-categories">
-                {rootCategories.map((category) => (
-                  <li key={category.id}>
-                    <LocalizedClientLink
-                      href={`/categories/${category.handle}`}
-                      className="hover:text-white"
-                    >
-                      {category.name}
-                    </LocalizedClientLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <div>
+            <p className="mb-4 text-xs uppercase tracking-[0.3em] text-stone-400">
+              Каталог
+            </p>
+            <ul className="grid gap-3 text-sm text-stone-300" data-testid="footer-categories">
+              {CATALOG_NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <LocalizedClientLink href={link.href} className="hover:text-white">
+                    {link.label}
+                  </LocalizedClientLink>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div>
             <p className="mb-4 text-xs uppercase tracking-[0.3em] text-stone-400">
               Бренды

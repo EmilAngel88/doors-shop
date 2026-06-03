@@ -1,15 +1,10 @@
-import { MAIN_NAV_LINKS, COMPANY_INFO } from "@lib/door-shop"
-import { listCategories } from "@lib/data/categories"
+import { MAIN_NAV_LINKS, COMPANY_INFO, CATALOG_NAV_LINKS } from "@lib/door-shop"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import CartButton from "@modules/layout/components/cart-button"
 import RequestLink from "@modules/layout/components/request-link"
 import SideMenu from "@modules/layout/components/side-menu"
 
 export default async function Nav() {
-  const categories = await listCategories({ limit: 8 })
-  const rootCategories =
-    categories?.filter((category) => !category.parent_category).slice(0, 6) ?? []
-
   return (
     <div className="sticky top-0 inset-x-0 z-50 border-b border-stone-200 bg-[rgba(248,245,240,0.9)] backdrop-blur-xl">
       <div className="hidden border-b border-stone-200 bg-stone-950 text-stone-100 lg:block">
@@ -34,7 +29,7 @@ export default async function Nav() {
         <nav className="content-container flex h-20 items-center justify-between gap-6 text-sm text-stone-700">
           <div className="flex items-center gap-5">
             <div className="lg:hidden">
-              <SideMenu categories={rootCategories} />
+              <SideMenu catalogLinks={CATALOG_NAV_LINKS} />
             </div>
             <LocalizedClientLink
               href="/"
