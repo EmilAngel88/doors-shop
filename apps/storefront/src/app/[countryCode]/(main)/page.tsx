@@ -1,0 +1,144 @@
+import { Metadata } from "next"
+
+import FeaturedProducts from "@modules/home/components/featured-products"
+import Hero from "@modules/home/components/hero"
+import { listCollections } from "@lib/data/collections"
+import { getRegion } from "@lib/data/regions"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import LeadForm from "@modules/site/components/lead-form"
+import { CATALOG_BRANCHES } from "@lib/catalog-structure"
+import { isDemoCommerceLabel } from "@lib/demo-guards"
+
+export const metadata: Metadata = {
+  title: "Империя Дверей",
+  description:
+    "Магазин входных и межкомнатных дверей, комплектующих и услуг монтажа.",
+}
+
+export default async function Home(props: {
+  params: Promise<{ countryCode: string }>
+}) {
+  const params = await props.params
+
+  const { countryCode } = params
+
+  const region = await getRegion(countryCode)
+
+  const [collectionsData] = await Promise.all([
+    listCollections({
+      fields: "id, handle, title",
+    }),
+  ])
+  const { collections } = collectionsData
+
+  if (!collections || !region) {
+    return null
+  }
+  const curatedCollections = collections.filter(
+    (collection) => !isDemoCommerceLabel(collection.title)
+  )
+
+  return (
+    <>
+      <Hero />
+      <section className="content-container py-16">
+        <div className="mb-10 rounded-[36px] border border-stone-200 bg-white px-8 py-10 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
+          <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
+            Реальные каталоги
+          </p>
+          <h2 className="mt-3 font-serif text-3xl text-stone-950 md:text-4xl">
+            Витрина уже опирается на два источника ассортимента: межкомнатные
+            двери Мои Двери и входные двери Ferroni.
+          </h2>
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            {CATALOG_BRANCHES.map((branch) => (
+              <LocalizedClientLink
+                key={branch.slug}
+                href={`/catalog/${branch.slug}`}
+                className="rounded-[28px] bg-stone-50 p-6 transition-transform hover:-translate-y-1"
+              >
+                <p className="text-xs uppercase tracking-[0.22em] text-stone-500">
+                  {branch.pageCount} страниц PDF
+                </p>
+                <h3 className="mt-4 font-serif text-3xl text-stone-950">
+                  {branch.shortTitle}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-stone-600">
+                  {branch.description}
+                </p>
+              </LocalizedClientLink>
+            ))}
+          </div>
+        </div>
+        <div className="mb-10 flex items-end justify-between gap-6">
+          <div>
+          <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
+              Основные ветки
+            </p>
+            <h2 className="mt-3 font-serif text-3xl text-stone-950 md:text-4xl">
+              Каталог строится вокруг двух реальных направлений
+            </h2>
+          </div>
+          <LocalizedClientLink
+            href="/store"
+            className="text-sm font-medium text-stone-700 hover:text-stone-950"
+          >
+            Открыть весь каталог
+          </LocalizedClientLink>
+        </div>
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {CATALOG_BRANCHES.map((branch, index) => (
+            <LocalizedClientLink
+              key={branch.slug}
+              href={`/catalog/${branch.slug}`}
+              className="group rounded-[28px] border border-stone-200 bg-white p-7 shadow-[0_24px_60px_rgba(15,23,42,0.06)] transition-transform hover:-translate-y-1"
+            >
+              <p className="text-xs uppercase tracking-[0.3em] text-stone-400">
+                0{index + 1}
+              </p>
+              <h3 className="mt-10 font-serif text-3xl text-stone-950">
+                {branch.shortTitle}
+              </h3>
+              <p className="mt-3 text-sm leading-7 text-stone-600">
+                {branch.description}
+              </p>
+              <span className="mt-8 inline-flex text-sm font-medium text-stone-900">
+                Смотреть раздел
+              </span>
+            </LocalizedClientLink>
+          ))}
+        </div>
+      </section>
+      {!!curatedCollections.length && (
+        <div className="py-6">
+          <ul className="flex flex-col gap-x-6">
+            <FeaturedProducts collections={curatedCollections} region={region} />
+          </ul>
+        </div>
+      )}
+      <section className="content-container py-16">
+        <div className="grid gap-8 rounded-[36px] bg-stone-950 px-8 py-10 text-white lg:grid-cols-[1.1fr_0.9fr] lg:px-12 lg:py-14">
+          <div>
+            <p className="text-xs uppercase tracking-[0.3em] text-stone-400">
+              Бесплатный замер
+            </p>
+            <h2 className="mt-4 font-serif text-4xl leading-tight">
+              Зафиксируем проём, подберём комплектацию и заранее исключим
+              ошибки на монтаже.
+            </h2>
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-stone-300">
+              Если выбираете двери для квартиры, дома или коммерческого
+              помещения, начните с замера. Так мы сможем точнее подобрать
+              размер, доборы, наличники и монтажную схему.
+            </p>
+          </div>
+          <LeadForm
+            type="measurement"
+            title="Заказать замер"
+            description="Оставьте контакты. Менеджер согласует дату, адрес и тип дверей."
+          />
+        </div>
+      </section>
+    </>
+  )
+}

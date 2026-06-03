@@ -1,0 +1,156 @@
+import { HttpTypes } from "@medusajs/types"
+
+export const COMPANY_INFO = {
+  name: "Империя Дверей",
+  phone: "+7 (918) 625-38-38",
+  phoneHref: "tel:+79186253838",
+  whatsappHref: "https://wa.me/79186253838",
+  telegramHref: "https://t.me/imperiyadoor",
+  address: "Краснодарский край, Краснодар",
+  scheduleWeekdays: "пн-пт 09:00 - 17:00",
+  scheduleWeekend: "сб-вс 09:00 - 17:00",
+  email: "sale@imperiyadoor.ru",
+} as const
+
+export const MAIN_NAV_LINKS = [
+  { href: "/", label: "Главная" },
+  { href: "/store", label: "Каталог" },
+  { href: "/catalog/ferroni", label: "Ferroni" },
+  { href: "/catalog/moi-dveri", label: "Мои Двери" },
+  { href: "/promotions", label: "Акции" },
+  { href: "/about", label: "О компании" },
+  { href: "/contacts", label: "Контакты" },
+]
+
+export const DOOR_BENEFITS = [
+  "Подбор входных и межкомнатных дверей под интерьер и бюджет",
+  "Замер, доставка, монтаж и сопровождение заказа одним менеджером",
+  "Изготовление нестандартных размеров и подбор комплектующих",
+  "Подбор покрытий, фурнитуры, доборов и наличников в одном заказе",
+]
+
+const metadataLabels: Record<string, string> = {
+  manufacturer: "Производитель",
+  collection: "Коллекция",
+  coating: "Покрытие",
+  material: "Материал",
+  color: "Цвет",
+  style: "Стиль",
+  opening: "Открывание",
+  width: "Ширина",
+  height: "Высота",
+  size: "Размер",
+  thickness: "Толщина полотна",
+  box_thickness: "Толщина короба",
+  insulation: "Наполнитель",
+  seals: "Контуры уплотнения",
+  lock: "Замки",
+  glass: "Остекление",
+  mirror: "Зеркало",
+  thermal_break: "Терморазрыв",
+  installation: "Монтаж",
+  warranty: "Гарантия",
+  custom_size: "Нестандартный размер",
+}
+
+const metadataAliases: Record<string, string[]> = {
+  manufacturer: ["manufacturer", "brand", "factory"],
+  collection: ["collection", "series"],
+  coating: ["coating", "cover", "finish"],
+  material: ["material"],
+  color: ["color", "shade"],
+  style: ["style"],
+  opening: ["opening", "opening_side", "swing"],
+  width: ["width", "door_width"],
+  height: ["height", "door_height"],
+  size: ["size", "dimensions"],
+  thickness: ["thickness", "leaf_thickness", "door_leaf_thickness"],
+  box_thickness: ["box_thickness", "frame_thickness"],
+  insulation: ["insulation", "filler"],
+  seals: ["seals", "seal_count"],
+  lock: ["lock", "locks"],
+  glass: ["glass", "glazing"],
+  mirror: ["mirror"],
+  thermal_break: ["thermal_break", "termobreak"],
+  installation: ["installation", "mounting"],
+  warranty: ["warranty"],
+  custom_size: ["custom_size", "made_to_measure", "nonstandard"],
+}
+
+const getMetadataValue = (
+  product: HttpTypes.StoreProduct,
+  keys: string[]
+): string | null => {
+  const metadata = (product.metadata ?? {}) as Record<string, unknown>
+
+  for (const key of keys) {
+    const value = metadata[key]
+
+    if (typeof value === "string" && value.trim()) {
+      return value
+    }
+
+    if (typeof value === "number") {
+      return String(value)
+    }
+
+    if (typeof value === "boolean") {
+      return value ? "Да" : "Нет"
+    }
+  }
+
+  return null
+}
+
+export const getProductBadge = (product: HttpTypes.StoreProduct) => {
+  const metadata = (product.metadata ?? {}) as Record<string, unknown>
+
+  if (metadata.hit || metadata.best_seller) {
+    return "Хит продаж"
+  }
+
+  if (metadata.new || metadata.is_new) {
+    return "Новинка"
+  }
+
+  if (metadata.sale || metadata.promo) {
+    return "Акция"
+  }
+
+  if (metadata.custom_size || metadata.made_to_measure) {
+    return "Под заказ"
+  }
+
+  return product.collection?.title ?? null
+}
+
+export const getProductFacts = (product: HttpTypes.StoreProduct) => {
+  return Object.entries(metadataAliases)
+    .map(([labelKey, aliases]) => {
+      const value = getMetadataValue(product, aliases)
+
+      if (!value) {
+        return null
+      }
+
+      return {
+        label: metadataLabels[labelKey] ?? labelKey,
+        value,
+      }
+    })
+    .filter((item): item is { label: string; value: string } => Boolean(item))
+}
+
+export const getDoorCategoryLabel = (product: HttpTypes.StoreProduct) => {
+  const category = product.categories?.[0]?.name
+
+  if (category) {
+    return category
+  }
+
+  if (product.type?.value) {
+    return product.type.value
+  }
+
+  return "Двери"
+}
