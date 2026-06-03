@@ -1,4 +1,5 @@
 import { CATALOG_BRANCHES, getCatalogBranch } from "@lib/catalog-structure"
+import { getCollectionByHandle } from "@lib/data/collections"
 import {
   getShowcaseProductsByBranch,
   parseShowcasePrice,
@@ -6,6 +7,7 @@ import {
 import LeadForm from "@modules/site/components/lead-form"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import ShowcaseCard from "@modules/site/components/showcase-card"
+import PaginatedProducts from "@modules/store/templates/paginated-products"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
@@ -49,6 +51,7 @@ export default async function CatalogBranchPage(props: Props) {
   }
 
   const showcaseProducts = getShowcaseProductsByBranch(branch.slug as "ferroni" | "moi-dveri")
+  const collection = await getCollectionByHandle(branch.slug).catch(() => null)
   const minPrice = showcaseProducts.reduce((lowest, product) => {
     const price = parseShowcasePrice(product.priceFrom)
 
@@ -189,6 +192,32 @@ export default async function CatalogBranchPage(props: Props) {
           </div>
         </section>
       )}
+      {collection && (
+        <section className="mt-12">
+          <div className="mb-8 flex items-end justify-between gap-5">
+            <div>
+              <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
+                Реальные товары Medusa
+              </p>
+              <h2 className="mt-3 font-serif text-4xl text-stone-950">
+                Текущая живая витрина по ветке {branch.shortTitle}
+              </h2>
+            </div>
+            <LocalizedClientLink
+              href={`/collections/${collection.handle}`}
+              className="text-sm font-medium text-stone-700 hover:text-stone-950"
+            >
+              Открыть всю коллекцию
+            </LocalizedClientLink>
+          </div>
+          <PaginatedProducts
+            page={1}
+            sortBy="created_at"
+            collectionId={collection.id}
+            countryCode={params.countryCode}
+          />
+        </section>
+      )}
       {!!showcaseProducts.length && (
         <section className="mt-12">
           <div className="mb-8">
@@ -196,7 +225,7 @@ export default async function CatalogBranchPage(props: Props) {
               Предметная витрина
             </p>
             <h2 className="mt-3 font-serif text-4xl text-stone-950">
-              Карточки направлений и серий для этой ветки
+              Сценарные карточки и быстрые подборки для этой ветки
             </h2>
           </div>
           <div className="grid gap-6 lg:grid-cols-3">

@@ -1,6 +1,7 @@
 import { Metadata } from "next"
-import { notFound } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 import { CATALOG_BRANCHES } from "@lib/catalog-structure"
+import { getProductByHandle } from "@lib/data/products"
 import {
   getShowcaseProduct,
   parseShowcasePrice,
@@ -37,6 +38,15 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function ShowcaseProductPage(props: Props) {
   const params = await props.params
+  const realProduct = await getProductByHandle({
+    countryCode: params.countryCode,
+    handle: params.slug,
+  }).catch(() => null)
+
+  if (realProduct) {
+    redirect(`/${params.countryCode}/products/${params.slug}`)
+  }
+
   const product = getShowcaseProduct(params.slug)
 
   if (!product) {

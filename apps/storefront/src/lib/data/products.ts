@@ -85,6 +85,19 @@ export const listProducts = async ({
     })
 }
 
+export const getProductByHandle = async ({
+  countryCode,
+  handle,
+}: {
+  countryCode: string
+  handle: string
+}) => {
+  return listProducts({
+    countryCode,
+    queryParams: { handle },
+  }).then(({ response }) => response.products[0] || null)
+}
+
 /**
  * This will fetch 100 products to the Next.js cache and sort them based on the sortBy parameter.
  * It will then return the paginated products based on the page and limit parameters.
