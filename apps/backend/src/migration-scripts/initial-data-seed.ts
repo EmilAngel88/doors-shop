@@ -302,20 +302,41 @@ export default async function initial_data_seed({
     input: {
       product_categories: [
         {
-          name: "Shirts",
+          name: "Входные двери",
           is_active: true,
         },
         {
-          name: "Sweatshirts",
+          name: "Межкомнатные двери",
           is_active: true,
         },
         {
-          name: "Pants",
+          name: "Фурнитура и комплектующие",
           is_active: true,
         },
+      ],
+    },
+  });
+
+  const { result: collectionResult } = await createCollectionsWorkflow(
+    container
+  ).run({
+    input: {
+      collections: [
         {
-          name: "Merch",
-          is_active: true,
+          title: "Ferroni",
+          handle: "ferroni",
+        },
+        {
+          title: "Мои Двери",
+          handle: "moi-dveri",
+        },
+        {
+          title: "Входные двери",
+          handle: "entry-doors",
+        },
+        {
+          title: "Межкомнатные двери",
+          handle: "interior-doors",
         },
       ],
     },
@@ -325,181 +346,43 @@ export default async function initial_data_seed({
     input: {
       products: [
         {
-          title: "Medusa T-Shirt",
+          title: "Ferroni City Comfort",
           category_ids: [
-            categoryResult.find((cat) => cat.name === "Shirts")!.id,
+            categoryResult.find((cat) => cat.name === "Входные двери")!.id,
           ],
           description:
-            "Reimagine the feeling of a classic T-shirt. With our cotton T-shirts, everyday essentials no longer have to be ordinary.",
-          handle: "t-shirt",
-          weight: 400,
+            "Квартирная входная дверь с декоративной внутренней панелью, базовой шумоизоляцией и сборкой под типовой городской проём.",
+          handle: "ferroni-city-comfort",
+          weight: 90000,
           status: ProductStatus.PUBLISHED,
           shipping_profile_id: shippingProfile.id,
-          images: [
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-front.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-back.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-white-front.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-white-back.png",
-            },
-          ],
-          options: [
-            {
-              title: "Size",
-              values: ["S", "M", "L", "XL"],
-            },
-            {
-              title: "Color",
-              values: ["Black", "White"],
-            },
-          ],
+          collection_id:
+            collectionResult.find((collection) => collection.title === "Ferroni")
+              ?.id,
+          metadata: {
+            manufacturer: "Ferroni",
+            collection: "Квартирные двери",
+            color: "Тёмный наружный лист / светлая панель",
+            style: "Современный",
+            insulation: "Базовая шумоизоляция",
+            seals: "2 контура уплотнения",
+            lock: "Комплект цилиндровых замков",
+            installation: "Замер и монтаж по согласованию",
+            warranty: "12 месяцев",
+            custom_size: false,
+            hit: true,
+          },
           variants: [
             {
-              title: "S / Black",
-              sku: "SHIRT-S-BLACK",
-              options: {
-                Size: "S",
-                Color: "Black",
-              },
+              title: "Базовая комплектация",
+              sku: "FERRONI-CITY-COMFORT-BASE",
               prices: [
                 {
-                  amount: 10,
+                  amount: 52000,
                   currency_code: "eur",
                 },
                 {
-                  amount: 15,
-                  currency_code: "usd",
-                },
-              ],
-            },
-            {
-              title: "S / White",
-              sku: "SHIRT-S-WHITE",
-              options: {
-                Size: "S",
-                Color: "White",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 15,
-                  currency_code: "usd",
-                },
-              ],
-            },
-            {
-              title: "M / Black",
-              sku: "SHIRT-M-BLACK",
-              options: {
-                Size: "M",
-                Color: "Black",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 15,
-                  currency_code: "usd",
-                },
-              ],
-            },
-            {
-              title: "M / White",
-              sku: "SHIRT-M-WHITE",
-              options: {
-                Size: "M",
-                Color: "White",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 15,
-                  currency_code: "usd",
-                },
-              ],
-            },
-            {
-              title: "L / Black",
-              sku: "SHIRT-L-BLACK",
-              options: {
-                Size: "L",
-                Color: "Black",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 15,
-                  currency_code: "usd",
-                },
-              ],
-            },
-            {
-              title: "L / White",
-              sku: "SHIRT-L-WHITE",
-              options: {
-                Size: "L",
-                Color: "White",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 15,
-                  currency_code: "usd",
-                },
-              ],
-            },
-            {
-              title: "XL / Black",
-              sku: "SHIRT-XL-BLACK",
-              options: {
-                Size: "XL",
-                Color: "Black",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 15,
-                  currency_code: "usd",
-                },
-              ],
-            },
-            {
-              title: "XL / White",
-              sku: "SHIRT-XL-WHITE",
-              options: {
-                Size: "XL",
-                Color: "White",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 15,
+                  amount: 52000,
                   currency_code: "usd",
                 },
               ],
@@ -512,95 +395,44 @@ export default async function initial_data_seed({
           ],
         },
         {
-          title: "Medusa Sweatshirt",
+          title: "Ferroni Thermo House",
           category_ids: [
-            categoryResult.find((cat) => cat.name === "Sweatshirts")!.id,
+            categoryResult.find((cat) => cat.name === "Входные двери")!.id,
           ],
           description:
-            "Reimagine the feeling of a classic sweatshirt. With our cotton sweatshirt, everyday essentials no longer have to be ordinary.",
-          handle: "sweatshirt",
-          weight: 400,
+            "Уличная входная дверь для частного дома с усиленным утеплением, наружным режимом эксплуатации и подбором через замер.",
+          handle: "ferroni-thermo-house",
+          weight: 98000,
           status: ProductStatus.PUBLISHED,
           shipping_profile_id: shippingProfile.id,
-          images: [
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatshirt-vintage-front.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatshirt-vintage-back.png",
-            },
-          ],
-          options: [
-            {
-              title: "Size",
-              values: ["S", "M", "L", "XL"],
-            },
-          ],
+          collection_id:
+            collectionResult.find((collection) => collection.title === "Ferroni")
+              ?.id,
+          metadata: {
+            manufacturer: "Ferroni",
+            collection: "Для частного дома",
+            color: "Тёмное наружное покрытие",
+            style: "Практичный современный",
+            insulation: "Утеплённый короб и полотно",
+            seals: "3 контура уплотнения",
+            thermal_break: "Да",
+            lock: "Основной и дополнительный замок",
+            installation: "Монтаж после проверки наружного проёма",
+            warranty: "12 месяцев",
+            custom_size: true,
+            made_to_measure: true,
+          },
           variants: [
             {
-              title: "S",
-              sku: "SWEATSHIRT-S",
-              options: {
-                Size: "S",
-              },
+              title: "Базовая комплектация",
+              sku: "FERRONI-THERMO-HOUSE-BASE",
               prices: [
                 {
-                  amount: 10,
+                  amount: 74000,
                   currency_code: "eur",
                 },
                 {
-                  amount: 15,
-                  currency_code: "usd",
-                },
-              ],
-            },
-            {
-              title: "M",
-              sku: "SWEATSHIRT-M",
-              options: {
-                Size: "M",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 15,
-                  currency_code: "usd",
-                },
-              ],
-            },
-            {
-              title: "L",
-              sku: "SWEATSHIRT-L",
-              options: {
-                Size: "L",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 15,
-                  currency_code: "usd",
-                },
-              ],
-            },
-            {
-              title: "XL",
-              sku: "SWEATSHIRT-XL",
-              options: {
-                Size: "XL",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 15,
+                  amount: 74000,
                   currency_code: "usd",
                 },
               ],
@@ -613,95 +445,43 @@ export default async function initial_data_seed({
           ],
         },
         {
-          title: "Medusa Sweatpants",
+          title: "Ferroni Mirror Hall",
           category_ids: [
-            categoryResult.find((cat) => cat.name === "Pants")!.id,
+            categoryResult.find((cat) => cat.name === "Входные двери")!.id,
           ],
           description:
-            "Reimagine the feeling of classic sweatpants. With our cotton sweatpants, everyday essentials no longer have to be ordinary.",
-          handle: "sweatpants",
-          weight: 400,
+            "Входная дверь для квартиры с зеркалом на внутренней панели и визуальным акцентом для компактной прихожей.",
+          handle: "ferroni-mirror-hall",
+          weight: 93000,
           status: ProductStatus.PUBLISHED,
           shipping_profile_id: shippingProfile.id,
-          images: [
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatpants-gray-front.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatpants-gray-back.png",
-            },
-          ],
-          options: [
-            {
-              title: "Size",
-              values: ["S", "M", "L", "XL"],
-            },
-          ],
+          collection_id:
+            collectionResult.find((collection) => collection.title === "Ferroni")
+              ?.id,
+          metadata: {
+            manufacturer: "Ferroni",
+            collection: "Зеркальные модели",
+            color: "Тёмный внешний лист / панель с зеркалом",
+            style: "Современный",
+            insulation: "Для квартиры",
+            seals: "2 контура уплотнения",
+            mirror: "Да",
+            lock: "Комплект замков",
+            installation: "Монтаж в квартирный проём",
+            warranty: "12 месяцев",
+            is_new: true,
+          },
           variants: [
             {
-              title: "S",
-              sku: "SWEATPANTS-S",
-              options: {
-                Size: "S",
-              },
+              title: "Базовая комплектация",
+              sku: "FERRONI-MIRROR-HALL-BASE",
               prices: [
                 {
-                  amount: 10,
+                  amount: 61000,
                   currency_code: "eur",
                 },
                 {
-                  amount: 15,
-                  currency_code: "usd",
-                },
-              ],
-            },
-            {
-              title: "M",
-              sku: "SWEATPANTS-M",
-              options: {
-                Size: "M",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 15,
-                  currency_code: "usd",
-                },
-              ],
-            },
-            {
-              title: "L",
-              sku: "SWEATPANTS-L",
-              options: {
-                Size: "L",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 15,
-                  currency_code: "usd",
-                },
-              ],
-            },
-            {
-              title: "XL",
-              sku: "SWEATPANTS-XL",
-              options: {
-                Size: "XL",
-              },
-              prices: [
-                {
-                  amount: 10,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 15,
+                  amount: 61000,
                   currency_code: "usd",
                 },
               ],
@@ -714,95 +494,177 @@ export default async function initial_data_seed({
           ],
         },
         {
-          title: "Medusa Shorts",
+          title: "Мои Двери Linea",
           category_ids: [
-            categoryResult.find((cat) => cat.name === "Merch")!.id,
+            categoryResult.find((cat) => cat.name === "Межкомнатные двери")!.id,
           ],
           description:
-            "Reimagine the feeling of classic shorts. With our cotton shorts, everyday essentials no longer have to be ordinary.",
-          handle: "shorts",
-          weight: 400,
+            "Современная межкомнатная дверь с лаконичной геометрией и продажей комплектом под один проём.",
+          handle: "moi-dveri-linea",
+          weight: 35000,
           status: ProductStatus.PUBLISHED,
           shipping_profile_id: shippingProfile.id,
-          images: [
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/shorts-vintage-front.png",
-            },
-            {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/shorts-vintage-back.png",
-            },
-          ],
-          options: [
-            {
-              title: "Size",
-              values: ["S", "M", "L", "XL"],
-            },
-          ],
+          collection_id:
+            collectionResult.find((collection) => collection.title === "Мои Двери")
+              ?.id,
+          metadata: {
+            manufacturer: "Мои Двери",
+            collection: "Современные коллекции",
+            coating: "Матовая эмаль",
+            color: "Светлый древесный декор",
+            style: "Современный",
+            glass: "Нет",
+            custom_size: true,
+            installation: "Монтаж межкомнатной двери под ключ",
+            warranty: "12 месяцев",
+          },
           variants: [
             {
-              title: "S",
-              sku: "SHORTS-S",
-              options: {
-                Size: "S",
-              },
+              title: "Полотно 700x2000",
+              sku: "MOI-DVERI-LINEA-700",
               prices: [
                 {
-                  amount: 10,
+                  amount: 19500,
                   currency_code: "eur",
                 },
                 {
-                  amount: 15,
+                  amount: 19500,
                   currency_code: "usd",
                 },
               ],
             },
             {
-              title: "M",
-              sku: "SHORTS-M",
-              options: {
-                Size: "M",
-              },
+              title: "Полотно 800x2000",
+              sku: "MOI-DVERI-LINEA-800",
               prices: [
                 {
-                  amount: 10,
+                  amount: 20500,
                   currency_code: "eur",
                 },
                 {
-                  amount: 15,
+                  amount: 20500,
+                  currency_code: "usd",
+                },
+              ],
+            },
+          ],
+          sales_channels: [
+            {
+              id: defaultSalesChannel.id,
+            },
+          ],
+        },
+        {
+          title: "Мои Двери Classic Glass",
+          category_ids: [
+            categoryResult.find((cat) => cat.name === "Межкомнатные двери")!.id,
+          ],
+          description:
+            "Классическая межкомнатная дверь со стеклом для жилых зон, где важны свет, аккуратная подача и комплектация на несколько комнат.",
+          handle: "moi-dveri-classic-glass",
+          weight: 36000,
+          status: ProductStatus.PUBLISHED,
+          shipping_profile_id: shippingProfile.id,
+          collection_id:
+            collectionResult.find((collection) => collection.title === "Мои Двери")
+              ?.id,
+          metadata: {
+            manufacturer: "Мои Двери",
+            collection: "Классические решения",
+            coating: "Светлый декор",
+            color: "Слоновая кость",
+            style: "Классический",
+            glass: "Да",
+            installation: "Монтаж межкомнатной двери под ключ",
+            warranty: "12 месяцев",
+            sale: true,
+          },
+          variants: [
+            {
+              title: "Полотно 700x2000",
+              sku: "MOI-DVERI-CLASSIC-GLASS-700",
+              prices: [
+                {
+                  amount: 24000,
+                  currency_code: "eur",
+                },
+                {
+                  amount: 24000,
                   currency_code: "usd",
                 },
               ],
             },
             {
-              title: "L",
-              sku: "SHORTS-L",
-              options: {
-                Size: "L",
-              },
+              title: "Полотно 800x2000",
+              sku: "MOI-DVERI-CLASSIC-GLASS-800",
               prices: [
                 {
-                  amount: 10,
+                  amount: 25000,
                   currency_code: "eur",
                 },
                 {
-                  amount: 15,
+                  amount: 25000,
+                  currency_code: "usd",
+                },
+              ],
+            },
+          ],
+          sales_channels: [
+            {
+              id: defaultSalesChannel.id,
+            },
+          ],
+        },
+        {
+          title: "Мои Двери Loft Panel",
+          category_ids: [
+            categoryResult.find((cat) => cat.name === "Межкомнатные двери")!.id,
+          ],
+          description:
+            "Акцентная межкомнатная дверь для современных и loft-интерьеров с подбором ручек, погонажа и комплектующих под проект.",
+          handle: "moi-dveri-loft-panel",
+          weight: 37000,
+          status: ProductStatus.PUBLISHED,
+          shipping_profile_id: shippingProfile.id,
+          collection_id:
+            collectionResult.find((collection) => collection.title === "Мои Двери")
+              ?.id,
+          metadata: {
+            manufacturer: "Мои Двери",
+            collection: "Акцентные модели",
+            coating: "Рельефный декор",
+            color: "Графит",
+            style: "Loft",
+            glass: "Нет",
+            installation: "Монтаж межкомнатной двери под ключ",
+            warranty: "12 месяцев",
+            promo: true,
+          },
+          variants: [
+            {
+              title: "Полотно 700x2000",
+              sku: "MOI-DVERI-LOFT-PANEL-700",
+              prices: [
+                {
+                  amount: 27500,
+                  currency_code: "eur",
+                },
+                {
+                  amount: 27500,
                   currency_code: "usd",
                 },
               ],
             },
             {
-              title: "XL",
-              sku: "SHORTS-XL",
-              options: {
-                Size: "XL",
-              },
+              title: "Полотно 800x2000",
+              sku: "MOI-DVERI-LOFT-PANEL-800",
               prices: [
                 {
-                  amount: 10,
+                  amount: 28500,
                   currency_code: "eur",
                 },
                 {
-                  amount: 15,
+                  amount: 28500,
                   currency_code: "usd",
                 },
               ],
