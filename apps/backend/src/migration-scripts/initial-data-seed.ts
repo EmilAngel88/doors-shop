@@ -359,6 +359,12 @@ export default async function initial_data_seed({
           collection_id:
             collectionResult.find((collection) => collection.title === "Ferroni")
               ?.id,
+          options: [
+            {
+              title: "Комплектация",
+              values: ["Базовая"],
+            },
+          ],
           metadata: {
             manufacturer: "Ferroni",
             collection: "Квартирные двери",
@@ -376,6 +382,9 @@ export default async function initial_data_seed({
             {
               title: "Базовая комплектация",
               sku: "FERRONI-CITY-COMFORT-BASE",
+              options: {
+                Комплектация: "Базовая",
+              },
               prices: [
                 {
                   amount: 52000,
@@ -408,6 +417,12 @@ export default async function initial_data_seed({
           collection_id:
             collectionResult.find((collection) => collection.title === "Ferroni")
               ?.id,
+          options: [
+            {
+              title: "Комплектация",
+              values: ["Базовая"],
+            },
+          ],
           metadata: {
             manufacturer: "Ferroni",
             collection: "Для частного дома",
@@ -426,6 +441,9 @@ export default async function initial_data_seed({
             {
               title: "Базовая комплектация",
               sku: "FERRONI-THERMO-HOUSE-BASE",
+              options: {
+                Комплектация: "Базовая",
+              },
               prices: [
                 {
                   amount: 74000,
@@ -458,6 +476,12 @@ export default async function initial_data_seed({
           collection_id:
             collectionResult.find((collection) => collection.title === "Ferroni")
               ?.id,
+          options: [
+            {
+              title: "Комплектация",
+              values: ["Базовая"],
+            },
+          ],
           metadata: {
             manufacturer: "Ferroni",
             collection: "Зеркальные модели",
@@ -475,6 +499,9 @@ export default async function initial_data_seed({
             {
               title: "Базовая комплектация",
               sku: "FERRONI-MIRROR-HALL-BASE",
+              options: {
+                Комплектация: "Базовая",
+              },
               prices: [
                 {
                   amount: 61000,
@@ -507,6 +534,12 @@ export default async function initial_data_seed({
           collection_id:
             collectionResult.find((collection) => collection.title === "Мои Двери")
               ?.id,
+          options: [
+            {
+              title: "Размер",
+              values: ["700x2000", "800x2000"],
+            },
+          ],
           metadata: {
             manufacturer: "Мои Двери",
             collection: "Современные коллекции",
@@ -522,6 +555,9 @@ export default async function initial_data_seed({
             {
               title: "Полотно 700x2000",
               sku: "MOI-DVERI-LINEA-700",
+              options: {
+                Размер: "700x2000",
+              },
               prices: [
                 {
                   amount: 19500,
@@ -536,6 +572,9 @@ export default async function initial_data_seed({
             {
               title: "Полотно 800x2000",
               sku: "MOI-DVERI-LINEA-800",
+              options: {
+                Размер: "800x2000",
+              },
               prices: [
                 {
                   amount: 20500,
@@ -568,6 +607,12 @@ export default async function initial_data_seed({
           collection_id:
             collectionResult.find((collection) => collection.title === "Мои Двери")
               ?.id,
+          options: [
+            {
+              title: "Размер",
+              values: ["700x2000", "800x2000"],
+            },
+          ],
           metadata: {
             manufacturer: "Мои Двери",
             collection: "Классические решения",
@@ -583,6 +628,9 @@ export default async function initial_data_seed({
             {
               title: "Полотно 700x2000",
               sku: "MOI-DVERI-CLASSIC-GLASS-700",
+              options: {
+                Размер: "700x2000",
+              },
               prices: [
                 {
                   amount: 24000,
@@ -597,6 +645,9 @@ export default async function initial_data_seed({
             {
               title: "Полотно 800x2000",
               sku: "MOI-DVERI-CLASSIC-GLASS-800",
+              options: {
+                Размер: "800x2000",
+              },
               prices: [
                 {
                   amount: 25000,
@@ -629,6 +680,12 @@ export default async function initial_data_seed({
           collection_id:
             collectionResult.find((collection) => collection.title === "Мои Двери")
               ?.id,
+          options: [
+            {
+              title: "Размер",
+              values: ["700x2000", "800x2000"],
+            },
+          ],
           metadata: {
             manufacturer: "Мои Двери",
             collection: "Акцентные модели",
@@ -644,6 +701,9 @@ export default async function initial_data_seed({
             {
               title: "Полотно 700x2000",
               sku: "MOI-DVERI-LOFT-PANEL-700",
+              options: {
+                Размер: "700x2000",
+              },
               prices: [
                 {
                   amount: 27500,
@@ -658,6 +718,9 @@ export default async function initial_data_seed({
             {
               title: "Полотно 800x2000",
               sku: "MOI-DVERI-LOFT-PANEL-800",
+              options: {
+                Размер: "800x2000",
+              },
               prices: [
                 {
                   amount: 28500,

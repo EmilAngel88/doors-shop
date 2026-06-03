@@ -2,7 +2,7 @@ import RefinementList from "@modules/store/components/refinement-list"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { CATALOG_BRANCHES } from "@lib/catalog-structure"
-import ShowcaseProducts from "./showcase-products"
+import CatalogProducts from "./catalog-products"
 
 const StoreTemplate = ({
   sortBy,
@@ -54,26 +54,27 @@ const StoreTemplate = ({
       </div>
       <div className="mb-10 rounded-[28px] border border-stone-200 bg-white p-7 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
         <p className="text-xs uppercase tracking-[0.25em] text-stone-500">
-          Текущее состояние витрины
+          Логика каталога
         </p>
         <h2 className="mt-4 font-serif text-3xl text-stone-950">
-          Сейчас каталог перестраивается с demo-ассортимента на реальные
-          направления Ferroni и Мои Двери.
+          Каталог уже собран вокруг реальных веток Ferroni и Мои Двери, а сценарные фильтры дополняют его витринным слоем.
         </h2>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-stone-600">
-          На этом этапе `/store` работает как точка входа в реальные ветки
-          каталога. Следующий шаг в проекте — перенос настоящих моделей и
-          характеристик из PDF-каталогов в Medusa.
+          Брендовые ветки и общая листинговая витрина переключаются на реальные
+          Medusa-товары. Дополнительные сценарии вроде “для квартиры”,
+          “зеркальные” или “акцентные” пока сохраняются как предметный слой
+          поверх каталога.
         </p>
       </div>
       <div className="flex flex-col small:flex-row small:items-start">
         <RefinementList sortBy={sort} branch={branch} segment={segment} />
         <div className="w-full">
-          <ShowcaseProducts
+          <CatalogProducts
             page={pageNumber}
             sortBy={sort}
             branch={branch}
             segment={segment}
+            countryCode={countryCode}
           />
         </div>
       </div>
