@@ -2,6 +2,7 @@ import { MAIN_NAV_LINKS, COMPANY_INFO } from "@lib/door-shop"
 import { listCategories } from "@lib/data/categories"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import CartButton from "@modules/layout/components/cart-button"
+import RequestLink from "@modules/layout/components/request-link"
 import SideMenu from "@modules/layout/components/side-menu"
 
 export default async function Nav() {
@@ -69,6 +70,7 @@ export default async function Nav() {
               Заказать звонок
             </LocalizedClientLink>
             <div className="flex items-center gap-4">
+              <RequestLink />
               <LocalizedClientLink
                 className="hidden text-stone-600 hover:text-stone-950 sm:inline-flex"
                 href="/account"

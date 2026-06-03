@@ -6,6 +6,7 @@ type LeadPayload = {
   phone?: string
   email?: string
   comment?: string
+  context?: string
 }
 
 export async function POST(request: NextRequest) {

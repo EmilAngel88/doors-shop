@@ -87,6 +87,15 @@ const SideMenu = ({ categories }: SideMenuProps) => {
                           Каталог
                         </p>
                         <ul className="grid gap-3">
+                          <li>
+                            <LocalizedClientLink
+                              href="/request"
+                              className="text-base text-stone-200 hover:text-white"
+                              onClick={close}
+                            >
+                              Заявка на подбор
+                            </LocalizedClientLink>
+                          </li>
                           {categoryLinks.map((link) => {
                             return (
                               <li key={link.href}>

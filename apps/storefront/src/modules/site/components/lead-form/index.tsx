@@ -8,6 +8,7 @@ type LeadFormProps = {
   description?: string
   type: "callback" | "consultation" | "measurement"
   compact?: boolean
+  contextNote?: string
 }
 
 type LeadStatus = "idle" | "loading" | "success" | "error"
@@ -17,6 +18,7 @@ export default function LeadForm({
   description,
   type,
   compact = false,
+  contextNote,
 }: LeadFormProps) {
   const [status, setStatus] = useState<LeadStatus>("idle")
   const [message, setMessage] = useState("")
@@ -35,6 +37,7 @@ export default function LeadForm({
       phone: String(formData.get("phone") || ""),
       email: String(formData.get("email") || ""),
       comment: String(formData.get("comment") || ""),
+      context: contextNote || "",
     }
 
     try {

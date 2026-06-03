@@ -8,6 +8,7 @@ import {
 } from "@lib/showcase-catalog"
 import LeadForm from "@modules/site/components/lead-form"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import RequestSelectionButton from "@modules/site/components/request-selection-button"
 
 type Props = {
   params: Promise<{ countryCode: string; slug: string }>
@@ -115,6 +116,15 @@ export default async function ShowcaseProductPage(props: Props) {
                 {badge}
               </span>
             ))}
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <RequestSelectionButton slug={product.slug} title={product.title} />
+            <LocalizedClientLink
+              href="/request"
+              className="rounded-full border border-stone-300 px-5 py-3 text-sm font-medium text-stone-900 hover:border-stone-950"
+            >
+              Открыть заявку
+            </LocalizedClientLink>
           </div>
           <div className="mt-10">
             <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
