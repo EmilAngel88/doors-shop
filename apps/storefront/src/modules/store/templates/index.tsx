@@ -41,7 +41,41 @@ const StoreTemplate = ({
           Подберите модель, покрытие и комплектацию под ваш объект
         </h1>
       </div>
-      <div className="mb-10 grid gap-6 lg:grid-cols-2">
+      <div className="flex flex-col gap-8 small:flex-row small:items-start">
+        <div className="small:min-w-[290px] small:max-w-[290px]">
+          <RefinementList
+            sortBy={sort}
+            branch={branch}
+            segment={segment}
+            style={style}
+            feature={feature}
+            tone={tone}
+          />
+          <div className="px-6 small:px-0">
+            <div className="rounded-[28px] border border-stone-200 bg-white p-4 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
+              <LeadForm
+                type="consultation"
+                compact
+                title="Нужен быстрый подбор?"
+                description="Оставьте контакты. Поможем выбрать серию, уточним проём и подскажем, нужен ли замер до оформления."
+              />
+            </div>
+          </div>
+        </div>
+        <div className="w-full min-w-0">
+          <CatalogProducts
+            page={pageNumber}
+            sortBy={sort}
+            branch={branch}
+            segment={segment}
+            style={style}
+            feature={feature}
+            tone={tone}
+            countryCode={countryCode}
+          />
+        </div>
+      </div>
+      <div className="mt-14 grid gap-6 lg:grid-cols-2">
         {CATALOG_BRANCHES.map((branch) => (
           <LocalizedClientLink
             key={branch.slug}
@@ -60,7 +94,7 @@ const StoreTemplate = ({
           </LocalizedClientLink>
         ))}
       </div>
-      <div className="mb-10 rounded-[28px] border border-stone-200 bg-white p-7 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
+      <div className="mt-10 rounded-[28px] border border-stone-200 bg-white p-7 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
         <p className="text-xs uppercase tracking-[0.25em] text-stone-500">
           Как пользоваться каталогом
         </p>
@@ -74,53 +108,23 @@ const StoreTemplate = ({
           частного дома, современного интерьера или проектов под заказ.
         </p>
       </div>
-      <div className="mb-10 grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {COMMERCIAL_PROMISES.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-[24px] border border-stone-200 bg-white px-5 py-5 shadow-[0_24px_60px_rgba(15,23,42,0.05)]"
-            >
-              <p className="text-xs uppercase tracking-[0.18em] text-stone-400">
-                Сервис
-              </p>
-              <h3 className="mt-3 font-serif text-2xl text-stone-950">
-                {item.title}
-              </h3>
-              <p className="mt-3 text-sm leading-7 text-stone-600">
-                {item.text}
-              </p>
-            </div>
-          ))}
-        </div>
-        <LeadForm
-          type="consultation"
-          compact
-          title="Нужен быстрый подбор?"
-          description="Оставьте контакты. Поможем выбрать серию, уточним проём и подскажем, нужен ли замер до оформления."
-        />
-      </div>
-      <div className="flex flex-col small:flex-row small:items-start">
-        <RefinementList
-          sortBy={sort}
-          branch={branch}
-          segment={segment}
-          style={style}
-          feature={feature}
-          tone={tone}
-        />
-        <div className="w-full">
-          <CatalogProducts
-            page={pageNumber}
-            sortBy={sort}
-            branch={branch}
-            segment={segment}
-            style={style}
-            feature={feature}
-            tone={tone}
-            countryCode={countryCode}
-          />
-        </div>
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {COMMERCIAL_PROMISES.map((item) => (
+          <div
+            key={item.title}
+            className="rounded-[24px] border border-stone-200 bg-white px-5 py-5 shadow-[0_24px_60px_rgba(15,23,42,0.05)]"
+          >
+            <p className="text-xs uppercase tracking-[0.18em] text-stone-400">
+              Сервис
+            </p>
+            <h3 className="mt-3 font-serif text-2xl text-stone-950">
+              {item.title}
+            </h3>
+            <p className="mt-3 text-sm leading-7 text-stone-600">
+              {item.text}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   )
