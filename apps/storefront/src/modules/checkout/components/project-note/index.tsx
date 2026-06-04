@@ -2,7 +2,14 @@
 
 import { updateCart } from "@lib/data/cart"
 import { HttpTypes } from "@medusajs/types"
-import { Button, Textarea, Text, Heading } from "@modules/common/components/ui"
+import {
+  Button,
+  Checkbox,
+  Label,
+  Textarea,
+  Text,
+  Heading,
+} from "@modules/common/components/ui"
 import { ChangeEvent, useState, useTransition } from "react"
 
 type ProjectNoteProps = {
@@ -13,8 +20,22 @@ type ProjectNoteProps = {
 const ProjectNote = ({ cart, compact = false }: ProjectNoteProps) => {
   const metadata = ((cart.metadata || {}) as Record<string, unknown>) || {}
   const initialValue = String(metadata.project_note || "")
+  const [needsMeasurement, setNeedsMeasurement] = useState(
+    Boolean(metadata.needs_measurement)
+  )
+  const [needsInstallation, setNeedsInstallation] = useState(
+    Boolean(metadata.needs_installation)
+  )
+  const [needsLifting, setNeedsLifting] = useState(
+    Boolean(metadata.needs_lifting)
+  )
   const [note, setNote] = useState(initialValue)
-  const [saved, setSaved] = useState(initialValue.length > 0)
+  const [saved, setSaved] = useState(
+    initialValue.length > 0 ||
+      Boolean(metadata.needs_measurement) ||
+      Boolean(metadata.needs_installation) ||
+      Boolean(metadata.needs_lifting)
+  )
   const [error, setError] = useState<string | null>(null)
   const [isPending, startTransition] = useTransition()
 
@@ -27,10 +48,18 @@ const ProjectNote = ({ cart, compact = false }: ProjectNoteProps) => {
           metadata: {
             ...metadata,
             project_note: note.trim(),
+            needs_measurement: needsMeasurement,
+            needs_installation: needsInstallation,
+            needs_lifting: needsLifting,
           } as Record<string, unknown>,
         } as HttpTypes.StoreUpdateCart)
 
-        setSaved(Boolean(note.trim()))
+        setSaved(
+          Boolean(note.trim()) ||
+            needsMeasurement ||
+            needsInstallation ||
+            needsLifting
+        )
       } catch (e) {
         setError(e instanceof Error ? e.message : "Не удалось сохранить комментарий.")
       }
@@ -51,6 +80,38 @@ const ProjectNote = ({ cart, compact = false }: ProjectNoteProps) => {
         Укажите проём, этаж, сторону открывания, сроки, необходимость замера
         или монтажа. Менеджер увидит это до подтверждения заявки.
       </Text>
+      <div className="mt-4 grid gap-3 rounded-[20px] border border-stone-200 bg-stone-50 px-4 py-4">
+        <div className="flex items-center gap-3">
+          <Checkbox
+            id="needs_measurement"
+            checked={needsMeasurement}
+            onChange={() => setNeedsMeasurement((value) => !value)}
+          />
+          <Label htmlFor="needs_measurement" className="!transform-none text-sm">
+            Нужен замер перед подтверждением заказа
+          </Label>
+        </div>
+        <div className="flex items-center gap-3">
+          <Checkbox
+            id="needs_installation"
+            checked={needsInstallation}
+            onChange={() => setNeedsInstallation((value) => !value)}
+          />
+          <Label htmlFor="needs_installation" className="!transform-none text-sm">
+            Нужен монтаж под ключ
+          </Label>
+        </div>
+        <div className="flex items-center gap-3">
+          <Checkbox
+            id="needs_lifting"
+            checked={needsLifting}
+            onChange={() => setNeedsLifting((value) => !value)}
+          />
+          <Label htmlFor="needs_lifting" className="!transform-none text-sm">
+            Нужен подъём и занос на этаж
+          </Label>
+        </div>
+      </div>
       <Textarea
         className="mt-4 min-h-[132px] rounded-2xl border-stone-200"
         value={note}

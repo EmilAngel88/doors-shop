@@ -22,6 +22,12 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
   const projectNote = String(
     ((cart.metadata || {}) as Record<string, unknown>).project_note || ""
   ).trim()
+  const metadata = ((cart.metadata || {}) as Record<string, unknown>) || {}
+  const requestedServices = [
+    metadata.needs_measurement ? "Нужен замер" : null,
+    metadata.needs_installation ? "Нужен монтаж" : null,
+    metadata.needs_lifting ? "Нужен подъём и занос" : null,
+  ].filter(Boolean) as string[]
 
   return (
     <div className="bg-white">
@@ -60,6 +66,23 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
               <li>Сроки, доступность модели и дальнейшие шаги по оплате</li>
             </ul>
           </div>
+          {!!requestedServices.length && (
+            <div className="mb-6 rounded-[24px] border border-stone-200 bg-white px-4 py-4 text-sm leading-7 text-stone-700">
+              <p className="text-xs uppercase tracking-[0.16em] text-stone-400">
+                Отмеченные услуги
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {requestedServices.map((service) => (
+                  <span
+                    key={service}
+                    className="rounded-full bg-stone-100 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-stone-700"
+                  >
+                    {service}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
           {projectNote && (
             <div className="mb-6 rounded-[24px] border border-stone-200 bg-white px-4 py-4 text-sm leading-7 text-stone-700">
               <p className="text-xs uppercase tracking-[0.16em] text-stone-400">
