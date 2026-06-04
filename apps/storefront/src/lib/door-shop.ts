@@ -227,13 +227,37 @@ export const getDoorCategoryLabel = (product: HttpTypes.StoreProduct) => {
   return "Двери"
 }
 
-const PRODUCT_FALLBACK_IMAGE_MAP: Record<string, string> = {
-  "ferroni-city-comfort": "/product-fallbacks/ferroni-city-comfort.png",
-  "ferroni-thermo-house": "/product-fallbacks/ferroni-thermo-house.png",
-  "ferroni-mirror-hall": "/product-fallbacks/ferroni-mirror-hall.png",
-  "moi-dveri-linea": "/product-fallbacks/moi-dveri-linea.png",
-  "moi-dveri-classic-glass": "/product-fallbacks/moi-dveri-classic-glass.png",
-  "moi-dveri-loft-panel": "/product-fallbacks/moi-dveri-loft-panel.png",
+const PRODUCT_FALLBACK_IMAGE_MAP: Record<string, string[]> = {
+  "ferroni-city-comfort": [
+    "/product-fallbacks/ferroni-city-comfort-1.png",
+    "/product-fallbacks/ferroni-city-comfort-2.png",
+    "/product-fallbacks/ferroni-city-comfort-3.png",
+  ],
+  "ferroni-thermo-house": [
+    "/product-fallbacks/ferroni-thermo-house-1.png",
+    "/product-fallbacks/ferroni-thermo-house-2.png",
+    "/product-fallbacks/ferroni-thermo-house-3.png",
+  ],
+  "ferroni-mirror-hall": [
+    "/product-fallbacks/ferroni-mirror-hall-1.png",
+    "/product-fallbacks/ferroni-mirror-hall-2.png",
+    "/product-fallbacks/ferroni-mirror-hall-3.png",
+  ],
+  "moi-dveri-linea": [
+    "/product-fallbacks/moi-dveri-linea-1.png",
+    "/product-fallbacks/moi-dveri-linea-2.png",
+    "/product-fallbacks/moi-dveri-linea-3.png",
+  ],
+  "moi-dveri-classic-glass": [
+    "/product-fallbacks/moi-dveri-classic-glass-1.png",
+    "/product-fallbacks/moi-dveri-classic-glass-2.png",
+    "/product-fallbacks/moi-dveri-classic-glass-3.png",
+  ],
+  "moi-dveri-loft-panel": [
+    "/product-fallbacks/moi-dveri-loft-panel-1.png",
+    "/product-fallbacks/moi-dveri-loft-panel-2.png",
+    "/product-fallbacks/moi-dveri-loft-panel-3.png",
+  ],
 }
 
 const FERRONI_FALLBACK_IMAGE = "/catalog-preview/ferroni-cover.png"
@@ -252,8 +276,8 @@ export const getDoorCatalogFallbackImage = (
   const title = product.title?.toLowerCase() || ""
   const manufacturer = String(product.metadata?.manufacturer || "").toLowerCase()
 
-  if (handle && PRODUCT_FALLBACK_IMAGE_MAP[handle]) {
-    return PRODUCT_FALLBACK_IMAGE_MAP[handle]
+  if (handle && PRODUCT_FALLBACK_IMAGE_MAP[handle]?.length) {
+    return PRODUCT_FALLBACK_IMAGE_MAP[handle][0]
   }
 
   if (
@@ -275,21 +299,36 @@ export const getDoorCatalogFallbackImage = (
   return null
 }
 
+export const getDoorCatalogFallbackImages = (
+  product: ProductImageSource
+): string[] => {
+  const handle = product.handle?.toLowerCase() || ""
+
+  if (handle && PRODUCT_FALLBACK_IMAGE_MAP[handle]?.length) {
+    return PRODUCT_FALLBACK_IMAGE_MAP[handle]
+  }
+
+  const fallback = getDoorCatalogFallbackImage(product)
+
+  return fallback ? [fallback] : []
+}
+
 export const getProductImageSet = (product: HttpTypes.StoreProduct) => {
   if (product.images?.length) {
     return product.images
   }
 
-  const fallback = getDoorCatalogFallbackImage(product)
+  const fallbacks = getDoorCatalogFallbackImages(product)
 
-  if (!fallback) {
+  if (!fallbacks.length) {
     return []
   }
 
-  return [
-    {
-      id: `fallback-${product.handle || product.id}`,
-      url: fallback,
-    } as HttpTypes.StoreProductImage,
-  ]
+  return fallbacks.map(
+    (url, index) =>
+      ({
+        id: `fallback-${product.handle || product.id}-${index + 1}`,
+        url,
+      }) as HttpTypes.StoreProductImage
+  )
 }

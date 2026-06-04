@@ -31,12 +31,12 @@ const TARGET_PRODUCT_HANDLES = [
   "moi-dveri-loft-panel",
 ]
 const PRODUCT_THUMBNAILS = {
-  "ferroni-city-comfort": "/product-fallbacks/ferroni-city-comfort.png",
-  "ferroni-thermo-house": "/product-fallbacks/ferroni-thermo-house.png",
-  "ferroni-mirror-hall": "/product-fallbacks/ferroni-mirror-hall.png",
-  "moi-dveri-linea": "/product-fallbacks/moi-dveri-linea.png",
-  "moi-dveri-classic-glass": "/product-fallbacks/moi-dveri-classic-glass.png",
-  "moi-dveri-loft-panel": "/product-fallbacks/moi-dveri-loft-panel.png",
+  "ferroni-city-comfort": "/product-fallbacks/ferroni-city-comfort-1.png",
+  "ferroni-thermo-house": "/product-fallbacks/ferroni-thermo-house-1.png",
+  "ferroni-mirror-hall": "/product-fallbacks/ferroni-mirror-hall-1.png",
+  "moi-dveri-linea": "/product-fallbacks/moi-dveri-linea-1.png",
+  "moi-dveri-classic-glass": "/product-fallbacks/moi-dveri-classic-glass-1.png",
+  "moi-dveri-loft-panel": "/product-fallbacks/moi-dveri-loft-panel-1.png",
 } as const
 
 export default async function door_catalog_sync({
