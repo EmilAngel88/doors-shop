@@ -12,6 +12,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import ProductPrice from "../product-price"
 import MobileActions from "./mobile-actions"
 import { useRouter } from "next/navigation"
+import RequestSelectionButton from "@modules/site/components/request-selection-button"
 
 type ProductActionsProps = {
   product: HttpTypes.StoreProduct
@@ -162,6 +163,14 @@ export default function ProductActions({
 
         <ProductPrice product={product} variant={selectedVariant} />
 
+        {product.handle && (
+          <RequestSelectionButton
+            slug={product.handle}
+            title={product.title}
+            fullWidth
+          />
+        )}
+
         <Button
           onClick={handleAddToCart}
           disabled={
@@ -180,7 +189,7 @@ export default function ProductActions({
             ? "Выберите комплектацию"
             : !inStock || !isValidVariant
             ? "Нет в наличии"
-            : "В корзину"}
+            : "Добавить в заказ"}
         </Button>
         <MobileActions
           product={product}

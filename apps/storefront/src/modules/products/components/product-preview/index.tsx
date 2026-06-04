@@ -5,6 +5,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import Thumbnail from "../thumbnail"
 import PreviewPrice from "./price"
 import { getDoorCategoryLabel, getProductBadge } from "@lib/door-shop"
+import RequestSelectionButton from "@modules/site/components/request-selection-button"
 
 export default async function ProductPreview({
   product,
@@ -31,13 +32,13 @@ export default async function ProductPreview({
   const categoryLabel = getDoorCategoryLabel(product)
 
   return (
-    <LocalizedClientLink
-      href={`/products/${product.handle}`}
-      className="group block h-full"
+    <div
+      data-testid="product-wrapper"
+      className="flex h-full flex-col overflow-hidden rounded-[28px] border border-stone-200 bg-white p-4 shadow-[0_24px_60px_rgba(15,23,42,0.06)] transition-transform hover:-translate-y-1"
     >
-      <div
-        data-testid="product-wrapper"
-        className="flex h-full flex-col overflow-hidden rounded-[28px] border border-stone-200 bg-white p-4 shadow-[0_24px_60px_rgba(15,23,42,0.06)] transition-transform hover:-translate-y-1"
+      <LocalizedClientLink
+        href={`/products/${product.handle}`}
+        className="group flex h-full flex-col"
       >
         <div className="mb-4 flex items-center justify-between gap-3">
           <span className="text-[11px] uppercase tracking-[0.22em] text-stone-400">
@@ -58,7 +59,7 @@ export default async function ProductPreview({
         <div className="mt-5 flex flex-1 flex-col justify-between gap-4">
           <div>
             <Text
-              className="text-lg font-medium leading-7 text-stone-950"
+              className="text-lg font-medium leading-7 text-stone-950 transition-colors group-hover:text-stone-700"
               data-testid="product-title"
             >
               {product.title}
@@ -73,7 +74,16 @@ export default async function ProductPreview({
             <span className="text-sm font-medium text-stone-900">Подробнее</span>
           </div>
         </div>
-      </div>
-    </LocalizedClientLink>
+      </LocalizedClientLink>
+      {product.handle && (
+        <div className="mt-4">
+          <RequestSelectionButton
+            slug={product.handle}
+            title={product.title}
+            fullWidth
+          />
+        </div>
+      )}
+    </div>
   )
 }
