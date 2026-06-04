@@ -243,6 +243,21 @@ const PRODUCT_FALLBACK_IMAGE_MAP: Record<string, string[]> = {
     "/product-fallbacks/ferroni-mirror-hall-2.png",
     "/product-fallbacks/ferroni-mirror-hall-3.png",
   ],
+  "ferroni-guard-slate": [
+    "/product-fallbacks/ferroni-guard-slate-1.png",
+    "/product-fallbacks/ferroni-guard-slate-2.png",
+    "/product-fallbacks/ferroni-guard-slate-3.png",
+  ],
+  "ferroni-cottage-oak": [
+    "/product-fallbacks/ferroni-cottage-oak-1.png",
+    "/product-fallbacks/ferroni-cottage-oak-2.png",
+    "/product-fallbacks/ferroni-cottage-oak-3.png",
+  ],
+  "ferroni-urban-graphite": [
+    "/product-fallbacks/ferroni-urban-graphite-1.png",
+    "/product-fallbacks/ferroni-urban-graphite-2.png",
+    "/product-fallbacks/ferroni-urban-graphite-3.png",
+  ],
   "moi-dveri-linea": [
     "/product-fallbacks/moi-dveri-linea-1.png",
     "/product-fallbacks/moi-dveri-linea-2.png",
@@ -257,6 +272,21 @@ const PRODUCT_FALLBACK_IMAGE_MAP: Record<string, string[]> = {
     "/product-fallbacks/moi-dveri-loft-panel-1.png",
     "/product-fallbacks/moi-dveri-loft-panel-2.png",
     "/product-fallbacks/moi-dveri-loft-panel-3.png",
+  ],
+  "moi-dveri-neo-ash": [
+    "/product-fallbacks/moi-dveri-neo-ash-1.png",
+    "/product-fallbacks/moi-dveri-neo-ash-2.png",
+    "/product-fallbacks/moi-dveri-neo-ash-3.png",
+  ],
+  "moi-dveri-veranda-light": [
+    "/product-fallbacks/moi-dveri-veranda-light-1.png",
+    "/product-fallbacks/moi-dveri-veranda-light-2.png",
+    "/product-fallbacks/moi-dveri-veranda-light-3.png",
+  ],
+  "moi-dveri-studio-black-glass": [
+    "/product-fallbacks/moi-dveri-studio-black-glass-1.png",
+    "/product-fallbacks/moi-dveri-studio-black-glass-2.png",
+    "/product-fallbacks/moi-dveri-studio-black-glass-3.png",
   ],
 }
 

@@ -1,12 +1,19 @@
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { ShowcaseProduct } from "@lib/showcase-catalog"
 import RequestSelectionButton from "@modules/site/components/request-selection-button"
+import Thumbnail from "@modules/products/components/thumbnail"
+import { getDoorCatalogFallbackImage } from "@lib/door-shop"
 
 export default function ShowcaseCard({
   product,
 }: {
   product: ShowcaseProduct
 }) {
+  const previewImage = getDoorCatalogFallbackImage({
+    handle: product.slug,
+    title: product.title,
+  })
+
   return (
     <article className="flex h-full flex-col rounded-[28px] border border-stone-200 bg-white p-6 shadow-[0_24px_60px_rgba(15,23,42,0.06)] transition-transform hover:-translate-y-1">
       <div className="flex h-full flex-col">
@@ -29,6 +36,13 @@ export default function ShowcaseCard({
           ))}
         </div>
         <LocalizedClientLink href={`/catalog/item/${product.slug}`} className="group">
+          <div className="mt-5">
+            <Thumbnail
+              thumbnail={previewImage}
+              size="full"
+              className="border border-stone-100"
+            />
+          </div>
           <h3 className="mt-8 font-serif text-3xl text-stone-950 transition-colors group-hover:text-stone-700">
             {product.title}
           </h3>

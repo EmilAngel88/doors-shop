@@ -26,9 +26,15 @@ const PRODUCT_THUMBNAILS = {
   "ferroni-city-comfort": "/product-fallbacks/ferroni-city-comfort-1.png",
   "ferroni-thermo-house": "/product-fallbacks/ferroni-thermo-house-1.png",
   "ferroni-mirror-hall": "/product-fallbacks/ferroni-mirror-hall-1.png",
+  "ferroni-guard-slate": "/product-fallbacks/ferroni-guard-slate-1.png",
+  "ferroni-cottage-oak": "/product-fallbacks/ferroni-cottage-oak-1.png",
+  "ferroni-urban-graphite": "/product-fallbacks/ferroni-urban-graphite-1.png",
   "moi-dveri-linea": "/product-fallbacks/moi-dveri-linea-1.png",
   "moi-dveri-classic-glass": "/product-fallbacks/moi-dveri-classic-glass-1.png",
   "moi-dveri-loft-panel": "/product-fallbacks/moi-dveri-loft-panel-1.png",
+  "moi-dveri-neo-ash": "/product-fallbacks/moi-dveri-neo-ash-1.png",
+  "moi-dveri-veranda-light": "/product-fallbacks/moi-dveri-veranda-light-1.png",
+  "moi-dveri-studio-black-glass": "/product-fallbacks/moi-dveri-studio-black-glass-1.png",
 } as const;
 
 export default async function initial_data_seed({
@@ -533,6 +539,181 @@ export default async function initial_data_seed({
           ],
         },
         {
+          title: "Ferroni Guard Slate",
+          category_ids: [
+            categoryResult.find((cat) => cat.name === "Входные двери")!.id,
+          ],
+          description:
+            "Усиленная входная дверь для квартиры или офиса с акцентом на замковую группу, стабильную геометрию и строгую внешнюю отделку.",
+          handle: "ferroni-guard-slate",
+          thumbnail: PRODUCT_THUMBNAILS["ferroni-guard-slate"],
+          weight: 96000,
+          status: ProductStatus.PUBLISHED,
+          shipping_profile_id: shippingProfile.id,
+          collection_id:
+            collectionResult.find((collection) => collection.title === "Ferroni")
+              ?.id,
+          options: [
+            {
+              title: "Комплектация",
+              values: ["Базовая"],
+            },
+          ],
+          metadata: {
+            manufacturer: "Ferroni",
+            collection: "Защитные решения",
+            color: "Тёмный сланцевый декор",
+            style: "Строгий современный",
+            insulation: "Для квартиры и офиса",
+            seals: "3 контура уплотнения",
+            lock: "Усиленная замковая группа",
+            installation: "Монтаж по согласованию с проёмом",
+            warranty: "12 месяцев",
+            hit: true,
+          },
+          variants: [
+            {
+              title: "Базовая комплектация",
+              sku: "FERRONI-GUARD-SLATE-BASE",
+              options: {
+                Комплектация: "Базовая",
+              },
+              prices: [
+                {
+                  amount: 68000,
+                  currency_code: "eur",
+                },
+                {
+                  amount: 68000,
+                  currency_code: "usd",
+                },
+              ],
+            },
+          ],
+          sales_channels: [
+            {
+              id: defaultSalesChannel.id,
+            },
+          ],
+        },
+        {
+          title: "Ferroni Cottage Oak",
+          category_ids: [
+            categoryResult.find((cat) => cat.name === "Входные двери")!.id,
+          ],
+          description:
+            "Тёплая входная дверь для частного дома с древесным декором, наружным исполнением и расчётом под фасадный вход.",
+          handle: "ferroni-cottage-oak",
+          thumbnail: PRODUCT_THUMBNAILS["ferroni-cottage-oak"],
+          weight: 101000,
+          status: ProductStatus.PUBLISHED,
+          shipping_profile_id: shippingProfile.id,
+          collection_id:
+            collectionResult.find((collection) => collection.title === "Ferroni")
+              ?.id,
+          options: [
+            {
+              title: "Комплектация",
+              values: ["Базовая"],
+            },
+          ],
+          metadata: {
+            manufacturer: "Ferroni",
+            collection: "Для частного дома",
+            color: "Дубовый наружный декор",
+            style: "Тёплый дом",
+            insulation: "Усиленное утепление",
+            seals: "3 контура уплотнения",
+            thermal_break: "Да",
+            lock: "Основной и дополнительный замок",
+            installation: "Замер и монтаж под фасадный проём",
+            warranty: "12 месяцев",
+            made_to_measure: true,
+          },
+          variants: [
+            {
+              title: "Базовая комплектация",
+              sku: "FERRONI-COTTAGE-OAK-BASE",
+              options: {
+                Комплектация: "Базовая",
+              },
+              prices: [
+                {
+                  amount: 79000,
+                  currency_code: "eur",
+                },
+                {
+                  amount: 79000,
+                  currency_code: "usd",
+                },
+              ],
+            },
+          ],
+          sales_channels: [
+            {
+              id: defaultSalesChannel.id,
+            },
+          ],
+        },
+        {
+          title: "Ferroni Urban Graphite",
+          category_ids: [
+            categoryResult.find((cat) => cat.name === "Входные двери")!.id,
+          ],
+          description:
+            "Современная квартирная дверь в графитовом оформлении для интерьеров с тёмными акцентами и лаконичной прихожей.",
+          handle: "ferroni-urban-graphite",
+          thumbnail: PRODUCT_THUMBNAILS["ferroni-urban-graphite"],
+          weight: 91000,
+          status: ProductStatus.PUBLISHED,
+          shipping_profile_id: shippingProfile.id,
+          collection_id:
+            collectionResult.find((collection) => collection.title === "Ferroni")
+              ?.id,
+          options: [
+            {
+              title: "Комплектация",
+              values: ["Базовая"],
+            },
+          ],
+          metadata: {
+            manufacturer: "Ferroni",
+            collection: "Городские акцентные",
+            color: "Графитовый декор",
+            style: "Современный",
+            insulation: "Для квартиры",
+            seals: "2 контура уплотнения",
+            lock: "Комплект замков и ручка",
+            installation: "Монтаж в городской квартире",
+            warranty: "12 месяцев",
+            promo: true,
+          },
+          variants: [
+            {
+              title: "Базовая комплектация",
+              sku: "FERRONI-URBAN-GRAPHITE-BASE",
+              options: {
+                Комплектация: "Базовая",
+              },
+              prices: [
+                {
+                  amount: 58000,
+                  currency_code: "eur",
+                },
+                {
+                  amount: 58000,
+                  currency_code: "usd",
+                },
+              ],
+            },
+          ],
+          sales_channels: [
+            {
+              id: defaultSalesChannel.id,
+            },
+          ],
+        },
+        {
           title: "Мои Двери Linea",
           category_ids: [
             categoryResult.find((cat) => cat.name === "Межкомнатные двери")!.id,
@@ -743,6 +924,227 @@ export default async function initial_data_seed({
                 },
                 {
                   amount: 28500,
+                  currency_code: "usd",
+                },
+              ],
+            },
+          ],
+          sales_channels: [
+            {
+              id: defaultSalesChannel.id,
+            },
+          ],
+        },
+        {
+          title: "Мои Двери Neo Ash",
+          category_ids: [
+            categoryResult.find((cat) => cat.name === "Межкомнатные двери")!.id,
+          ],
+          description:
+            "Современная межкомнатная дверь в светлом декоре ясень для спокойных интерьеров, где нужна единая серия на несколько комнат.",
+          handle: "moi-dveri-neo-ash",
+          thumbnail: PRODUCT_THUMBNAILS["moi-dveri-neo-ash"],
+          weight: 34500,
+          status: ProductStatus.PUBLISHED,
+          shipping_profile_id: shippingProfile.id,
+          collection_id:
+            collectionResult.find((collection) => collection.title === "Мои Двери")
+              ?.id,
+          options: [
+            {
+              title: "Размер",
+              values: ["700x2000", "800x2000"],
+            },
+          ],
+          metadata: {
+            manufacturer: "Мои Двери",
+            collection: "Современные коллекции",
+            coating: "Декор светлый ясень",
+            color: "Светлый ясень",
+            style: "Современный",
+            glass: "Нет",
+            installation: "Монтаж межкомнатной двери под ключ",
+            warranty: "12 месяцев",
+          },
+          variants: [
+            {
+              title: "Полотно 700x2000",
+              sku: "MOI-DVERI-NEO-ASH-700",
+              options: {
+                Размер: "700x2000",
+              },
+              prices: [
+                {
+                  amount: 21500,
+                  currency_code: "eur",
+                },
+                {
+                  amount: 21500,
+                  currency_code: "usd",
+                },
+              ],
+            },
+            {
+              title: "Полотно 800x2000",
+              sku: "MOI-DVERI-NEO-ASH-800",
+              options: {
+                Размер: "800x2000",
+              },
+              prices: [
+                {
+                  amount: 22500,
+                  currency_code: "eur",
+                },
+                {
+                  amount: 22500,
+                  currency_code: "usd",
+                },
+              ],
+            },
+          ],
+          sales_channels: [
+            {
+              id: defaultSalesChannel.id,
+            },
+          ],
+        },
+        {
+          title: "Мои Двери Veranda Light",
+          category_ids: [
+            categoryResult.find((cat) => cat.name === "Межкомнатные двери")!.id,
+          ],
+          description:
+            "Светлая межкомнатная дверь для жилых и проходных зон, где важно добавить света, мягкой отделки и аккуратной интерьерной подачи.",
+          handle: "moi-dveri-veranda-light",
+          thumbnail: PRODUCT_THUMBNAILS["moi-dveri-veranda-light"],
+          weight: 35200,
+          status: ProductStatus.PUBLISHED,
+          shipping_profile_id: shippingProfile.id,
+          collection_id:
+            collectionResult.find((collection) => collection.title === "Мои Двери")
+              ?.id,
+          options: [
+            {
+              title: "Размер",
+              values: ["700x2000", "800x2000"],
+            },
+          ],
+          metadata: {
+            manufacturer: "Мои Двери",
+            collection: "Светлые решения",
+            coating: "Светлая эмаль",
+            color: "Молочный светлый",
+            style: "Мягкая классика",
+            glass: "Нет",
+            installation: "Монтаж межкомнатной двери под ключ",
+            warranty: "12 месяцев",
+            sale: true,
+          },
+          variants: [
+            {
+              title: "Полотно 700x2000",
+              sku: "MOI-DVERI-VERANDA-LIGHT-700",
+              options: {
+                Размер: "700x2000",
+              },
+              prices: [
+                {
+                  amount: 23000,
+                  currency_code: "eur",
+                },
+                {
+                  amount: 23000,
+                  currency_code: "usd",
+                },
+              ],
+            },
+            {
+              title: "Полотно 800x2000",
+              sku: "MOI-DVERI-VERANDA-LIGHT-800",
+              options: {
+                Размер: "800x2000",
+              },
+              prices: [
+                {
+                  amount: 24000,
+                  currency_code: "eur",
+                },
+                {
+                  amount: 24000,
+                  currency_code: "usd",
+                },
+              ],
+            },
+          ],
+          sales_channels: [
+            {
+              id: defaultSalesChannel.id,
+            },
+          ],
+        },
+        {
+          title: "Мои Двери Studio Black Glass",
+          category_ids: [
+            categoryResult.find((cat) => cat.name === "Межкомнатные двери")!.id,
+          ],
+          description:
+            "Акцентная межкомнатная дверь с тёмным профилем и стеклом для студий, кабинетов и современных квартирных интерьеров.",
+          handle: "moi-dveri-studio-black-glass",
+          thumbnail: PRODUCT_THUMBNAILS["moi-dveri-studio-black-glass"],
+          weight: 37800,
+          status: ProductStatus.PUBLISHED,
+          shipping_profile_id: shippingProfile.id,
+          collection_id:
+            collectionResult.find((collection) => collection.title === "Мои Двери")
+              ?.id,
+          options: [
+            {
+              title: "Размер",
+              values: ["700x2000", "800x2000"],
+            },
+          ],
+          metadata: {
+            manufacturer: "Мои Двери",
+            collection: "Акцентные модели",
+            coating: "Тёмный профиль",
+            color: "Чёрный графит",
+            style: "Studio / Loft",
+            glass: "Да",
+            installation: "Монтаж межкомнатной двери под ключ",
+            warranty: "12 месяцев",
+            promo: true,
+          },
+          variants: [
+            {
+              title: "Полотно 700x2000",
+              sku: "MOI-DVERI-STUDIO-BLACK-GLASS-700",
+              options: {
+                Размер: "700x2000",
+              },
+              prices: [
+                {
+                  amount: 29500,
+                  currency_code: "eur",
+                },
+                {
+                  amount: 29500,
+                  currency_code: "usd",
+                },
+              ],
+            },
+            {
+              title: "Полотно 800x2000",
+              sku: "MOI-DVERI-STUDIO-BLACK-GLASS-800",
+              options: {
+                Размер: "800x2000",
+              },
+              prices: [
+                {
+                  amount: 30500,
+                  currency_code: "eur",
+                },
+                {
+                  amount: 30500,
                   currency_code: "usd",
                 },
               ],
