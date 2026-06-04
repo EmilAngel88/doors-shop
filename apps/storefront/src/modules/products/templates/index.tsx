@@ -11,7 +11,13 @@ import { notFound } from "next/navigation"
 import { HttpTypes } from "@medusajs/types"
 
 import ProductActionsWrapper from "./product-actions-wrapper"
-import { getProductImageSet } from "@lib/door-shop"
+import {
+  COMMERCIAL_PROMISES,
+  getProductEstimateItems,
+  getProductImageSet,
+  getProductScenarioLabel,
+  getProductSignals,
+} from "@lib/door-shop"
 
 type ProductTemplateProps = {
   product: HttpTypes.StoreProduct
@@ -31,6 +37,10 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
   }
 
   const galleryImages = images.length ? images : getProductImageSet(product)
+  const scenarioLabel = getProductScenarioLabel(product)
+  const productSignals = getProductSignals(product).slice(0, 4)
+  const estimateItems = getProductEstimateItems(product).slice(0, 3)
+  const trustItems = COMMERCIAL_PROMISES.slice(0, 3)
 
   return (
     <>
@@ -44,30 +54,109 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
             <ImageGallery images={galleryImages} />
           </div>
           <div className="flex w-full flex-col gap-y-8 xl:sticky xl:top-32">
-            <div className="rounded-[28px] border border-stone-200 bg-white p-6 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
+            <div className="overflow-hidden rounded-[30px] border border-stone-200 bg-white shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
+              <div className="border-b border-stone-200 bg-[linear-gradient(180deg,_#faf7f2_0%,_#f5efe6_100%)] px-6 py-6">
+                <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
+                  Заказ и комплектация
+                </p>
+                <h3 className="mt-3 font-serif text-3xl leading-tight text-stone-950">
+                  Подтвердим состав, смету и монтаж до финального оформления
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-stone-600">
+                  Эта модель подходит для сценария:{" "}
+                  <span className="font-medium text-stone-900">
+                    {scenarioLabel}
+                  </span>
+                  .
+                </p>
+                {!!productSignals.length && (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {productSignals.map((signal) => (
+                      <span
+                        key={signal}
+                        className="rounded-full bg-white px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-stone-700 shadow-[0_8px_20px_rgba(15,23,42,0.04)]"
+                      >
+                        {signal}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <div className="px-6 py-6">
+                <div className="rounded-[24px] border border-stone-200 bg-stone-50 px-5 py-5">
+                  <p className="text-xs uppercase tracking-[0.22em] text-stone-400">
+                    Что обычно входит в расчёт
+                  </p>
+                  <div className="mt-4 grid gap-3">
+                    {estimateItems.map((item) => (
+                      <div
+                        key={item}
+                        className="rounded-2xl bg-white px-4 py-3 text-sm leading-6 text-stone-700"
+                      >
+                        {item}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="mt-6">
+                  <Suspense
+                    fallback={
+                      <ProductActions
+                        disabled={true}
+                        product={product}
+                        region={region}
+                      />
+                    }
+                  >
+                    <ProductActionsWrapper id={product.id} region={region} />
+                  </Suspense>
+                </div>
+                <div className="mt-6 grid gap-3">
+                  {trustItems.map((item) => (
+                    <div
+                      key={item.title}
+                      className="rounded-2xl border border-stone-100 px-4 py-4"
+                    >
+                      <p className="text-sm font-medium text-stone-900">
+                        {item.title}
+                      </p>
+                      <p className="mt-2 text-sm leading-6 text-stone-600">
+                        {item.text}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-6 rounded-[24px] bg-stone-950 px-5 py-5 text-white">
+                  <p className="text-xs uppercase tracking-[0.22em] text-stone-300">
+                    Если сомневаетесь в размере
+                  </p>
+                  <p className="mt-3 text-sm leading-7 text-stone-100">
+                    Оставьте заявку на подбор или замер. Менеджер поможет
+                    проверить проём, открывание, доборы и монтаж ещё до
+                    подтверждения заказа.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="rounded-[30px] border border-stone-200 bg-white p-6 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
               <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
-                Покупка и комплектование
+                Быстрый вопрос по модели
               </p>
-              <div className="mt-6">
+              <div className="mt-5">
                 <Suspense
                   fallback={
-                    <ProductActions
-                      disabled={true}
-                      product={product}
-                      region={region}
-                    />
+                    <div className="h-32 animate-pulse rounded-[24px] bg-stone-100" />
                   }
                 >
-                  <ProductActionsWrapper id={product.id} region={region} />
+                  <LeadForm
+                    type="consultation"
+                    compact
+                    title="Нужна комплектация под ваш проём?"
+                    description="Оставьте контакты. Поможем подобрать размер, открывание, коробку и фурнитуру."
+                  />
                 </Suspense>
               </div>
             </div>
-            <LeadForm
-              type="consultation"
-              compact
-              title="Нужна комплектация под ваш проём?"
-              description="Оставьте контакты. Поможем подобрать размер, открывание, коробку и фурнитуру."
-            />
           </div>
         </div>
       </div>

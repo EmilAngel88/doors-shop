@@ -170,6 +170,7 @@ export default function ProductActions({
             slug={product.handle}
             title={product.title}
             fullWidth
+            ctaLabel="Добавить в подборку"
           />
         )}
 

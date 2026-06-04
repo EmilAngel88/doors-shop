@@ -7,10 +7,12 @@ export default function RequestSelectionButton({
   slug,
   title,
   fullWidth = false,
+  ctaLabel,
 }: {
   slug: string
   title: string
   fullWidth?: boolean
+  ctaLabel?: string
 }) {
   const { hasItem, addItem, removeItem } = useRequestSelection()
   const selected = hasItem(slug)
@@ -37,7 +39,7 @@ export default function RequestSelectionButton({
       }}
       data-testid={`request-selection-${slug}`}
     >
-      {selected ? "Убрать из заявки" : `В заявку: ${title}`}
+      {selected ? "Убрать из заявки" : ctaLabel || `В заявку: ${title}`}
     </Button>
   )
 }
