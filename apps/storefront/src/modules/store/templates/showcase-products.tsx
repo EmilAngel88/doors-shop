@@ -6,6 +6,7 @@ import {
   SHOWCASE_SEGMENTS,
   ShowcaseProduct,
 } from "@lib/showcase-catalog"
+import { matchesShowcaseCatalogFilters } from "@lib/catalog-filters"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 
 const PAGE_SIZE = 6
@@ -34,18 +35,29 @@ export default function ShowcaseProducts({
   sortBy,
   branch,
   segment,
+  style,
+  feature,
+  tone,
 }: {
   page: number
   sortBy: SortOptions
   branch?: string
   segment?: string
+  style?: string
+  feature?: string
+  tone?: string
 }) {
   const filtered = SHOWCASE_PRODUCTS.filter((product) => {
     const matchesBranch = branch ? product.branch === branch : true
     const matchesSegment =
       segment && segment !== "all" ? product.segment === segment : true
+    const matchesFilters = matchesShowcaseCatalogFilters(product, {
+      style,
+      feature,
+      tone,
+    })
 
-    return matchesBranch && matchesSegment
+    return matchesBranch && matchesSegment && matchesFilters
   })
 
   const sorted = sortShowcaseProducts(filtered, sortBy)

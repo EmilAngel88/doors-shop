@@ -9,12 +9,18 @@ const StoreTemplate = ({
   page,
   branch,
   segment,
+  style,
+  feature,
+  tone,
   countryCode,
 }: {
   sortBy?: SortOptions
   page?: string
   branch?: string
   segment?: string
+  style?: string
+  feature?: string
+  tone?: string
   countryCode: string
 }) => {
   const pageNumber = page ? parseInt(page) : 1
@@ -67,13 +73,23 @@ const StoreTemplate = ({
         </p>
       </div>
       <div className="flex flex-col small:flex-row small:items-start">
-        <RefinementList sortBy={sort} branch={branch} segment={segment} />
+        <RefinementList
+          sortBy={sort}
+          branch={branch}
+          segment={segment}
+          style={style}
+          feature={feature}
+          tone={tone}
+        />
         <div className="w-full">
           <CatalogProducts
             page={pageNumber}
             sortBy={sort}
             branch={branch}
             segment={segment}
+            style={style}
+            feature={feature}
+            tone={tone}
             countryCode={countryCode}
           />
         </div>
