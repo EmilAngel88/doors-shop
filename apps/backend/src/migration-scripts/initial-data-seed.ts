@@ -22,8 +22,14 @@ import {
   linkSalesChannelsToStockLocationWorkflow,
 } from "@medusajs/medusa/core-flows";
 
-const FERRONI_THUMBNAIL = "/catalog-preview/ferroni-cover.png";
-const MOI_DVERI_THUMBNAIL = "/catalog-preview/moi-dveri-cover.png";
+const PRODUCT_THUMBNAILS = {
+  "ferroni-city-comfort": "/product-fallbacks/ferroni-city-comfort.png",
+  "ferroni-thermo-house": "/product-fallbacks/ferroni-thermo-house.png",
+  "ferroni-mirror-hall": "/product-fallbacks/ferroni-mirror-hall.png",
+  "moi-dveri-linea": "/product-fallbacks/moi-dveri-linea.png",
+  "moi-dveri-classic-glass": "/product-fallbacks/moi-dveri-classic-glass.png",
+  "moi-dveri-loft-panel": "/product-fallbacks/moi-dveri-loft-panel.png",
+} as const;
 
 export default async function initial_data_seed({
   container,
@@ -356,7 +362,7 @@ export default async function initial_data_seed({
           description:
             "Квартирная входная дверь с декоративной внутренней панелью, базовой шумоизоляцией и сборкой под типовой городской проём.",
           handle: "ferroni-city-comfort",
-          thumbnail: FERRONI_THUMBNAIL,
+          thumbnail: PRODUCT_THUMBNAILS["ferroni-city-comfort"],
           weight: 90000,
           status: ProductStatus.PUBLISHED,
           shipping_profile_id: shippingProfile.id,
@@ -415,7 +421,7 @@ export default async function initial_data_seed({
           description:
             "Уличная входная дверь для частного дома с усиленным утеплением, наружным режимом эксплуатации и подбором через замер.",
           handle: "ferroni-thermo-house",
-          thumbnail: FERRONI_THUMBNAIL,
+          thumbnail: PRODUCT_THUMBNAILS["ferroni-thermo-house"],
           weight: 98000,
           status: ProductStatus.PUBLISHED,
           shipping_profile_id: shippingProfile.id,
@@ -475,7 +481,7 @@ export default async function initial_data_seed({
           description:
             "Входная дверь для квартиры с зеркалом на внутренней панели и визуальным акцентом для компактной прихожей.",
           handle: "ferroni-mirror-hall",
-          thumbnail: FERRONI_THUMBNAIL,
+          thumbnail: PRODUCT_THUMBNAILS["ferroni-mirror-hall"],
           weight: 93000,
           status: ProductStatus.PUBLISHED,
           shipping_profile_id: shippingProfile.id,
@@ -534,7 +540,7 @@ export default async function initial_data_seed({
           description:
             "Современная межкомнатная дверь с лаконичной геометрией и продажей комплектом под один проём.",
           handle: "moi-dveri-linea",
-          thumbnail: MOI_DVERI_THUMBNAIL,
+          thumbnail: PRODUCT_THUMBNAILS["moi-dveri-linea"],
           weight: 35000,
           status: ProductStatus.PUBLISHED,
           shipping_profile_id: shippingProfile.id,
@@ -608,7 +614,7 @@ export default async function initial_data_seed({
           description:
             "Классическая межкомнатная дверь со стеклом для жилых зон, где важны свет, аккуратная подача и комплектация на несколько комнат.",
           handle: "moi-dveri-classic-glass",
-          thumbnail: MOI_DVERI_THUMBNAIL,
+          thumbnail: PRODUCT_THUMBNAILS["moi-dveri-classic-glass"],
           weight: 36000,
           status: ProductStatus.PUBLISHED,
           shipping_profile_id: shippingProfile.id,
@@ -682,7 +688,7 @@ export default async function initial_data_seed({
           description:
             "Акцентная межкомнатная дверь для современных и loft-интерьеров с подбором ручек, погонажа и комплектующих под проект.",
           handle: "moi-dveri-loft-panel",
-          thumbnail: MOI_DVERI_THUMBNAIL,
+          thumbnail: PRODUCT_THUMBNAILS["moi-dveri-loft-panel"],
           weight: 37000,
           status: ProductStatus.PUBLISHED,
           shipping_profile_id: shippingProfile.id,

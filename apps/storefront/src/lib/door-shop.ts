@@ -227,6 +227,15 @@ export const getDoorCategoryLabel = (product: HttpTypes.StoreProduct) => {
   return "Двери"
 }
 
+const PRODUCT_FALLBACK_IMAGE_MAP: Record<string, string> = {
+  "ferroni-city-comfort": "/product-fallbacks/ferroni-city-comfort.png",
+  "ferroni-thermo-house": "/product-fallbacks/ferroni-thermo-house.png",
+  "ferroni-mirror-hall": "/product-fallbacks/ferroni-mirror-hall.png",
+  "moi-dveri-linea": "/product-fallbacks/moi-dveri-linea.png",
+  "moi-dveri-classic-glass": "/product-fallbacks/moi-dveri-classic-glass.png",
+  "moi-dveri-loft-panel": "/product-fallbacks/moi-dveri-loft-panel.png",
+}
+
 const FERRONI_FALLBACK_IMAGE = "/catalog-preview/ferroni-cover.png"
 const MOI_DVERI_FALLBACK_IMAGE = "/catalog-preview/moi-dveri-cover.png"
 
@@ -242,6 +251,10 @@ export const getDoorCatalogFallbackImage = (
   const handle = product.handle?.toLowerCase() || ""
   const title = product.title?.toLowerCase() || ""
   const manufacturer = String(product.metadata?.manufacturer || "").toLowerCase()
+
+  if (handle && PRODUCT_FALLBACK_IMAGE_MAP[handle]) {
+    return PRODUCT_FALLBACK_IMAGE_MAP[handle]
+  }
 
   if (
     handle.startsWith("ferroni-") ||
