@@ -4,7 +4,12 @@ import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Thumbnail from "../thumbnail"
 import PreviewPrice from "./price"
-import { getDoorCategoryLabel, getProductBadge } from "@lib/door-shop"
+import {
+  getDoorCatalogFallbackImage,
+  getDoorCategoryLabel,
+  getProductBadge,
+  getProductImageSet,
+} from "@lib/door-shop"
 import RequestSelectionButton from "@modules/site/components/request-selection-button"
 
 export default async function ProductPreview({
@@ -30,6 +35,7 @@ export default async function ProductPreview({
   })
   const badge = getProductBadge(product)
   const categoryLabel = getDoorCategoryLabel(product)
+  const fallbackImage = getDoorCatalogFallbackImage(product)
 
   return (
     <div
@@ -51,8 +57,8 @@ export default async function ProductPreview({
           )}
         </div>
         <Thumbnail
-          thumbnail={product.thumbnail}
-          images={product.images}
+          thumbnail={product.thumbnail || fallbackImage}
+          images={getProductImageSet(product)}
           size="full"
           isFeatured={isFeatured}
         />

@@ -226,3 +226,57 @@ export const getDoorCategoryLabel = (product: HttpTypes.StoreProduct) => {
 
   return "Двери"
 }
+
+const FERRONI_FALLBACK_IMAGE = "/catalog-preview/ferroni-cover.png"
+const MOI_DVERI_FALLBACK_IMAGE = "/catalog-preview/moi-dveri-cover.png"
+
+type ProductImageSource = {
+  handle?: string | null
+  title?: string | null
+  metadata?: Record<string, unknown> | null
+}
+
+export const getDoorCatalogFallbackImage = (
+  product: ProductImageSource
+): string | null => {
+  const handle = product.handle?.toLowerCase() || ""
+  const title = product.title?.toLowerCase() || ""
+  const manufacturer = String(product.metadata?.manufacturer || "").toLowerCase()
+
+  if (
+    handle.startsWith("ferroni-") ||
+    title.includes("ferroni") ||
+    manufacturer.includes("ferroni")
+  ) {
+    return FERRONI_FALLBACK_IMAGE
+  }
+
+  if (
+    handle.startsWith("moi-dveri-") ||
+    title.includes("мои двери") ||
+    manufacturer.includes("мои двери")
+  ) {
+    return MOI_DVERI_FALLBACK_IMAGE
+  }
+
+  return null
+}
+
+export const getProductImageSet = (product: HttpTypes.StoreProduct) => {
+  if (product.images?.length) {
+    return product.images
+  }
+
+  const fallback = getDoorCatalogFallbackImage(product)
+
+  if (!fallback) {
+    return []
+  }
+
+  return [
+    {
+      id: `fallback-${product.handle || product.id}`,
+      url: fallback,
+    } as HttpTypes.StoreProductImage,
+  ]
+}

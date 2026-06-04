@@ -13,6 +13,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import Spinner from "@modules/common/icons/spinner"
 import Thumbnail from "@modules/products/components/thumbnail"
 import { useState } from "react"
+import { getDoorCatalogFallbackImage } from "@lib/door-shop"
 
 type ItemProps = {
   item: HttpTypes.StoreCartLineItem
@@ -23,6 +24,10 @@ type ItemProps = {
 const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
   const [updating, setUpdating] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const fallbackImage = getDoorCatalogFallbackImage({
+    handle: item.product_handle,
+    title: item.product_title,
+  })
 
   const changeQuantity = async (quantity: number) => {
     setError(null)
@@ -55,7 +60,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
           })}
         >
           <Thumbnail
-            thumbnail={item.thumbnail}
+            thumbnail={item.thumbnail || fallbackImage}
             images={item.variant?.product?.images}
             size="square"
           />

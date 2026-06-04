@@ -12,6 +12,7 @@ import { notFound } from "next/navigation"
 import { HttpTypes } from "@medusajs/types"
 
 import ProductActionsWrapper from "./product-actions-wrapper"
+import { getProductImageSet } from "@lib/door-shop"
 
 type ProductTemplateProps = {
   product: HttpTypes.StoreProduct
@@ -30,6 +31,8 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
     return notFound()
   }
 
+  const galleryImages = images.length ? images : getProductImageSet(product)
+
   return (
     <>
       <div className="content-container py-8" data-testid="product-container">
@@ -39,7 +42,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
             <ProductTabs product={product} />
           </div>
           <div className="block w-full">
-            <ImageGallery images={images} />
+            <ImageGallery images={galleryImages} />
           </div>
           <div className="flex w-full flex-col gap-y-8 xl:sticky xl:top-32">
             <div className="rounded-[28px] border border-stone-200 bg-white p-6 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
