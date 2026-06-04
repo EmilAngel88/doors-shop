@@ -13,14 +13,21 @@ export const convertToLocale = ({
   currency_code,
   minimumFractionDigits,
   maximumFractionDigits,
-  locale = "en-US",
+  locale,
 }: ConvertToLocaleParams) => {
+  const normalizedCurrency = currency_code?.toLowerCase()
+  const resolvedLocale = locale ?? (normalizedCurrency === "rub" ? "ru-RU" : "en-US")
+  const resolvedMinimumFractionDigits =
+    minimumFractionDigits ?? (normalizedCurrency === "rub" ? 0 : undefined)
+  const resolvedMaximumFractionDigits =
+    maximumFractionDigits ?? (normalizedCurrency === "rub" ? 0 : undefined)
+
   return currency_code && !isEmpty(currency_code)
-    ? new Intl.NumberFormat(locale, {
+    ? new Intl.NumberFormat(resolvedLocale, {
         style: "currency",
         currency: currency_code,
-        minimumFractionDigits,
-        maximumFractionDigits,
+        minimumFractionDigits: resolvedMinimumFractionDigits,
+        maximumFractionDigits: resolvedMaximumFractionDigits,
       }).format(amount)
     : amount.toString()
 }

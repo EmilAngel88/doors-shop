@@ -95,12 +95,8 @@ export default async function initial_data_seed({
           name: "Империя Дверей",
           supported_currencies: [
             {
-              currency_code: "eur",
+              currency_code: "rub",
               is_default: true,
-            },
-            {
-              currency_code: "usd",
-              is_default: false,
             },
           ],
           default_sales_channel_id: defaultSalesChannel.id,
@@ -114,8 +110,8 @@ export default async function initial_data_seed({
     input: {
       regions: [
         {
-          name: "Europe",
-          currency_code: "eur",
+          name: "Россия",
+          currency_code: "rub",
           countries,
           payment_providers: ["pp_system_default"],
         },
@@ -143,8 +139,8 @@ export default async function initial_data_seed({
         {
           name: "Склад дверных комплектов",
           address: {
-            city: "Krasnodar",
-            country_code: "DK",
+            city: "Краснодар",
+            country_code: "RU",
             address_1: "",
           },
         },
@@ -234,16 +230,12 @@ export default async function initial_data_seed({
         },
         prices: [
           {
-            currency_code: "usd",
-            amount: 10,
-          },
-          {
-            currency_code: "eur",
-            amount: 10,
+            currency_code: "rub",
+            amount: 2500,
           },
           {
             region_id: region.id,
-            amount: 10,
+            amount: 2500,
           },
         ],
         rules: [
@@ -272,16 +264,12 @@ export default async function initial_data_seed({
         },
         prices: [
           {
-            currency_code: "usd",
-            amount: 10,
-          },
-          {
-            currency_code: "eur",
-            amount: 10,
+            currency_code: "rub",
+            amount: 8500,
           },
           {
             region_id: region.id,
-            amount: 10,
+            amount: 8500,
           },
         ],
         rules: [
@@ -404,11 +392,7 @@ export default async function initial_data_seed({
               prices: [
                 {
                   amount: 52000,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 52000,
-                  currency_code: "usd",
+                  currency_code: "rub",
                 },
               ],
             },
@@ -464,11 +448,7 @@ export default async function initial_data_seed({
               prices: [
                 {
                   amount: 74000,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 74000,
-                  currency_code: "usd",
+                  currency_code: "rub",
                 },
               ],
             },
@@ -523,11 +503,7 @@ export default async function initial_data_seed({
               prices: [
                 {
                   amount: 61000,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 61000,
-                  currency_code: "usd",
+                  currency_code: "rub",
                 },
               ],
             },
@@ -581,11 +557,7 @@ export default async function initial_data_seed({
               prices: [
                 {
                   amount: 68000,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 68000,
-                  currency_code: "usd",
+                  currency_code: "rub",
                 },
               ],
             },
@@ -640,11 +612,7 @@ export default async function initial_data_seed({
               prices: [
                 {
                   amount: 79000,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 79000,
-                  currency_code: "usd",
+                  currency_code: "rub",
                 },
               ],
             },
@@ -698,11 +666,7 @@ export default async function initial_data_seed({
               prices: [
                 {
                   amount: 58000,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 58000,
-                  currency_code: "usd",
+                  currency_code: "rub",
                 },
               ],
             },
@@ -755,11 +719,7 @@ export default async function initial_data_seed({
               prices: [
                 {
                   amount: 19500,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 19500,
-                  currency_code: "usd",
+                  currency_code: "rub",
                 },
               ],
             },
@@ -772,11 +732,7 @@ export default async function initial_data_seed({
               prices: [
                 {
                   amount: 20500,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 20500,
-                  currency_code: "usd",
+                  currency_code: "rub",
                 },
               ],
             },
@@ -829,11 +785,7 @@ export default async function initial_data_seed({
               prices: [
                 {
                   amount: 24000,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 24000,
-                  currency_code: "usd",
+                  currency_code: "rub",
                 },
               ],
             },
@@ -846,11 +798,7 @@ export default async function initial_data_seed({
               prices: [
                 {
                   amount: 25000,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 25000,
-                  currency_code: "usd",
+                  currency_code: "rub",
                 },
               ],
             },
@@ -903,11 +851,7 @@ export default async function initial_data_seed({
               prices: [
                 {
                   amount: 27500,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 27500,
-                  currency_code: "usd",
+                  currency_code: "rub",
                 },
               ],
             },
@@ -920,11 +864,7 @@ export default async function initial_data_seed({
               prices: [
                 {
                   amount: 28500,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 28500,
-                  currency_code: "usd",
+                  currency_code: "rub",
                 },
               ],
             },
@@ -976,11 +916,7 @@ export default async function initial_data_seed({
               prices: [
                 {
                   amount: 21500,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 21500,
-                  currency_code: "usd",
+                  currency_code: "rub",
                 },
               ],
             },
@@ -993,11 +929,7 @@ export default async function initial_data_seed({
               prices: [
                 {
                   amount: 22500,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 22500,
-                  currency_code: "usd",
+                  currency_code: "rub",
                 },
               ],
             },
@@ -1050,11 +982,7 @@ export default async function initial_data_seed({
               prices: [
                 {
                   amount: 23000,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 23000,
-                  currency_code: "usd",
+                  currency_code: "rub",
                 },
               ],
             },
@@ -1067,11 +995,7 @@ export default async function initial_data_seed({
               prices: [
                 {
                   amount: 24000,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 24000,
-                  currency_code: "usd",
+                  currency_code: "rub",
                 },
               ],
             },
@@ -1124,11 +1048,7 @@ export default async function initial_data_seed({
               prices: [
                 {
                   amount: 29500,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 29500,
-                  currency_code: "usd",
+                  currency_code: "rub",
                 },
               ],
             },
@@ -1141,11 +1061,7 @@ export default async function initial_data_seed({
               prices: [
                 {
                   amount: 30500,
-                  currency_code: "eur",
-                },
-                {
-                  amount: 30500,
-                  currency_code: "usd",
+                  currency_code: "rub",
                 },
               ],
             },

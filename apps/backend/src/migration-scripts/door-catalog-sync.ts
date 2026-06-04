@@ -210,8 +210,7 @@ export default async function door_catalog_sync({
                 Комплектация: "Базовая",
               },
               prices: [
-                { amount: 52000, currency_code: "eur" },
-                { amount: 52000, currency_code: "usd" },
+                { amount: 52000, currency_code: "rub" },
               ],
             },
           ],
@@ -256,8 +255,7 @@ export default async function door_catalog_sync({
                 Комплектация: "Базовая",
               },
               prices: [
-                { amount: 74000, currency_code: "eur" },
-                { amount: 74000, currency_code: "usd" },
+                { amount: 74000, currency_code: "rub" },
               ],
             },
           ],
@@ -301,8 +299,7 @@ export default async function door_catalog_sync({
                 Комплектация: "Базовая",
               },
               prices: [
-                { amount: 61000, currency_code: "eur" },
-                { amount: 61000, currency_code: "usd" },
+                { amount: 61000, currency_code: "rub" },
               ],
             },
           ],
@@ -338,8 +335,7 @@ export default async function door_catalog_sync({
               sku: "FERRONI-GUARD-SLATE-BASE",
               options: { Комплектация: "Базовая" },
               prices: [
-                { amount: 68000, currency_code: "eur" },
-                { amount: 68000, currency_code: "usd" },
+                { amount: 68000, currency_code: "rub" },
               ],
             },
           ],
@@ -376,8 +372,7 @@ export default async function door_catalog_sync({
               sku: "FERRONI-COTTAGE-OAK-BASE",
               options: { Комплектация: "Базовая" },
               prices: [
-                { amount: 79000, currency_code: "eur" },
-                { amount: 79000, currency_code: "usd" },
+                { amount: 79000, currency_code: "rub" },
               ],
             },
           ],
@@ -413,8 +408,7 @@ export default async function door_catalog_sync({
               sku: "FERRONI-URBAN-GRAPHITE-BASE",
               options: { Комплектация: "Базовая" },
               prices: [
-                { amount: 58000, currency_code: "eur" },
-                { amount: 58000, currency_code: "usd" },
+                { amount: 58000, currency_code: "rub" },
               ],
             },
           ],
@@ -456,8 +450,7 @@ export default async function door_catalog_sync({
                 Размер: "700x2000",
               },
               prices: [
-                { amount: 19500, currency_code: "eur" },
-                { amount: 19500, currency_code: "usd" },
+                { amount: 19500, currency_code: "rub" },
               ],
             },
             {
@@ -467,8 +460,7 @@ export default async function door_catalog_sync({
                 Размер: "800x2000",
               },
               prices: [
-                { amount: 20500, currency_code: "eur" },
-                { amount: 20500, currency_code: "usd" },
+                { amount: 20500, currency_code: "rub" },
               ],
             },
           ],
@@ -510,8 +502,7 @@ export default async function door_catalog_sync({
                 Размер: "700x2000",
               },
               prices: [
-                { amount: 24000, currency_code: "eur" },
-                { amount: 24000, currency_code: "usd" },
+                { amount: 24000, currency_code: "rub" },
               ],
             },
             {
@@ -521,8 +512,7 @@ export default async function door_catalog_sync({
                 Размер: "800x2000",
               },
               prices: [
-                { amount: 25000, currency_code: "eur" },
-                { amount: 25000, currency_code: "usd" },
+                { amount: 25000, currency_code: "rub" },
               ],
             },
           ],
@@ -564,8 +554,7 @@ export default async function door_catalog_sync({
                 Размер: "700x2000",
               },
               prices: [
-                { amount: 27500, currency_code: "eur" },
-                { amount: 27500, currency_code: "usd" },
+                { amount: 27500, currency_code: "rub" },
               ],
             },
             {
@@ -575,8 +564,7 @@ export default async function door_catalog_sync({
                 Размер: "800x2000",
               },
               prices: [
-                { amount: 28500, currency_code: "eur" },
-                { amount: 28500, currency_code: "usd" },
+                { amount: 28500, currency_code: "rub" },
               ],
             },
           ],
@@ -610,8 +598,7 @@ export default async function door_catalog_sync({
               sku: "MOI-DVERI-NEO-ASH-700",
               options: { Размер: "700x2000" },
               prices: [
-                { amount: 21500, currency_code: "eur" },
-                { amount: 21500, currency_code: "usd" },
+                { amount: 21500, currency_code: "rub" },
               ],
             },
             {
@@ -619,8 +606,7 @@ export default async function door_catalog_sync({
               sku: "MOI-DVERI-NEO-ASH-800",
               options: { Размер: "800x2000" },
               prices: [
-                { amount: 22500, currency_code: "eur" },
-                { amount: 22500, currency_code: "usd" },
+                { amount: 22500, currency_code: "rub" },
               ],
             },
           ],
@@ -655,8 +641,7 @@ export default async function door_catalog_sync({
               sku: "MOI-DVERI-VERANDA-LIGHT-700",
               options: { Размер: "700x2000" },
               prices: [
-                { amount: 23000, currency_code: "eur" },
-                { amount: 23000, currency_code: "usd" },
+                { amount: 23000, currency_code: "rub" },
               ],
             },
             {
@@ -664,8 +649,7 @@ export default async function door_catalog_sync({
               sku: "MOI-DVERI-VERANDA-LIGHT-800",
               options: { Размер: "800x2000" },
               prices: [
-                { amount: 24000, currency_code: "eur" },
-                { amount: 24000, currency_code: "usd" },
+                { amount: 24000, currency_code: "rub" },
               ],
             },
           ],
@@ -700,8 +684,7 @@ export default async function door_catalog_sync({
               sku: "MOI-DVERI-STUDIO-BLACK-GLASS-700",
               options: { Размер: "700x2000" },
               prices: [
-                { amount: 29500, currency_code: "eur" },
-                { amount: 29500, currency_code: "usd" },
+                { amount: 29500, currency_code: "rub" },
               ],
             },
             {
@@ -709,8 +692,7 @@ export default async function door_catalog_sync({
               sku: "MOI-DVERI-STUDIO-BLACK-GLASS-800",
               options: { Размер: "800x2000" },
               prices: [
-                { amount: 30500, currency_code: "eur" },
-                { amount: 30500, currency_code: "usd" },
+                { amount: 30500, currency_code: "rub" },
               ],
             },
           ],
