@@ -121,22 +121,25 @@ export default async function CatalogProducts({
       <div className="grid gap-6">
         <div className="rounded-[24px] border border-stone-200 bg-white px-5 py-5 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
           <p className="text-xs uppercase tracking-[0.24em] text-stone-500">
-            Реальный каталог Medusa
+            Актуальные позиции
           </p>
           <p className="mt-3 text-sm leading-7 text-stone-600">
-            Витрина уже подтягивает настоящие товары из backend. Scenario-фильтры по назначению пока остаются на showcase-слое, а брендовые ветки и общий каталог работают на реальных product/collection-данных.
+            В этом разделе собраны актуальные модели по выбранному направлению.
+            Используйте фильтры, чтобы сузить подбор по стилю, особенностям и
+            общему тону двери.
           </p>
         </div>
         {!items.length ? (
           <div className="rounded-[28px] border border-stone-200 bg-white p-8 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
             <p className="text-xs uppercase tracking-[0.24em] text-stone-500">
-              Реальный каталог
+              Подборка не найдена
             </p>
             <h3 className="mt-4 font-serif text-3xl text-stone-950">
-              Под выбранные фильтры пока нет готовых карточек
+              Под выбранные фильтры сейчас нет подходящих моделей
             </h3>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-stone-600">
-              Измените стиль, особенность или оттенок. Каталог уже работает на живых Medusa-товарах и будет расширяться дальше.
+              Измените стиль, особенность или оттенок. Либо оставьте заявку на
+              подбор, и менеджер подберёт ближайшие варианты вручную.
             </p>
           </div>
         ) : (

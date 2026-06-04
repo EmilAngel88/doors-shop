@@ -209,7 +209,8 @@ export default async function ShowcaseProductPage(props: Props) {
               {branch.shortTitle}
             </h2>
             <p className="mt-3 text-sm leading-7 text-stone-600">
-              Внутри этой ветки уже собрана локальная витрина, которую потом перенесу в реальные Medusa-товары.
+              В этом разделе собраны близкие по стилю и назначению модели,
+              чтобы быстрее подобрать серию под ваш объект.
             </p>
           </div>
           <div className="rounded-[28px] border border-stone-200 bg-white p-6 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
@@ -220,7 +221,8 @@ export default async function ShowcaseProductPage(props: Props) {
               от {minBranchPrice.toLocaleString("ru-RU")} ₽
             </h2>
             <p className="mt-3 text-sm leading-7 text-stone-600">
-              Базовый порог по текущим showcase-моделям этого направления.
+              Ориентир по базовым моделям этого направления без учёта полной
+              комплектации и монтажа.
             </p>
           </div>
           <div className="rounded-[28px] border border-stone-200 bg-white p-6 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">

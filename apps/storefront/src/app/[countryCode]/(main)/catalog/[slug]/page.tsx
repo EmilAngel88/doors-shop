@@ -98,10 +98,10 @@ export default async function CatalogBranchPage(props: Props) {
           </div>
           <div className="rounded-[24px] bg-white/75 p-5">
             <p className="text-xs uppercase tracking-[0.2em] text-stone-500">
-              Дальше по проекту
+              Формат работы
             </p>
             <p className="mt-3 text-sm font-medium text-stone-900">
-              Импорт структуры в Medusa и наполнение карточек
+              Подбор серии, расчёт комплекта и сопровождение заказа
             </p>
           </div>
         </div>
@@ -200,10 +200,10 @@ export default async function CatalogBranchPage(props: Props) {
           <div className="mb-8 flex items-end justify-between gap-5">
             <div>
               <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
-                Реальные товары Medusa
+                Товары в каталоге
               </p>
               <h2 className="mt-3 font-serif text-4xl text-stone-950">
-                Текущая живая витрина по ветке {branch.shortTitle}
+                Модели по направлению {branch.shortTitle}
               </h2>
             </div>
             <LocalizedClientLink
@@ -225,10 +225,10 @@ export default async function CatalogBranchPage(props: Props) {
         <section className="mt-12">
           <div className="mb-8">
             <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
-              Предметная витрина
+              Дополнительные подборки
             </p>
             <h2 className="mt-3 font-serif text-4xl text-stone-950">
-              Сценарные карточки и быстрые подборки для этой ветки
+              Быстрые подборки по сериям и сценариям
             </h2>
           </div>
           <div className="grid gap-6 lg:grid-cols-3">
