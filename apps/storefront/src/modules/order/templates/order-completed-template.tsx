@@ -33,12 +33,16 @@ export default async function OrderCompletedTemplate({
             level="h1"
             className="flex flex-col gap-y-3 text-ui-fg-base text-3xl mb-4"
           >
-            <span>Thank you!</span>
-            <span>Your order was placed successfully.</span>
+            <span>Заказ принят.</span>
+            <span>Заявка передана менеджеру на подтверждение.</span>
           </Heading>
+          <p className="text-sm leading-7 text-stone-600">
+            Дальше мы проверим состав заказа, размеры, доставку и монтаж, после
+            чего свяжемся с вами для подтверждения итоговых условий.
+          </p>
           <OrderDetails order={order} />
           <Heading level="h2" className="flex flex-row text-3xl-regular">
-            Summary
+            Состав заказа
           </Heading>
           <Items order={order} />
           <CartTotals totals={order} />
