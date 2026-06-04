@@ -10,6 +10,7 @@ import { CATALOG_BRANCHES } from "@lib/catalog-structure"
 import { isDemoCommerceLabel } from "@lib/demo-guards"
 import {
   COMMERCIAL_PROMISES,
+  PROMOTION_SCENARIOS,
   SERVICE_CARDS,
   SHOWROOM_FACTS,
   WORKFLOW_STEPS,
@@ -50,11 +51,11 @@ export default async function Home(props: {
       <section className="content-container py-16">
         <div className="mb-10 rounded-[36px] border border-stone-200 bg-white px-8 py-10 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
           <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
-            Реальные каталоги
+            Основные направления
           </p>
           <h2 className="mt-3 font-serif text-3xl text-stone-950 md:text-4xl">
-            Витрина уже опирается на два источника ассортимента: межкомнатные
-            двери Мои Двери и входные двери Ferroni.
+            Подбираем двери не по одной серии, а по сценарию объекта: квартира,
+            частный дом, комнаты, проходные зоны и монтажные ограничения.
           </h2>
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             {CATALOG_BRANCHES.map((branch) => (
@@ -64,10 +65,10 @@ export default async function Home(props: {
                 className="rounded-[28px] bg-stone-50 p-6 transition-transform hover:-translate-y-1"
               >
                 <p className="text-xs uppercase tracking-[0.22em] text-stone-500">
-                  {branch.pageCount} страниц PDF
+                  {branch.shortTitle}
                 </p>
                 <h3 className="mt-4 font-serif text-3xl text-stone-950">
-                  {branch.shortTitle}
+                  {branch.title}
                 </h3>
                 <p className="mt-3 text-sm leading-7 text-stone-600">
                   {branch.description}
@@ -78,11 +79,11 @@ export default async function Home(props: {
         </div>
         <div className="mb-10 flex items-end justify-between gap-6">
           <div>
-          <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
+            <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
               Основные ветки
             </p>
             <h2 className="mt-3 font-serif text-3xl text-stone-950 md:text-4xl">
-              Каталог строится вокруг двух реальных направлений
+              Быстрый вход в ключевые разделы каталога
             </h2>
           </div>
           <LocalizedClientLink
@@ -140,7 +141,7 @@ export default async function Home(props: {
               Услуги
             </p>
             <h2 className="mt-3 font-serif text-3xl text-stone-950 md:text-4xl">
-              Сайт уже собирается не только вокруг каталога, но и вокруг сервиса
+              Помогаем не только выбрать модель, но и довести её до установки
             </h2>
           </div>
           <LocalizedClientLink
@@ -167,6 +168,42 @@ export default async function Home(props: {
               </p>
             </div>
           ))}
+        </div>
+      </section>
+      <section className="content-container py-8">
+        <div className="rounded-[36px] border border-stone-200 bg-[linear-gradient(180deg,_#fffdfa_0%,_#f4ede4_100%)] px-8 py-10 shadow-[0_24px_60px_rgba(15,23,42,0.06)] lg:px-12">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
+                Типовые сценарии
+              </p>
+              <h2 className="mt-4 max-w-3xl font-serif text-4xl leading-tight text-stone-950">
+                Для квартиры, дома или нескольких помещений собираем один
+                понятный маршрут заказа.
+              </h2>
+            </div>
+            <LocalizedClientLink
+              href="/request"
+              className="text-sm font-medium text-stone-700 hover:text-stone-950"
+            >
+              Оставить заявку на подбор
+            </LocalizedClientLink>
+          </div>
+          <div className="mt-8 grid gap-6 lg:grid-cols-3">
+            {PROMOTION_SCENARIOS.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-[28px] border border-white/80 bg-white/80 p-6"
+              >
+                <p className="font-serif text-2xl text-stone-950">
+                  {item.title}
+                </p>
+                <p className="mt-3 text-sm leading-7 text-stone-600">
+                  {item.text}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
       <section className="content-container py-8">
@@ -198,12 +235,12 @@ export default async function Home(props: {
               Что получает клиент
             </p>
             <h2 className="mt-4 font-serif text-4xl leading-tight text-stone-950">
-              Не просто каталог, а полный маршрут от подбора двери до монтажа на объекте.
+              Не просто каталог, а полный маршрут от подбора двери до монтажа на
+              объекте.
             </h2>
             <p className="mt-5 max-w-2xl text-sm leading-7 text-stone-600">
-              Поэтому мы усиливаем storefront не только карточками товаров, но и
-              коммерческой логикой: замер, монтаж, расчёт комплектации и
-              сопровождение заявки до установки.
+              Сначала помогаем выбрать модель и комплектацию, затем считаем
+              смету, фиксируем замер и держим заказ до установки.
             </p>
           </div>
           <div className="grid gap-3">
