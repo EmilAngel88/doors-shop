@@ -121,6 +121,8 @@ export default function ProductActions({
 
   const inView = useIntersection(actionsRef, "0px")
 
+  const needsVariantSelection = (product.variants?.length ?? 0) > 1
+
   // add the selected variant to the cart
   const handleAddToCart = async () => {
     if (!selectedVariant?.id) return null
@@ -185,8 +187,8 @@ export default function ProductActions({
           isLoading={isAdding}
           data-testid="add-product-button"
         >
-          {!selectedVariant && !options
-            ? "Выберите комплектацию"
+          {needsVariantSelection && !selectedVariant
+            ? "Выберите вариант"
             : !inStock || !isValidVariant
             ? "Нет в наличии"
             : "Добавить в заказ"}

@@ -2,7 +2,6 @@ import React, { Suspense } from "react"
 
 import ImageGallery from "@modules/products/components/image-gallery"
 import ProductActions from "@modules/products/components/product-actions"
-import ProductOnboardingCta from "@modules/products/components/product-onboarding-cta"
 import ProductTabs from "@modules/products/components/product-tabs"
 import RelatedProducts from "@modules/products/components/related-products"
 import ProductInfo from "@modules/products/templates/product-info"
@@ -49,9 +48,6 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
               <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
                 Покупка и комплектование
               </p>
-              <div className="mt-5">
-                <ProductOnboardingCta />
-              </div>
               <div className="mt-6">
                 <Suspense
                   fallback={
