@@ -2,6 +2,8 @@ import RefinementList from "@modules/store/components/refinement-list"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { CATALOG_BRANCHES } from "@lib/catalog-structure"
+import { COMMERCIAL_PROMISES } from "@lib/door-shop"
+import LeadForm from "@modules/site/components/lead-form"
 import CatalogProducts from "./catalog-products"
 
 const StoreTemplate = ({
@@ -71,6 +73,32 @@ const StoreTemplate = ({
           “зеркальные” или “акцентные” пока сохраняются как предметный слой
           поверх каталога.
         </p>
+      </div>
+      <div className="mb-10 grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
+        <div className="grid gap-4 sm:grid-cols-2">
+          {COMMERCIAL_PROMISES.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-[24px] border border-stone-200 bg-white px-5 py-5 shadow-[0_24px_60px_rgba(15,23,42,0.05)]"
+            >
+              <p className="text-xs uppercase tracking-[0.18em] text-stone-400">
+                Сервис
+              </p>
+              <h3 className="mt-3 font-serif text-2xl text-stone-950">
+                {item.title}
+              </h3>
+              <p className="mt-3 text-sm leading-7 text-stone-600">
+                {item.text}
+              </p>
+            </div>
+          ))}
+        </div>
+        <LeadForm
+          type="consultation"
+          compact
+          title="Нужен быстрый подбор?"
+          description="Оставьте контакты. Поможем выбрать серию, уточним проём и подскажем, нужен ли замер до оформления."
+        />
       </div>
       <div className="flex flex-col small:flex-row small:items-start">
         <RefinementList

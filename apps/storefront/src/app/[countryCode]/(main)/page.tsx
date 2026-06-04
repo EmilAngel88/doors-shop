@@ -8,7 +8,12 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import LeadForm from "@modules/site/components/lead-form"
 import { CATALOG_BRANCHES } from "@lib/catalog-structure"
 import { isDemoCommerceLabel } from "@lib/demo-guards"
-import { SERVICE_CARDS, WORKFLOW_STEPS } from "@lib/door-shop"
+import {
+  COMMERCIAL_PROMISES,
+  SERVICE_CARDS,
+  SHOWROOM_FACTS,
+  WORKFLOW_STEPS,
+} from "@lib/door-shop"
 
 export const metadata: Metadata = {
   title: "Империя Дверей",
@@ -111,6 +116,24 @@ export default async function Home(props: {
         </div>
       </section>
       <section className="content-container py-8">
+        <div className="mb-10 grid gap-6 lg:grid-cols-4">
+          {COMMERCIAL_PROMISES.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-[28px] border border-stone-200 bg-white p-6 shadow-[0_24px_60px_rgba(15,23,42,0.06)]"
+            >
+              <p className="text-xs uppercase tracking-[0.22em] text-stone-400">
+                Преимущество
+              </p>
+              <h3 className="mt-4 font-serif text-2xl text-stone-950">
+                {item.title}
+              </h3>
+              <p className="mt-3 text-sm leading-7 text-stone-600">
+                {item.text}
+              </p>
+            </div>
+          ))}
+        </div>
         <div className="mb-10 flex items-end justify-between gap-6">
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
@@ -163,6 +186,33 @@ export default async function Home(props: {
                 <p className="mt-3 text-sm leading-7 text-stone-300">
                   {step.description}
                 </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="content-container py-8">
+        <div className="grid gap-8 rounded-[36px] border border-stone-200 bg-[linear-gradient(180deg,_#fffdfa_0%,_#f4ede4_100%)] px-8 py-10 shadow-[0_24px_60px_rgba(15,23,42,0.06)] lg:grid-cols-[0.95fr_1.05fr] lg:px-12">
+          <div>
+            <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
+              Что получает клиент
+            </p>
+            <h2 className="mt-4 font-serif text-4xl leading-tight text-stone-950">
+              Не просто каталог, а полный маршрут от подбора двери до монтажа на объекте.
+            </h2>
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-stone-600">
+              Поэтому мы усиливаем storefront не только карточками товаров, но и
+              коммерческой логикой: замер, монтаж, расчёт комплектации и
+              сопровождение заявки до установки.
+            </p>
+          </div>
+          <div className="grid gap-3">
+            {SHOWROOM_FACTS.map((fact) => (
+              <div
+                key={fact}
+                className="rounded-2xl border border-white/80 bg-white/80 px-4 py-4 text-sm leading-7 text-stone-700"
+              >
+                {fact}
               </div>
             ))}
           </div>
