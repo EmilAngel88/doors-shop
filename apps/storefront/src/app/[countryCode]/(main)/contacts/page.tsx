@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import { COMPANY_INFO } from "@lib/door-shop"
+import { COMPANY_INFO, CONTACT_SCENARIOS } from "@lib/door-shop"
 import LeadForm from "@modules/site/components/lead-form"
 
 export const metadata: Metadata = {
@@ -75,6 +75,26 @@ export default function ContactsPage() {
             title="Заказать замер"
             description="Подойдёт, если нужно проверить проём, открывание и заранее собрать точную комплектацию."
           />
+        </div>
+      </section>
+      <section className="mt-12 rounded-[36px] border border-stone-200 bg-white px-8 py-10 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
+        <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
+          Когда лучше писать или звонить
+        </p>
+        <div className="mt-6 grid gap-5 lg:grid-cols-3">
+          {CONTACT_SCENARIOS.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-[24px] border border-stone-200 bg-stone-50 px-5 py-5"
+            >
+              <h2 className="font-serif text-2xl text-stone-950">
+                {item.title}
+              </h2>
+              <p className="mt-3 text-sm leading-7 text-stone-600">
+                {item.text}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
     </div>

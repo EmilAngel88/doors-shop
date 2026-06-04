@@ -2,6 +2,7 @@ import { Metadata } from "next"
 import { listCollections } from "@lib/data/collections"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import LeadForm from "@modules/site/components/lead-form"
+import { PROMOTION_SCENARIOS } from "@lib/door-shop"
 
 export const metadata: Metadata = {
   title: "Акции",
@@ -42,6 +43,22 @@ export default async function PromotionsPage() {
 
       <section className="mt-12 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
         <div className="grid gap-6">
+          {PROMOTION_SCENARIOS.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-[28px] border border-stone-200 bg-white p-7 shadow-[0_24px_60px_rgba(15,23,42,0.06)]"
+            >
+              <p className="text-xs uppercase tracking-[0.25em] text-stone-500">
+                Сценарий предложения
+              </p>
+              <h2 className="mt-4 font-serif text-3xl text-stone-950">
+                {item.title}
+              </h2>
+              <p className="mt-3 text-sm leading-7 text-stone-600">
+                {item.text}
+              </p>
+            </div>
+          ))}
           {(collections || []).slice(0, 6).map((collection) => (
             <LocalizedClientLink
               key={collection.id}

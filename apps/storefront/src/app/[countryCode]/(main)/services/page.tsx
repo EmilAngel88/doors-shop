@@ -1,7 +1,9 @@
 import { Metadata } from "next"
 import {
   COMPANY_INFO,
+  FAQ_ITEMS,
   SERVICE_CARDS,
+  SERVICE_GUARANTEES,
   WORKFLOW_STEPS,
 } from "@lib/door-shop"
 import LeadForm from "@modules/site/components/lead-form"
@@ -112,6 +114,40 @@ export default function ServicesPage() {
               <span>{COMPANY_INFO.scheduleWeekdays}</span>
               <span>{COMPANY_INFO.scheduleWeekend}</span>
             </div>
+          </div>
+        </div>
+      </section>
+      <section className="mt-12 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="rounded-[32px] border border-stone-200 bg-stone-950 p-8 text-white shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
+          <p className="text-xs uppercase tracking-[0.24em] text-stone-400">
+            Что фиксируем заранее
+          </p>
+          <div className="mt-5 grid gap-3">
+            {SERVICE_GUARANTEES.map((item) => (
+              <div key={item} className="rounded-2xl bg-white/5 px-4 py-4 text-sm leading-7 text-stone-200">
+                {item}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="rounded-[32px] border border-stone-200 bg-white p-8 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
+          <p className="text-xs uppercase tracking-[0.24em] text-stone-500">
+            FAQ по сервису
+          </p>
+          <div className="mt-5 grid gap-4">
+            {FAQ_ITEMS.slice(0, 3).map((item) => (
+              <div
+                key={item.question}
+                className="rounded-2xl border border-stone-200 bg-stone-50 px-4 py-4"
+              >
+                <h3 className="font-serif text-2xl text-stone-950">
+                  {item.question}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-stone-600">
+                  {item.answer}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

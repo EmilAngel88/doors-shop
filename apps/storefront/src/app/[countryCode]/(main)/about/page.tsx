@@ -1,5 +1,10 @@
 import { Metadata } from "next"
-import { COMPANY_INFO, DOOR_BENEFITS } from "@lib/door-shop"
+import {
+  COMPANY_INFO,
+  DOOR_BENEFITS,
+  FAQ_ITEMS,
+  SHOWROOM_REASONS,
+} from "@lib/door-shop"
 import LeadForm from "@modules/site/components/lead-form"
 
 export const metadata: Metadata = {
@@ -83,6 +88,42 @@ export default function AboutPage() {
           title="Обсудить проект"
           description="Оставьте контакты. Подскажем, как лучше собрать заказ под квартиру, дом или коммерческий объект."
         />
+      </section>
+      <section className="mt-12 grid gap-6 lg:grid-cols-3">
+        {SHOWROOM_REASONS.map((item) => (
+          <div
+            key={item.title}
+            className="rounded-[28px] border border-stone-200 bg-white p-7 shadow-[0_24px_60px_rgba(15,23,42,0.06)]"
+          >
+            <p className="text-xs uppercase tracking-[0.2em] text-stone-400">
+              Подход
+            </p>
+            <h2 className="mt-4 font-serif text-3xl text-stone-950">
+              {item.title}
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-stone-600">{item.text}</p>
+          </div>
+        ))}
+      </section>
+      <section className="mt-12 rounded-[36px] border border-stone-200 bg-white px-8 py-10 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
+        <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
+          Частые вопросы
+        </p>
+        <div className="mt-6 grid gap-5 lg:grid-cols-2">
+          {FAQ_ITEMS.map((item) => (
+            <div
+              key={item.question}
+              className="rounded-[24px] border border-stone-200 bg-stone-50 px-5 py-5"
+            >
+              <h2 className="font-serif text-2xl text-stone-950">
+                {item.question}
+              </h2>
+              <p className="mt-3 text-sm leading-7 text-stone-600">
+                {item.answer}
+              </p>
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   )
