@@ -19,6 +19,9 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
     cart.shipping_address &&
     (cart.shipping_methods?.length ?? 0) > 0 &&
     (cart.payment_collection || paidByGiftcard)
+  const projectNote = String(
+    ((cart.metadata || {}) as Record<string, unknown>).project_note || ""
+  ).trim()
 
   return (
     <div className="bg-white">
@@ -47,6 +50,24 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
               </Text>
             </div>
           </div>
+          <div className="mb-6 rounded-[24px] border border-stone-200 bg-stone-50 px-4 py-4 text-sm leading-7 text-stone-700">
+            <p className="text-xs uppercase tracking-[0.16em] text-stone-400">
+              Что менеджер подтвердит
+            </p>
+            <ul className="mt-3 grid gap-2">
+              <li>Размеры, сторону открывания и состав комплекта</li>
+              <li>Доставку, подъём, монтаж и итоговую смету</li>
+              <li>Сроки, доступность модели и дальнейшие шаги по оплате</li>
+            </ul>
+          </div>
+          {projectNote && (
+            <div className="mb-6 rounded-[24px] border border-stone-200 bg-white px-4 py-4 text-sm leading-7 text-stone-700">
+              <p className="text-xs uppercase tracking-[0.16em] text-stone-400">
+                Ваш комментарий по объекту
+              </p>
+              <p className="mt-3 whitespace-pre-line">{projectNote}</p>
+            </div>
+          )}
           <PaymentButton cart={cart} data-testid="submit-order-button" />
         </>
       )}
