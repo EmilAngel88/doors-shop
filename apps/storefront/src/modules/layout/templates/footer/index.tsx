@@ -5,7 +5,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 
 export default async function Footer() {
   return (
-    <footer className="mt-20 w-full border-t border-stone-200 bg-stone-950 text-stone-100">
+    <footer className="mt-20 w-full border-t border-[var(--door-line)] bg-[linear-gradient(180deg,_#4f3125_0%,_#2d1a14_100%)] text-stone-100">
       <div className="content-container flex w-full flex-col">
         <div className="grid gap-12 py-20 md:grid-cols-[1.2fr_1fr_1fr_1fr_1fr]">
           <div>
@@ -16,20 +16,20 @@ export default async function Footer() {
               <span className="font-serif text-3xl uppercase tracking-[0.22em]">
                 Двери
               </span>
-              <span className="text-xs uppercase tracking-[0.34em] text-stone-400">
+              <span className="text-xs uppercase tracking-[0.34em] text-[#cfb49a]">
                 салон и монтаж
               </span>
             </LocalizedClientLink>
-            <Text className="mt-6 max-w-sm text-sm leading-7 text-stone-300">
+            <Text className="mt-6 max-w-sm text-sm leading-7 text-[#eadfce]">
               Подбор входных и межкомнатных дверей, комплектующих и монтажа под
               один договор и одного ответственного менеджера.
             </Text>
           </div>
           <div>
-            <p className="mb-4 text-xs uppercase tracking-[0.3em] text-stone-400">
+            <p className="mb-4 text-xs uppercase tracking-[0.3em] text-[#cfb49a]">
               Навигация
             </p>
-            <ul className="grid gap-3 text-sm text-stone-300">
+            <ul className="grid gap-3 text-sm text-[#eadfce]">
               {MAIN_NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <LocalizedClientLink href={link.href} className="hover:text-white">
@@ -45,10 +45,10 @@ export default async function Footer() {
             </ul>
           </div>
           <div>
-            <p className="mb-4 text-xs uppercase tracking-[0.3em] text-stone-400">
+            <p className="mb-4 text-xs uppercase tracking-[0.3em] text-[#cfb49a]">
               Каталог
             </p>
-            <ul className="grid gap-3 text-sm text-stone-300" data-testid="footer-categories">
+            <ul className="grid gap-3 text-sm text-[#eadfce]" data-testid="footer-categories">
               {CATALOG_NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <LocalizedClientLink href={link.href} className="hover:text-white">
@@ -59,10 +59,10 @@ export default async function Footer() {
             </ul>
           </div>
           <div>
-            <p className="mb-4 text-xs uppercase tracking-[0.3em] text-stone-400">
+            <p className="mb-4 text-xs uppercase tracking-[0.3em] text-[#cfb49a]">
               Бренды
             </p>
-            <ul className="grid gap-3 text-sm text-stone-300">
+            <ul className="grid gap-3 text-sm text-[#eadfce]">
               {CATALOG_BRANCHES.map((branch) => (
                 <li key={branch.slug}>
                   <LocalizedClientLink
@@ -76,10 +76,10 @@ export default async function Footer() {
             </ul>
           </div>
           <div>
-            <p className="mb-4 text-xs uppercase tracking-[0.3em] text-stone-400">
+            <p className="mb-4 text-xs uppercase tracking-[0.3em] text-[#cfb49a]">
               Контакты
             </p>
-            <div className="grid gap-3 text-sm text-stone-300">
+            <div className="grid gap-3 text-sm text-[#eadfce]">
               <a href={COMPANY_INFO.phoneHref} className="hover:text-white">
                 {COMPANY_INFO.phone}
               </a>
@@ -92,12 +92,12 @@ export default async function Footer() {
             </div>
           </div>
         </div>
-        <div className="mb-10 flex w-full flex-col justify-between gap-3 border-t border-stone-800 pt-6 text-stone-500 md:flex-row">
-          <Text className="txt-compact-small text-stone-500">
+        <div className="mb-10 flex w-full flex-col justify-between gap-3 border-t border-[#6d4b39] pt-6 text-[#cfb49a] md:flex-row">
+          <Text className="txt-compact-small text-[#cfb49a]">
             © {new Date().getFullYear()} {COMPANY_INFO.name}. Стоимость товаров
             на сайте не является публичной офертой.
           </Text>
-          <Text className="txt-compact-small text-stone-500">
+          <Text className="txt-compact-small text-[#cfb49a]">
             Подбор, замер и комплектование заказа подтверждаются менеджером.
           </Text>
         </div>

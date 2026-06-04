@@ -9,10 +9,10 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 
 const Hero = () => {
   return (
-    <section className="overflow-hidden border-b border-stone-200 bg-[radial-gradient(circle_at_top_left,_rgba(180,143,94,0.20),_transparent_36%),linear-gradient(180deg,_#f8f5f0_0%,_#efe7dd_100%)]">
+    <section className="overflow-hidden border-b border-[var(--door-line)] bg-[radial-gradient(circle_at_top_left,_rgba(148,103,67,0.24),_transparent_34%),linear-gradient(180deg,_#fbf6ef_0%,_#eedfce_100%)]">
       <div className="content-container grid gap-10 py-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:py-20">
         <div>
-          <div className="inline-flex rounded-full border border-stone-300 bg-white/70 px-4 py-2 text-xs uppercase tracking-[0.25em] text-stone-600">
+          <div className="inline-flex rounded-full border border-[var(--door-line)] bg-white/80 px-4 py-2 text-xs uppercase tracking-[0.25em] text-[var(--door-muted)]">
             Двери, замер и монтаж под ключ
           </div>
           <h1 className="mt-6 max-w-4xl font-serif text-5xl leading-tight text-stone-950 md:text-7xl">
@@ -27,20 +27,20 @@ const Hero = () => {
           <div className="mt-8 flex flex-wrap gap-4">
             <LocalizedClientLink
               href="/store"
-              className="rounded-full bg-stone-950 px-7 py-3 text-sm font-medium text-white transition-colors hover:bg-stone-800"
+              className="rounded-full bg-[var(--door-dark-bottom)] px-7 py-3 text-sm font-medium text-white transition-colors hover:bg-[var(--door-dark-top)]"
             >
               Перейти в каталог
             </LocalizedClientLink>
             <LocalizedClientLink
               href="/contacts#measurement"
-              className="rounded-full border border-stone-300 px-7 py-3 text-sm font-medium text-stone-900 transition-colors hover:border-stone-950 hover:bg-white"
+              className="rounded-full border border-[var(--door-line)] bg-white/70 px-7 py-3 text-sm font-medium text-[var(--door-ink)] transition-colors hover:border-[var(--door-accent)] hover:bg-white"
             >
               Заказать бесплатный замер
             </LocalizedClientLink>
           </div>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
-            <div className="rounded-[24px] border border-white/80 bg-white/80 px-5 py-5 shadow-[0_16px_40px_rgba(15,23,42,0.06)]">
-              <p className="text-xs uppercase tracking-[0.18em] text-stone-400">
+            <div className="door-card rounded-[24px] px-5 py-5">
+              <p className="text-xs uppercase tracking-[0.18em] text-[var(--door-muted)]">
                 Направления
               </p>
               <p className="mt-3 font-serif text-3xl text-stone-950">2</p>
@@ -48,8 +48,8 @@ const Hero = () => {
                 Входные Ferroni и межкомнатные Мои Двери
               </p>
             </div>
-            <div className="rounded-[24px] border border-white/80 bg-white/80 px-5 py-5 shadow-[0_16px_40px_rgba(15,23,42,0.06)]">
-              <p className="text-xs uppercase tracking-[0.18em] text-stone-400">
+            <div className="door-card rounded-[24px] px-5 py-5">
+              <p className="text-xs uppercase tracking-[0.18em] text-[var(--door-muted)]">
                 Формат заказа
               </p>
               <p className="mt-3 font-serif text-3xl text-stone-950">
@@ -59,8 +59,8 @@ const Hero = () => {
                 Дверь, фурнитура, доставка и монтаж в одном расчёте
               </p>
             </div>
-            <div className="rounded-[24px] border border-white/80 bg-white/80 px-5 py-5 shadow-[0_16px_40px_rgba(15,23,42,0.06)]">
-              <p className="text-xs uppercase tracking-[0.18em] text-stone-400">
+            <div className="door-card rounded-[24px] px-5 py-5">
+              <p className="text-xs uppercase tracking-[0.18em] text-[var(--door-muted)]">
                 Поддержка
               </p>
               <p className="mt-3 font-serif text-3xl text-stone-950">
@@ -75,7 +75,7 @@ const Hero = () => {
             {DOOR_BENEFITS.map((benefit) => (
               <div
                 key={benefit}
-                className="rounded-2xl border border-white/80 bg-white/70 px-4 py-4 shadow-[0_16px_40px_rgba(15,23,42,0.06)]"
+                className="door-card rounded-2xl px-4 py-4"
               >
                 {benefit}
               </div>
@@ -90,20 +90,17 @@ const Hero = () => {
           </div>
         </div>
         <div className="grid gap-6">
-          <div className="rounded-[30px] border border-stone-200 bg-white/85 p-6 shadow-[0_24px_60px_rgba(15,23,42,0.08)] backdrop-blur-sm">
-            <p className="text-xs uppercase tracking-[0.24em] text-stone-500">
+          <div className="door-card rounded-[30px] p-6 backdrop-blur-sm">
+            <p className="text-xs uppercase tracking-[0.24em] text-[var(--door-muted)]">
               Почему с нами удобнее
             </p>
             <div className="mt-5 grid gap-4">
-              {SHOWROOM_REASONS.map((item, index) => (
+              {SHOWROOM_REASONS.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-[22px] border border-stone-200 bg-stone-50 px-4 py-4"
+                  className="door-card-muted rounded-[22px] px-4 py-4"
                 >
-                  <p className="text-xs uppercase tracking-[0.18em] text-stone-400">
-                    0{index + 1}
-                  </p>
-                  <p className="mt-2 text-base font-medium text-stone-900">
+                  <p className="text-base font-medium text-stone-900">
                     {item.title}
                   </p>
                   <p className="mt-2 text-sm leading-6 text-stone-600">
@@ -113,23 +110,20 @@ const Hero = () => {
               ))}
             </div>
           </div>
-          <div className="rounded-[30px] border border-stone-200 bg-white p-3 shadow-[0_24px_60px_rgba(15,23,42,0.08)]">
+          <div className="door-card rounded-[30px] p-3">
             <LeadForm
               type="consultation"
               title="Получить консультацию"
               description="Оставьте контакты. Поможем подобрать дверь, комплектующие и способ монтажа."
             />
           </div>
-          <div className="rounded-[30px] bg-stone-950 px-6 py-6 text-white shadow-[0_24px_60px_rgba(15,23,42,0.16)]">
-            <p className="text-xs uppercase tracking-[0.24em] text-stone-400">
+          <div className="door-dark-panel rounded-[30px] px-6 py-6 text-white">
+            <p className="text-xs uppercase tracking-[0.24em] text-stone-300">
               Как идёт заказ
             </p>
             <div className="mt-4 grid gap-3">
-              {WORKFLOW_STEPS.slice(0, 3).map((step, index) => (
+              {WORKFLOW_STEPS.slice(0, 3).map((step) => (
                 <div key={step.title} className="flex items-start gap-3">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-xs font-medium text-stone-950">
-                    0{index + 1}
-                  </span>
                   <div>
                     <p className="text-sm font-medium text-white">
                       {step.title}

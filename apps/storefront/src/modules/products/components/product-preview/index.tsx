@@ -46,23 +46,23 @@ export default async function ProductPreview({
   return (
     <div
       data-testid="product-wrapper"
-      className="group flex h-full flex-col overflow-hidden rounded-[30px] border border-stone-200 bg-white p-4 shadow-[0_24px_60px_rgba(15,23,42,0.06)] transition-transform hover:-translate-y-1 hover:shadow-[0_28px_70px_rgba(15,23,42,0.12)]"
+      className="door-card group flex h-full flex-col overflow-hidden rounded-[30px] p-4 transition-transform hover:-translate-y-1 hover:shadow-[0_28px_70px_rgba(57,35,23,0.14)]"
     >
       <LocalizedClientLink
         href={`/products/${product.handle}`}
         className="group flex h-full flex-col"
       >
         <div className="mb-4 flex items-center justify-between gap-3">
-          <span className="text-[11px] uppercase tracking-[0.22em] text-stone-400">
+          <span className="text-[11px] uppercase tracking-[0.22em] text-[var(--door-muted)]">
             {categoryLabel}
           </span>
           {badge && (
-            <span className="rounded-full bg-amber-100 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-amber-900">
+            <span className="door-chip rounded-full px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em]">
               {badge}
             </span>
           )}
         </div>
-        <div className="overflow-hidden rounded-[24px] border border-stone-200 bg-[radial-gradient(circle_at_top,_#faf7f2,_#f1ece3_60%,_#ebe5db_100%)]">
+        <div className="overflow-hidden rounded-[24px] border border-[var(--door-line)] bg-[radial-gradient(circle_at_top,_#fbf4eb,_#f0dfcd_62%,_#e6d3be_100%)]">
           <Thumbnail
             thumbnail={product.thumbnail || fallbackImage}
             images={getProductImageSet(product)}
@@ -83,7 +83,7 @@ export default async function ProductPreview({
               {signals.map((signal) => (
                 <span
                   key={signal}
-                  className="rounded-full bg-stone-100 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-stone-600"
+                  className="door-chip rounded-full px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em]"
                 >
                   {signal}
                 </span>
@@ -101,8 +101,8 @@ export default async function ProductPreview({
                 {facts.map((fact) => (
                   <div
                     key={fact.label}
-                    className="flex items-start justify-between gap-3 rounded-2xl bg-stone-50 px-3 py-3 text-xs leading-5"
-                  >
+                  className="door-card-muted flex items-start justify-between gap-3 rounded-2xl px-3 py-3 text-xs leading-5"
+                >
                     <span className="text-stone-500">{fact.label}</span>
                     <span className="text-right font-medium text-stone-900">
                       {fact.value}
@@ -112,7 +112,7 @@ export default async function ProductPreview({
               </div>
             )}
           </div>
-          <div className="rounded-[22px] border border-stone-100 bg-stone-50 px-4 py-4">
+          <div className="door-card-muted rounded-[22px] px-4 py-4">
             <div className="flex items-center justify-between gap-x-3">
               <div>
                 <p className="text-[11px] uppercase tracking-[0.18em] text-stone-400">

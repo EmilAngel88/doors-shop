@@ -49,8 +49,8 @@ export default async function Home(props: {
     <>
       <Hero />
       <section className="content-container py-16">
-        <div className="mb-10 rounded-[36px] border border-stone-200 bg-white px-8 py-10 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
-          <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
+        <div className="door-panel mb-10 rounded-[36px] px-8 py-10">
+          <p className="text-xs uppercase tracking-[0.3em] text-[var(--door-muted)]">
             Основные направления
           </p>
           <h2 className="mt-3 font-serif text-3xl text-stone-950 md:text-4xl">
@@ -62,9 +62,9 @@ export default async function Home(props: {
               <LocalizedClientLink
                 key={branch.slug}
                 href={`/catalog/${branch.slug}`}
-                className="rounded-[28px] bg-stone-50 p-6 transition-transform hover:-translate-y-1"
+                className="door-card-muted rounded-[28px] p-6 transition-transform hover:-translate-y-1"
               >
-                <p className="text-xs uppercase tracking-[0.22em] text-stone-500">
+                <p className="text-xs uppercase tracking-[0.22em] text-[var(--door-muted)]">
                   {branch.shortTitle}
                 </p>
                 <h3 className="mt-4 font-serif text-3xl text-stone-950">
@@ -79,7 +79,7 @@ export default async function Home(props: {
         </div>
         <div className="mb-10 flex items-end justify-between gap-6">
           <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
+            <p className="text-xs uppercase tracking-[0.3em] text-[var(--door-muted)]">
               Основные ветки
             </p>
             <h2 className="mt-3 font-serif text-3xl text-stone-950 md:text-4xl">
@@ -94,16 +94,13 @@ export default async function Home(props: {
           </LocalizedClientLink>
         </div>
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-          {CATALOG_BRANCHES.map((branch, index) => (
+          {CATALOG_BRANCHES.map((branch) => (
             <LocalizedClientLink
               key={branch.slug}
               href={`/catalog/${branch.slug}`}
-              className="group rounded-[28px] border border-stone-200 bg-white p-7 shadow-[0_24px_60px_rgba(15,23,42,0.06)] transition-transform hover:-translate-y-1"
+              className="door-card group rounded-[28px] p-7 transition-transform hover:-translate-y-1"
             >
-              <p className="text-xs uppercase tracking-[0.3em] text-stone-400">
-                0{index + 1}
-              </p>
-              <h3 className="mt-10 font-serif text-3xl text-stone-950">
+              <h3 className="font-serif text-3xl text-stone-950">
                 {branch.shortTitle}
               </h3>
               <p className="mt-3 text-sm leading-7 text-stone-600">
@@ -121,9 +118,9 @@ export default async function Home(props: {
           {COMMERCIAL_PROMISES.map((item) => (
             <div
               key={item.title}
-              className="rounded-[28px] border border-stone-200 bg-white p-6 shadow-[0_24px_60px_rgba(15,23,42,0.06)]"
+              className="door-card rounded-[28px] p-6"
             >
-              <p className="text-xs uppercase tracking-[0.22em] text-stone-400">
+              <p className="text-xs uppercase tracking-[0.22em] text-[var(--door-muted)]">
                 Преимущество
               </p>
               <h3 className="mt-4 font-serif text-2xl text-stone-950">
@@ -137,7 +134,7 @@ export default async function Home(props: {
         </div>
         <div className="mb-10 flex items-end justify-between gap-6">
           <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
+            <p className="text-xs uppercase tracking-[0.3em] text-[var(--door-muted)]">
               Услуги
             </p>
             <h2 className="mt-3 font-serif text-3xl text-stone-950 md:text-4xl">
@@ -155,9 +152,9 @@ export default async function Home(props: {
           {SERVICE_CARDS.map((service) => (
             <div
               key={service.slug}
-              className="rounded-[28px] border border-stone-200 bg-white p-7 shadow-[0_24px_60px_rgba(15,23,42,0.06)]"
+              className="door-card rounded-[28px] p-7"
             >
-              <p className="text-xs uppercase tracking-[0.24em] text-stone-500">
+              <p className="text-xs uppercase tracking-[0.24em] text-[var(--door-muted)]">
                 {service.label}
               </p>
               <h3 className="mt-4 font-serif text-3xl text-stone-950">
@@ -171,7 +168,7 @@ export default async function Home(props: {
         </div>
       </section>
       <section className="content-container py-8">
-        <div className="rounded-[36px] border border-stone-200 bg-[linear-gradient(180deg,_#fffdfa_0%,_#f4ede4_100%)] px-8 py-10 shadow-[0_24px_60px_rgba(15,23,42,0.06)] lg:px-12">
+        <div className="door-panel rounded-[36px] px-8 py-10 lg:px-12">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
@@ -193,8 +190,8 @@ export default async function Home(props: {
             {PROMOTION_SCENARIOS.map((item) => (
               <div
                 key={item.title}
-                className="rounded-[28px] border border-white/80 bg-white/80 p-6"
-              >
+              className="door-card rounded-[28px] p-6"
+            >
                 <p className="font-serif text-2xl text-stone-950">
                   {item.title}
                 </p>
@@ -207,17 +204,14 @@ export default async function Home(props: {
         </div>
       </section>
       <section className="content-container py-8">
-        <div className="rounded-[36px] border border-stone-200 bg-stone-950 px-8 py-10 text-white shadow-[0_24px_60px_rgba(15,23,42,0.06)] lg:px-12">
-          <p className="text-xs uppercase tracking-[0.3em] text-stone-400">
+        <div className="door-dark-panel rounded-[36px] px-8 py-10 text-white lg:px-12">
+          <p className="text-xs uppercase tracking-[0.3em] text-stone-300">
             Как идёт заказ
           </p>
           <div className="mt-8 grid gap-5 lg:grid-cols-4">
-            {WORKFLOW_STEPS.map((step, index) => (
-              <div key={step.title} className="rounded-[24px] bg-white/5 p-5">
-                <p className="text-xs uppercase tracking-[0.24em] text-stone-400">
-                  0{index + 1}
-                </p>
-                <h3 className="mt-4 font-serif text-2xl text-white">
+            {WORKFLOW_STEPS.map((step) => (
+              <div key={step.title} className="rounded-[24px] bg-white/8 p-5">
+                <h3 className="font-serif text-2xl text-white">
                   {step.title}
                 </h3>
                 <p className="mt-3 text-sm leading-7 text-stone-300">
@@ -229,7 +223,7 @@ export default async function Home(props: {
         </div>
       </section>
       <section className="content-container py-8">
-        <div className="grid gap-8 rounded-[36px] border border-stone-200 bg-[linear-gradient(180deg,_#fffdfa_0%,_#f4ede4_100%)] px-8 py-10 shadow-[0_24px_60px_rgba(15,23,42,0.06)] lg:grid-cols-[0.95fr_1.05fr] lg:px-12">
+        <div className="door-panel grid gap-8 rounded-[36px] px-8 py-10 lg:grid-cols-[0.95fr_1.05fr] lg:px-12">
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
               Что получает клиент
@@ -247,7 +241,7 @@ export default async function Home(props: {
             {SHOWROOM_FACTS.map((fact) => (
               <div
                 key={fact}
-                className="rounded-2xl border border-white/80 bg-white/80 px-4 py-4 text-sm leading-7 text-stone-700"
+                className="door-card rounded-2xl px-4 py-4 text-sm leading-7 text-stone-700"
               >
                 {fact}
               </div>

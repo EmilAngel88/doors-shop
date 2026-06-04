@@ -54,9 +54,9 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
             <ImageGallery images={galleryImages} />
           </div>
           <div className="flex w-full flex-col gap-y-8 xl:sticky xl:top-32">
-            <div className="overflow-hidden rounded-[30px] border border-stone-200 bg-white shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
-              <div className="border-b border-stone-200 bg-[linear-gradient(180deg,_#faf7f2_0%,_#f5efe6_100%)] px-6 py-6">
-                <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
+            <div className="door-card overflow-hidden rounded-[30px]">
+              <div className="border-b border-[var(--door-line)] bg-[linear-gradient(180deg,_#fcf5ec_0%,_#f1e1cf_100%)] px-6 py-6">
+                <p className="text-xs uppercase tracking-[0.3em] text-[var(--door-muted)]">
                   Заказ и комплектация
                 </p>
                 <h3 className="mt-3 font-serif text-3xl leading-tight text-stone-950">
@@ -74,7 +74,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
                     {productSignals.map((signal) => (
                       <span
                         key={signal}
-                        className="rounded-full bg-white px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-stone-700 shadow-[0_8px_20px_rgba(15,23,42,0.04)]"
+                        className="door-chip rounded-full px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em]"
                       >
                         {signal}
                       </span>
@@ -83,15 +83,15 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
                 )}
               </div>
               <div className="px-6 py-6">
-                <div className="rounded-[24px] border border-stone-200 bg-stone-50 px-5 py-5">
-                  <p className="text-xs uppercase tracking-[0.22em] text-stone-400">
+                <div className="door-card-muted rounded-[24px] px-5 py-5">
+                  <p className="text-xs uppercase tracking-[0.22em] text-[var(--door-muted)]">
                     Что обычно входит в расчёт
                   </p>
                   <div className="mt-4 grid gap-3">
                     {estimateItems.map((item) => (
                       <div
                         key={item}
-                        className="rounded-2xl bg-white px-4 py-3 text-sm leading-6 text-stone-700"
+                        className="rounded-2xl bg-white/85 px-4 py-3 text-sm leading-6 text-stone-700"
                       >
                         {item}
                       </div>
@@ -115,7 +115,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
                   {trustItems.map((item) => (
                     <div
                       key={item.title}
-                      className="rounded-2xl border border-stone-100 px-4 py-4"
+                      className="door-card-muted rounded-2xl px-4 py-4"
                     >
                       <p className="text-sm font-medium text-stone-900">
                         {item.title}
@@ -126,8 +126,8 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
                     </div>
                   ))}
                 </div>
-                <div className="mt-6 rounded-[24px] bg-stone-950 px-5 py-5 text-white">
-                  <p className="text-xs uppercase tracking-[0.22em] text-stone-300">
+                <div className="door-dark-panel mt-6 rounded-[24px] px-5 py-5 text-white">
+                  <p className="text-xs uppercase tracking-[0.22em] text-stone-200">
                     Если сомневаетесь в размере
                   </p>
                   <p className="mt-3 text-sm leading-7 text-stone-100">
@@ -138,8 +138,8 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
                 </div>
               </div>
             </div>
-            <div className="rounded-[30px] border border-stone-200 bg-white p-6 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
-              <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
+            <div className="door-card rounded-[30px] p-6">
+              <p className="text-xs uppercase tracking-[0.3em] text-[var(--door-muted)]">
                 Быстрый вопрос по модели
               </p>
               <div className="mt-5">
@@ -161,7 +161,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
         </div>
       </div>
       <div className="content-container my-16">
-        <div className="grid gap-8 rounded-[36px] bg-[linear-gradient(180deg,_#1c1917_0%,_#292524_100%)] px-8 py-10 text-white lg:grid-cols-[1fr_0.95fr] lg:px-12">
+        <div className="door-dark-panel grid gap-8 rounded-[36px] px-8 py-10 text-white lg:grid-cols-[1fr_0.95fr] lg:px-12">
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-stone-400">
               Перед оформлением заказа

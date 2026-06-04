@@ -6,11 +6,27 @@ html {
   scroll-behavior: smooth;
 }
 
+ :root {
+  --door-ink: #2f2119;
+  --door-muted: #6f5544;
+  --door-line: #d9c1ab;
+  --door-line-soft: rgba(217, 193, 171, 0.72);
+  --door-surface: #fffaf4;
+  --door-surface-soft: #f8eee2;
+  --door-surface-muted: #f2e4d3;
+  --door-accent: #8b5e3c;
+  --door-accent-soft: #e9d3bc;
+  --door-dark-top: #56362a;
+  --door-dark-bottom: #2d1b14;
+}
+
 body {
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
   background:
-    radial-gradient(circle at top left, rgba(214, 197, 173, 0.22), transparent 24%),
-    linear-gradient(180deg, #faf7f2 0%, #f4eee5 100%);
+    radial-gradient(circle at top left, rgba(155, 108, 66, 0.18), transparent 22%),
+    radial-gradient(circle at 100% 15%, rgba(120, 82, 52, 0.1), transparent 18%),
+    linear-gradient(180deg, #fcf7f1 0%, #f2e7d8 55%, #efe0cf 100%);
+  color: var(--door-ink);
 }
 
 h1,
@@ -73,6 +89,35 @@ h6 {
 @layer components {
   .content-container {
     @apply mx-auto w-full max-w-[1440px] px-6;
+  }
+
+  .door-panel {
+    border: 1px solid var(--door-line);
+    background: linear-gradient(180deg, var(--door-surface) 0%, var(--door-surface-soft) 100%);
+    box-shadow: 0 24px 60px rgba(57, 35, 23, 0.08);
+  }
+
+  .door-card {
+    border: 1px solid var(--door-line-soft);
+    background: rgba(255, 250, 244, 0.96);
+    box-shadow: 0 20px 48px rgba(57, 35, 23, 0.08);
+  }
+
+  .door-card-muted {
+    border: 1px solid rgba(224, 201, 180, 0.88);
+    background: linear-gradient(180deg, #fbf4ec 0%, var(--door-surface-muted) 100%);
+    box-shadow: 0 18px 40px rgba(57, 35, 23, 0.06);
+  }
+
+  .door-dark-panel {
+    background: linear-gradient(180deg, var(--door-dark-top) 0%, var(--door-dark-bottom) 100%);
+    box-shadow: 0 24px 60px rgba(34, 20, 15, 0.2);
+  }
+
+  .door-chip {
+    border: 1px solid rgba(219, 193, 169, 0.92);
+    background: var(--door-accent-soft);
+    color: #6c452c;
   }
 
   .contrast-btn {

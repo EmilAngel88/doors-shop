@@ -6,8 +6,8 @@ import SideMenu from "@modules/layout/components/side-menu"
 
 export default async function Nav() {
   return (
-    <div className="sticky top-0 inset-x-0 z-50 border-b border-stone-200 bg-[rgba(248,245,240,0.9)] backdrop-blur-xl">
-      <div className="hidden border-b border-stone-200 bg-stone-950 text-stone-100 lg:block">
+    <div className="sticky top-0 inset-x-0 z-50 border-b border-[var(--door-line)] bg-[rgba(252,247,239,0.9)] backdrop-blur-xl">
+      <div className="hidden border-b border-[rgba(222,198,175,0.45)] bg-[linear-gradient(180deg,_#4c3025_0%,_#2f1d16_100%)] text-stone-100 lg:block">
         <div className="content-container flex h-11 items-center justify-between text-sm">
           <div className="flex items-center gap-6">
             <a href={COMPANY_INFO.phoneHref} className="hover:text-white">
@@ -26,7 +26,7 @@ export default async function Nav() {
         </div>
       </div>
       <header className="relative mx-auto">
-        <nav className="content-container flex h-20 items-center justify-between gap-6 text-sm text-stone-700">
+        <nav className="content-container flex h-20 items-center justify-between gap-6 text-sm text-[var(--door-muted)]">
           <div className="flex items-center gap-5">
             <div className="lg:hidden">
               <SideMenu catalogLinks={CATALOG_NAV_LINKS} />
@@ -36,10 +36,10 @@ export default async function Nav() {
               className="flex flex-col"
               data-testid="nav-store-link"
             >
-              <span className="font-serif text-2xl uppercase tracking-[0.25em] text-stone-950">
+              <span className="font-serif text-2xl uppercase tracking-[0.25em] text-[var(--door-ink)]">
                 Двери
               </span>
-              <span className="-mt-1 text-[11px] uppercase tracking-[0.32em] text-stone-500">
+              <span className="-mt-1 text-[11px] uppercase tracking-[0.32em] text-[var(--door-muted)]">
                 салон и монтаж
               </span>
             </LocalizedClientLink>
@@ -50,7 +50,7 @@ export default async function Nav() {
               <LocalizedClientLink
                 key={link.href}
                 href={link.href}
-                className="transition-colors hover:text-stone-950"
+                className="transition-colors hover:text-[var(--door-ink)]"
               >
                 {link.label}
               </LocalizedClientLink>
@@ -60,14 +60,14 @@ export default async function Nav() {
           <div className="flex flex-1 items-center justify-end gap-4">
             <LocalizedClientLink
               href="/contacts#callback"
-              className="hidden rounded-full border border-stone-300 px-5 py-2 text-sm font-medium text-stone-900 transition-colors hover:border-stone-950 hover:bg-stone-950 hover:text-white md:inline-flex"
+              className="hidden rounded-full border border-[var(--door-line)] bg-white/70 px-5 py-2 text-sm font-medium text-[var(--door-ink)] transition-colors hover:border-[var(--door-accent)] hover:bg-[var(--door-dark-bottom)] hover:text-white md:inline-flex"
             >
               Заказать звонок
             </LocalizedClientLink>
             <div className="flex items-center gap-4">
               <RequestLink />
               <LocalizedClientLink
-                className="hidden text-stone-600 hover:text-stone-950 sm:inline-flex"
+                className="hidden text-[var(--door-muted)] hover:text-[var(--door-ink)] sm:inline-flex"
                 href="/account"
                 data-testid="nav-account-link"
               >
