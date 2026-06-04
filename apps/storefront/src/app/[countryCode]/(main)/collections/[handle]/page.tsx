@@ -8,6 +8,8 @@ import CollectionTemplate from "@modules/collections/templates"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 import { isDemoCommerceLabel } from "@lib/demo-guards"
 
+export const dynamic = "force-dynamic"
+
 type Props = {
   params: Promise<{ handle: string; countryCode: string }>
   searchParams: Promise<{
