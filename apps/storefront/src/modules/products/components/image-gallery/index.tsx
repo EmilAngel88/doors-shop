@@ -1,38 +1,81 @@
+ "use client"
+
 import { HttpTypes } from "@medusajs/types"
 import { Container } from "@modules/common/components/ui"
 import Image from "next/image"
+import { useMemo, useState } from "react"
 
 type ImageGalleryProps = {
   images: HttpTypes.StoreProductImage[]
 }
 
 const ImageGallery = ({ images }: ImageGalleryProps) => {
+  const galleryImages = useMemo(
+    () => images.filter((image) => Boolean(image.url)),
+    [images]
+  )
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  const activeImage = galleryImages[activeIndex] ?? galleryImages[0]
+
+  if (!activeImage) {
+    return null
+  }
+
   return (
-    <div className="flex items-start relative">
-      <div className="flex flex-col flex-1 small:mx-16 gap-y-4">
-        {images.map((image, index) => {
-          return (
-            <Container
-              key={image.id}
-              className="relative aspect-[29/34] w-full overflow-hidden bg-ui-bg-subtle"
-              id={image.id}
-            >
-              {!!image.url && (
+    <div className="grid gap-4 lg:grid-cols-[92px_1fr]">
+      {galleryImages.length > 1 && (
+        <div className="order-2 flex gap-3 overflow-x-auto pb-1 lg:order-1 lg:flex-col lg:overflow-visible">
+          {galleryImages.map((image, index) => {
+            const isActive = index === activeIndex
+
+            return (
+              <button
+                key={image.id || `${image.url}-${index}`}
+                type="button"
+                onClick={() => setActiveIndex(index)}
+                className={[
+                  "relative aspect-[4/5] w-20 shrink-0 overflow-hidden rounded-[20px] border bg-stone-50 transition-all",
+                  isActive
+                    ? "border-stone-950 shadow-[0_12px_28px_rgba(15,23,42,0.12)]"
+                    : "border-stone-200 hover:border-stone-400",
+                ].join(" ")}
+                aria-label={`Открыть изображение ${index + 1}`}
+              >
                 <Image
-                  src={image.url}
-                  priority={index <= 2 ? true : false}
-                  className="absolute inset-0 rounded-rounded"
-                  alt={`Product image ${index + 1}`}
+                  src={image.url!}
+                  alt={`Миниатюра ${index + 1}`}
                   fill
-                  sizes="(max-width: 576px) 280px, (max-width: 768px) 360px, (max-width: 992px) 480px, 800px"
-                  style={{
-                    objectFit: "cover",
-                  }}
+                  sizes="80px"
+                  className="object-cover"
                 />
-              )}
-            </Container>
-          )
-        })}
+              </button>
+            )
+          })}
+        </div>
+      )}
+      <div className="order-1 lg:order-2">
+        <Container className="relative aspect-[7/8] w-full overflow-hidden rounded-[32px] border border-stone-200 bg-[radial-gradient(circle_at_top,_#faf7f2,_#f1ece3_60%,_#ebe5db_100%)] p-0 shadow-[0_30px_80px_rgba(15,23,42,0.08)]">
+          <div className="absolute left-5 top-5 z-[1] rounded-full bg-white/90 px-3 py-1 text-[11px] uppercase tracking-[0.22em] text-stone-500 shadow-[0_8px_24px_rgba(15,23,42,0.08)]">
+            Фото модели
+          </div>
+          <Image
+            src={activeImage.url!}
+            priority
+            className="absolute inset-0"
+            alt="Изображение товара"
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 720px"
+            style={{
+              objectFit: "cover",
+            }}
+          />
+        </Container>
+        {galleryImages.length > 1 && (
+          <p className="mt-4 text-center text-xs uppercase tracking-[0.22em] text-stone-400">
+            {activeIndex + 1} / {galleryImages.length}
+          </p>
+        )}
       </div>
     </div>
   )
