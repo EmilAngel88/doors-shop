@@ -7,6 +7,7 @@ import { HttpTypes, StoreRegion } from "@medusajs/types"
 import CategoryTemplate from "@modules/categories/templates"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 import { isDemoCommerceLabel } from "@lib/demo-guards"
+import { getStorefrontCountryCodes } from "@lib/storefront-country"
 
 type Props = {
   params: Promise<{ category: string[]; countryCode: string }>
@@ -24,7 +25,9 @@ export async function generateStaticParams() {
   }
 
   const countryCodes = await listRegions().then((regions: StoreRegion[]) =>
-    regions?.map((r) => r.countries?.map((c) => c.iso_2)).flat()
+    getStorefrontCountryCodes(
+      regions?.map((r) => r.countries?.map((c) => c.iso_2)).flat() || []
+    )
   )
 
   const categoryHandles = product_categories

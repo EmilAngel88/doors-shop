@@ -3,6 +3,10 @@
 import { sdk } from "@lib/config"
 import { HttpTypes } from "@medusajs/types"
 import { getCacheOptions } from "./cookies"
+import {
+  DEFAULT_REGION_COUNTRY,
+  resolveCountryLookupCode,
+} from "@lib/storefront-country"
 
 export const listRegions = async () => {
   const next = {
@@ -35,8 +39,10 @@ export const retrieveRegion = async (id: string) => {
 const regionMap = new Map<string, HttpTypes.StoreRegion>()
 
 export const getRegion = async (countryCode: string) => {
-  if (regionMap.has(countryCode)) {
-    return regionMap.get(countryCode)
+  const lookupCode = resolveCountryLookupCode(countryCode)
+
+  if (regionMap.has(lookupCode)) {
+    return regionMap.get(lookupCode)
   }
 
   const regions = await listRegions()
@@ -52,8 +58,8 @@ export const getRegion = async (countryCode: string) => {
   })
 
   const region = countryCode
-    ? regionMap.get(countryCode)
-    : regionMap.get("us")
+    ? regionMap.get(lookupCode)
+    : regionMap.get(DEFAULT_REGION_COUNTRY)
 
   return region
 }

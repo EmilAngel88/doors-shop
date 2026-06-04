@@ -7,6 +7,7 @@ import { StoreCollection, StoreRegion } from "@medusajs/types"
 import CollectionTemplate from "@modules/collections/templates"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 import { isDemoCommerceLabel } from "@lib/demo-guards"
+import { getStorefrontCountryCodes } from "@lib/storefront-country"
 
 export const dynamic = "force-dynamic"
 
@@ -29,12 +30,13 @@ export async function generateStaticParams() {
     return []
   }
 
-  const countryCodes = await listRegions().then(
-    (regions: StoreRegion[]) =>
+  const countryCodes = await listRegions().then((regions: StoreRegion[]) =>
+    getStorefrontCountryCodes(
       regions
         ?.map((r) => r.countries?.map((c) => c.iso_2))
         .flat()
         .filter(Boolean) as string[]
+    )
   )
 
   const collectionHandles = collections

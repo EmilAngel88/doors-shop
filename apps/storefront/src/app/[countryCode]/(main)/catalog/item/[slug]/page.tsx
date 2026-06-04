@@ -10,6 +10,7 @@ import {
 import LeadForm from "@modules/site/components/lead-form"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import RequestSelectionButton from "@modules/site/components/request-selection-button"
+import { STOREFRONT_PUBLIC_COUNTRY } from "@lib/storefront-country"
 
 type Props = {
   params: Promise<{ countryCode: string; slug: string }>
@@ -17,7 +18,7 @@ type Props = {
 
 export async function generateStaticParams() {
   return SHOWCASE_PRODUCTS.map((product) => ({
-    countryCode: "dk",
+    countryCode: STOREFRONT_PUBLIC_COUNTRY,
     slug: product.slug,
   }))
 }

@@ -1,9 +1,14 @@
 import { HttpTypes } from "@medusajs/types"
 import { NextRequest, NextResponse } from "next/server"
+import {
+  canonicalizeCountryCode,
+  DEFAULT_REGION_COUNTRY,
+  resolveCountryLookupCode,
+  STOREFRONT_PUBLIC_COUNTRY,
+} from "@lib/storefront-country"
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL
 const PUBLISHABLE_API_KEY = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY
-const DEFAULT_REGION = process.env.NEXT_PUBLIC_DEFAULT_REGION || "dk"
 
 const regionMapCache = {
   regionMap: new Map<string, HttpTypes.StoreRegion>(),
@@ -70,7 +75,7 @@ async function getCountryCode(
   request: NextRequest,
   regionMap: Map<string, HttpTypes.StoreRegion | number>
 ) {
-  let countryCode
+  let countryCode: string | undefined
 
   const urlCountryCode = request.nextUrl.pathname.split("/")[1]?.toLowerCase()
 
@@ -82,16 +87,24 @@ async function getCountryCode(
     .get("x-vercel-ip-country")
     ?.toLowerCase()
 
-  if (urlCountryCode && regionMap.has(urlCountryCode)) {
-    countryCode = urlCountryCode
-  } else if (cloudflareCountryCode && regionMap.has(cloudflareCountryCode)) {
-    countryCode = cloudflareCountryCode
-  } else if (vercelCountryCode && regionMap.has(vercelCountryCode)) {
-    countryCode = vercelCountryCode
-  } else if (regionMap.has(DEFAULT_REGION)) {
-    countryCode = DEFAULT_REGION
+  const resolvedUrlCountryCode = resolveCountryLookupCode(urlCountryCode)
+  const resolvedCloudflareCountryCode =
+    resolveCountryLookupCode(cloudflareCountryCode)
+  const resolvedVercelCountryCode = resolveCountryLookupCode(vercelCountryCode)
+
+  if (urlCountryCode && regionMap.has(resolvedUrlCountryCode)) {
+    countryCode = canonicalizeCountryCode(urlCountryCode)
+  } else if (
+    cloudflareCountryCode &&
+    regionMap.has(resolvedCloudflareCountryCode)
+  ) {
+    countryCode = canonicalizeCountryCode(cloudflareCountryCode)
+  } else if (vercelCountryCode && regionMap.has(resolvedVercelCountryCode)) {
+    countryCode = canonicalizeCountryCode(vercelCountryCode)
+  } else if (regionMap.has(DEFAULT_REGION_COUNTRY)) {
+    countryCode = STOREFRONT_PUBLIC_COUNTRY
   } else if (regionMap.keys().next().value) {
-    countryCode = regionMap.keys().next().value
+    countryCode = canonicalizeCountryCode(regionMap.keys().next().value)
   }
 
   return countryCode
@@ -112,9 +125,24 @@ export async function middleware(request: NextRequest) {
   const countryCode = await getCountryCode(request, regionMap)
 
   // if the country code is available, use it, otherwise use the default region
-  const country = countryCode || DEFAULT_REGION
+  const country = countryCode || STOREFRONT_PUBLIC_COUNTRY
   const firstPathSegment = request.nextUrl.pathname.split("/")[1]?.toLowerCase()
-  const urlHasCountry = firstPathSegment === country.toLowerCase()
+  const urlHasCountry =
+    !!firstPathSegment &&
+    regionMap.has(resolveCountryLookupCode(firstPathSegment))
+
+  if (urlHasCountry) {
+    const canonicalCountry = canonicalizeCountryCode(firstPathSegment)
+
+    if (firstPathSegment !== canonicalCountry) {
+      const pathnameWithoutCountry =
+        request.nextUrl.pathname.slice(firstPathSegment.length + 1) || ""
+      const queryString = request.nextUrl.search || ""
+      const redirectUrl = `${request.nextUrl.origin}/${canonicalCountry}${pathnameWithoutCountry}${queryString}`
+
+      return NextResponse.redirect(redirectUrl, 307)
+    }
+  }
 
   if (urlHasCountry) {
     if (!cacheIdCookie) {

@@ -10,6 +10,7 @@ import ShowcaseCard from "@modules/site/components/showcase-card"
 import PaginatedProducts from "@modules/store/templates/paginated-products"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { STOREFRONT_PUBLIC_COUNTRY } from "@lib/storefront-country"
 
 export const dynamic = "force-dynamic"
 
@@ -18,7 +19,7 @@ type Props = {
 }
 
 export async function generateStaticParams() {
-  const countries = ["dk"]
+  const countries = [STOREFRONT_PUBLIC_COUNTRY]
 
   return countries.flatMap((countryCode) =>
     CATALOG_BRANCHES.map((branch) => ({

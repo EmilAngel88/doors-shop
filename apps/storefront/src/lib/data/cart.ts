@@ -15,6 +15,7 @@ import {
 } from "./cookies"
 import { getRegion } from "./regions"
 import { getLocale } from "./locale-actions"
+import { canonicalizeCountryCode } from "@lib/storefront-country"
 
 /**
  * Retrieves a cart by its ID. If no ID is provided, it will use the cart ID from the cookies.
@@ -419,7 +420,9 @@ export async function placeOrder(cartId?: string) {
     revalidateTag(orderCacheTag)
 
     removeCartId()
-    redirect(`/${countryCode}/order/${cartRes?.order.id}/confirmed`)
+    redirect(
+      `/${canonicalizeCountryCode(countryCode)}/order/${cartRes?.order.id}/confirmed`
+    )
   }
 
   return cartRes.cart
@@ -433,6 +436,7 @@ export async function placeOrder(cartId?: string) {
 export async function updateRegion(countryCode: string, currentPath: string) {
   const cartId = await getCartId()
   const region = await getRegion(countryCode)
+  const canonicalCountryCode = canonicalizeCountryCode(countryCode)
 
   if (!region) {
     throw new Error(`Region not found for country code: ${countryCode}`)
@@ -450,7 +454,7 @@ export async function updateRegion(countryCode: string, currentPath: string) {
   const productsCacheTag = await getCacheTag("products")
   revalidateTag(productsCacheTag)
 
-  redirect(`/${countryCode}${currentPath}`)
+  redirect(`/${canonicalCountryCode}${currentPath}`)
 }
 
 export async function listCartOptions() {

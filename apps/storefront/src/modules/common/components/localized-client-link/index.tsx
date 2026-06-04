@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { useParams } from "next/navigation"
 import React from "react"
+import { canonicalizeCountryCode } from "@lib/storefront-country"
 
 /**
  * Use this component to create a Next.js `<Link />` that persists the current country code in the url,
@@ -21,9 +22,10 @@ const LocalizedClientLink = ({
   [x: string]: unknown
 }) => {
   const { countryCode } = useParams()
+  const localizedCountryCode = canonicalizeCountryCode(countryCode as string)
 
   return (
-    <Link href={`/${countryCode}${href}`} {...props}>
+    <Link href={`/${localizedCountryCode}${href}`} {...props}>
       {children}
     </Link>
   )
