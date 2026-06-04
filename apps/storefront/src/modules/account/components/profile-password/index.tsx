@@ -4,7 +4,7 @@ import React from "react"
 import Input from "@modules/common/components/input"
 import AccountInfo from "../account-info"
 import { HttpTypes } from "@medusajs/types"
-// TODO: Re-add toast notifications when Toaster component is implemented
+// TODO: Вернуть toast-уведомления после подключения Toaster
 
 type MyInformationProps = {
   customer: HttpTypes.StoreCustomer
@@ -13,10 +13,10 @@ type MyInformationProps = {
 const ProfilePassword: React.FC<MyInformationProps> = ({ customer: _customer }) => {
   const [successState, setSuccessState] = React.useState(false)
 
-  // TODO: Add support for password updates
+  // TODO: Добавить поддержку смены пароля
   const updatePassword = async () => {
-    // TODO: Re-add toast notification when Toaster component is implemented
-    console.info("Password update is not implemented")
+    // TODO: Вернуть toast-уведомление после подключения Toaster
+    console.info("Смена пароля пока не реализована")
   }
 
   const clearState = () => {
@@ -30,9 +30,9 @@ const ProfilePassword: React.FC<MyInformationProps> = ({ customer: _customer }) 
       className="w-full"
     >
       <AccountInfo
-        label="Password"
+        label="Пароль"
         currentInfo={
-          <span>The password is not shown for security reasons</span>
+          <span>Пароль не показывается из соображений безопасности</span>
         }
         isSuccess={successState}
         isError={false}
@@ -42,21 +42,21 @@ const ProfilePassword: React.FC<MyInformationProps> = ({ customer: _customer }) 
       >
         <div className="grid grid-cols-2 gap-4">
           <Input
-            label="Old password"
+            label="Старый пароль"
             name="old_password"
             required
             type="password"
             data-testid="old-password-input"
           />
           <Input
-            label="New password"
+            label="Новый пароль"
             type="password"
             name="new_password"
             required
             data-testid="new-password-input"
           />
           <Input
-            label="Confirm password"
+            label="Повторите пароль"
             type="password"
             name="confirm_password"
             required

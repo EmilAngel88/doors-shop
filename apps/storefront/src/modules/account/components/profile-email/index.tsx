@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useEffect, useActionState } from "react";
+import React, { useActionState, useEffect } from "react"
 
 import Input from "@modules/common/components/input"
 
@@ -15,7 +15,7 @@ type MyInformationProps = {
 const ProfileEmail: React.FC<MyInformationProps> = ({ customer }) => {
   const [successState, setSuccessState] = React.useState(false)
 
-  // TODO: It seems we don't support updating emails now?
+  // TODO: Пока обновление email на backend не поддерживается
   const updateCustomerEmail = (
     _currentState: Record<string, unknown>,
     _formData: FormData
