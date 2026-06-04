@@ -99,8 +99,8 @@ export default function LeadForm({
         />
         <Input
           name="email"
-          label="E-mail"
-          placeholder="name@example.com"
+          label="Эл. почта"
+          placeholder="example@mail.ru"
           type="email"
         />
         {!compact && (

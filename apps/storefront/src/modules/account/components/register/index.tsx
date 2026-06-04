@@ -42,7 +42,7 @@ const Register = ({ setCurrentView }: Props) => {
             data-testid="last-name-input"
           />
           <Input
-            label="Email"
+            label="Эл. почта"
             name="email"
             required
             type="email"
