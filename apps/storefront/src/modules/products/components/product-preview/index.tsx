@@ -8,6 +8,7 @@ import {
   getDoorCatalogFallbackImage,
   getDoorCategoryLabel,
   getProductBadge,
+  getProductFacts,
   getProductImageSet,
   getProductScenarioLabel,
   getProductSignals,
@@ -40,11 +41,12 @@ export default async function ProductPreview({
   const fallbackImage = getDoorCatalogFallbackImage(product)
   const signals = getProductSignals(product)
   const scenarioLabel = getProductScenarioLabel(product)
+  const facts = getProductFacts(product).slice(0, 2)
 
   return (
     <div
       data-testid="product-wrapper"
-      className="flex h-full flex-col overflow-hidden rounded-[28px] border border-stone-200 bg-white p-4 shadow-[0_24px_60px_rgba(15,23,42,0.06)] transition-transform hover:-translate-y-1"
+      className="group flex h-full flex-col overflow-hidden rounded-[30px] border border-stone-200 bg-white p-4 shadow-[0_24px_60px_rgba(15,23,42,0.06)] transition-transform hover:-translate-y-1 hover:shadow-[0_28px_70px_rgba(15,23,42,0.12)]"
     >
       <LocalizedClientLink
         href={`/products/${product.handle}`}
@@ -60,12 +62,15 @@ export default async function ProductPreview({
             </span>
           )}
         </div>
-        <Thumbnail
-          thumbnail={product.thumbnail || fallbackImage}
-          images={getProductImageSet(product)}
-          size="full"
-          isFeatured={isFeatured}
-        />
+        <div className="overflow-hidden rounded-[24px] border border-stone-200 bg-[radial-gradient(circle_at_top,_#faf7f2,_#f1ece3_60%,_#ebe5db_100%)]">
+          <Thumbnail
+            thumbnail={product.thumbnail || fallbackImage}
+            images={getProductImageSet(product)}
+            size="full"
+            isFeatured={isFeatured}
+            className="rounded-none border-0 bg-transparent p-0 shadow-none transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+        </div>
         <div className="mt-5 flex flex-1 flex-col justify-between gap-4">
           <div>
             <Text
@@ -91,10 +96,34 @@ export default async function ProductPreview({
             <Text className="mt-3 text-xs uppercase tracking-[0.18em] text-stone-400">
               {scenarioLabel}
             </Text>
+            {!!facts.length && (
+              <div className="mt-4 grid gap-2">
+                {facts.map((fact) => (
+                  <div
+                    key={fact.label}
+                    className="flex items-start justify-between gap-3 rounded-2xl bg-stone-50 px-3 py-3 text-xs leading-5"
+                  >
+                    <span className="text-stone-500">{fact.label}</span>
+                    <span className="text-right font-medium text-stone-900">
+                      {fact.value}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
-          <div className="flex items-center justify-between gap-x-2 border-t border-stone-100 pt-4">
-            {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
-            <span className="text-sm font-medium text-stone-900">Подробнее</span>
+          <div className="rounded-[22px] border border-stone-100 bg-stone-50 px-4 py-4">
+            <div className="flex items-center justify-between gap-x-3">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-stone-400">
+                  Цена
+                </p>
+                {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
+              </div>
+              <span className="text-sm font-medium text-stone-900">
+                Подробнее
+              </span>
+            </div>
           </div>
         </div>
       </LocalizedClientLink>
@@ -104,6 +133,7 @@ export default async function ProductPreview({
             slug={product.handle}
             title={product.title}
             fullWidth
+            ctaLabel="В подборку"
           />
         </div>
       )}

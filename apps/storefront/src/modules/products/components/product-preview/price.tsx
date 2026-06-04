@@ -22,7 +22,9 @@ export default async function PreviewPrice({ price }: { price: VariantPrice }) {
         })}
         data-testid="price"
       >
-        {price.calculated_price}
+        <span className="text-xl font-semibold text-stone-950">
+          {price.calculated_price}
+        </span>
       </Text>
     </>
   )

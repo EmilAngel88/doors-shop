@@ -15,7 +15,7 @@ export default function ShowcaseCard({
   })
 
   return (
-    <article className="flex h-full flex-col rounded-[28px] border border-stone-200 bg-white p-6 shadow-[0_24px_60px_rgba(15,23,42,0.06)] transition-transform hover:-translate-y-1">
+    <article className="group flex h-full flex-col rounded-[30px] border border-stone-200 bg-white p-6 shadow-[0_24px_60px_rgba(15,23,42,0.06)] transition-transform hover:-translate-y-1 hover:shadow-[0_28px_70px_rgba(15,23,42,0.12)]">
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between gap-4">
           <span className="text-[11px] uppercase tracking-[0.22em] text-stone-500">
@@ -36,11 +36,11 @@ export default function ShowcaseCard({
           ))}
         </div>
         <LocalizedClientLink href={`/catalog/item/${product.slug}`} className="group">
-          <div className="mt-5">
+          <div className="mt-5 overflow-hidden rounded-[24px] border border-stone-200 bg-[radial-gradient(circle_at_top,_#faf7f2,_#f1ece3_60%,_#ebe5db_100%)]">
             <Thumbnail
               thumbnail={previewImage}
               size="full"
-              className="border border-stone-100"
+              className="rounded-none border-0 bg-transparent p-0 shadow-none transition-transform duration-300 group-hover:scale-[1.02]"
             />
           </div>
           <h3 className="mt-8 font-serif text-3xl text-stone-950 transition-colors group-hover:text-stone-700">
@@ -62,25 +62,32 @@ export default function ShowcaseCard({
           </p>
           <p className="mt-2">{product.segmentLabel}</p>
         </div>
-        <div className="mt-auto border-t border-stone-100 pt-6">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <p className="text-xs uppercase tracking-[0.22em] text-stone-400">
-                Цена
-              </p>
-              <p className="mt-1 text-xl font-medium text-stone-950">
-                {product.priceFrom}
-              </p>
+        <div className="mt-auto pt-6">
+          <div className="rounded-[22px] border border-stone-100 bg-stone-50 px-4 py-4">
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <p className="text-xs uppercase tracking-[0.22em] text-stone-400">
+                  Цена
+                </p>
+                <p className="mt-1 text-xl font-semibold text-stone-950">
+                  {product.priceFrom}
+                </p>
+              </div>
+              <LocalizedClientLink
+                href={`/catalog/item/${product.slug}`}
+                className="text-sm font-medium text-stone-900"
+              >
+                Подробнее
+              </LocalizedClientLink>
             </div>
-            <LocalizedClientLink
-              href={`/catalog/item/${product.slug}`}
-              className="text-sm font-medium text-stone-900"
-            >
-              Подробнее
-            </LocalizedClientLink>
           </div>
           <div className="mt-4">
-            <RequestSelectionButton slug={product.slug} title={product.title} fullWidth />
+            <RequestSelectionButton
+              slug={product.slug}
+              title={product.title}
+              fullWidth
+              ctaLabel="В подборку"
+            />
           </div>
         </div>
       </div>
