@@ -213,6 +213,105 @@ export const getProductFacts = (product: HttpTypes.StoreProduct) => {
     .filter((item): item is { label: string; value: string } => Boolean(item))
 }
 
+export const getProductSignals = (product: HttpTypes.StoreProduct) => {
+  const metadata = (product.metadata ?? {}) as Record<string, unknown>
+  const items: string[] = []
+
+  const push = (value?: string | null) => {
+    if (!value) {
+      return
+    }
+
+    if (!items.includes(value)) {
+      items.push(value)
+    }
+  }
+
+  const style = getMetadataValue(product, metadataAliases.style)
+  const coating = getMetadataValue(product, metadataAliases.coating)
+  const color = getMetadataValue(product, metadataAliases.color)
+
+  push(style)
+
+  if (style?.toLowerCase().includes("loft")) {
+    push("Loft")
+  }
+
+  if (getMetadataValue(product, metadataAliases.glass) === "Да") {
+    push("Со стеклом")
+  }
+
+  if (getMetadataValue(product, metadataAliases.mirror) === "Да") {
+    push("С зеркалом")
+  }
+
+  if (getMetadataValue(product, metadataAliases.thermal_break) === "Да") {
+    push("Терморазрыв")
+  }
+
+  if (
+    getMetadataValue(product, metadataAliases.custom_size) === "Да" ||
+    getMetadataValue(product, ["made_to_measure"]) === "Да"
+  ) {
+    push("Под заказ")
+  }
+
+  if (coating) {
+    push(coating)
+  }
+
+  if (
+    color &&
+    ["Светлый ясень", "Слоновая кость", "Графит"].every(
+      (known) => color !== known
+    )
+  ) {
+    push(color)
+  }
+
+  if (metadata.sale || metadata.promo) {
+    push("Акция")
+  }
+
+  if (metadata.hit) {
+    push("Хит")
+  }
+
+  return items.slice(0, 5)
+}
+
+export const getProductScenarioLabel = (product: HttpTypes.StoreProduct) => {
+  const metadata = (product.metadata ?? {}) as Record<string, unknown>
+  const category = getDoorCategoryLabel(product)
+  const collection = getMetadataValue(product, metadataAliases.collection)
+
+  if (category === "Входные двери") {
+    if (getMetadataValue(product, metadataAliases.mirror) === "Да") {
+      return "Для квартиры и прихожей"
+    }
+
+    if (getMetadataValue(product, metadataAliases.thermal_break) === "Да") {
+      return "Для частного дома"
+    }
+
+    if (metadata.hit) {
+      return "Усиленное решение"
+    }
+
+    return "Квартира и тёплый тамбур"
+  }
+
+  if (getMetadataValue(product, metadataAliases.glass) === "Да") {
+    return "Гостиная и проходные зоны"
+  }
+
+  if (String(collection || "").toLowerCase().includes("акцент")) {
+    return "Студия, кабинет, акцентный интерьер"
+  }
+
+  return "Спальня, кабинет, жилые комнаты"
+}
+
 export const getDoorCategoryLabel = (product: HttpTypes.StoreProduct) => {
   const category = product.categories?.[0]?.name
 

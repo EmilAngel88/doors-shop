@@ -1,7 +1,13 @@
 import { HttpTypes } from "@medusajs/types"
 import { Heading, Text } from "@modules/common/components/ui"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import { getDoorCategoryLabel, getProductBadge, getProductFacts } from "@lib/door-shop"
+import {
+  getDoorCategoryLabel,
+  getProductBadge,
+  getProductFacts,
+  getProductScenarioLabel,
+  getProductSignals,
+} from "@lib/door-shop"
 
 type ProductInfoProps = {
   product: HttpTypes.StoreProduct
@@ -11,6 +17,8 @@ const ProductInfo = ({ product }: ProductInfoProps) => {
   const facts = getProductFacts(product).slice(0, 6)
   const badge = getProductBadge(product)
   const category = getDoorCategoryLabel(product)
+  const signals = getProductSignals(product)
+  const scenarioLabel = getProductScenarioLabel(product)
 
   return (
     <div id="product-info">
@@ -40,6 +48,22 @@ const ProductInfo = ({ product }: ProductInfoProps) => {
         >
           {product.title}
         </Heading>
+        <div className="flex flex-wrap gap-2">
+          {signals.map((signal) => (
+            <span
+              key={signal}
+              className="rounded-full bg-stone-100 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-stone-700"
+            >
+              {signal}
+            </span>
+          ))}
+        </div>
+        <div className="rounded-[20px] border border-stone-200 bg-white px-4 py-4 text-sm leading-7 text-stone-700 shadow-[0_12px_30px_rgba(15,23,42,0.04)]">
+          <span className="text-xs uppercase tracking-[0.18em] text-stone-400">
+            Сценарий применения
+          </span>
+          <p className="mt-2 font-medium text-stone-900">{scenarioLabel}</p>
+        </div>
 
         <Text
           className="whitespace-pre-line text-base leading-8 text-stone-600"

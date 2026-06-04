@@ -9,6 +9,8 @@ import {
   getDoorCategoryLabel,
   getProductBadge,
   getProductImageSet,
+  getProductScenarioLabel,
+  getProductSignals,
 } from "@lib/door-shop"
 import RequestSelectionButton from "@modules/site/components/request-selection-button"
 
@@ -36,6 +38,8 @@ export default async function ProductPreview({
   const badge = getProductBadge(product)
   const categoryLabel = getDoorCategoryLabel(product)
   const fallbackImage = getDoorCatalogFallbackImage(product)
+  const signals = getProductSignals(product)
+  const scenarioLabel = getProductScenarioLabel(product)
 
   return (
     <div
@@ -70,9 +74,22 @@ export default async function ProductPreview({
             >
               {product.title}
             </Text>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {signals.map((signal) => (
+                <span
+                  key={signal}
+                  className="rounded-full bg-stone-100 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-stone-600"
+                >
+                  {signal}
+                </span>
+              ))}
+            </div>
             <Text className="mt-2 text-sm leading-6 text-stone-600">
               {product.description?.slice(0, 110) ||
                 "Характеристики, комплектующие и актуальная цена по запросу менеджеру."}
+            </Text>
+            <Text className="mt-3 text-xs uppercase tracking-[0.18em] text-stone-400">
+              {scenarioLabel}
             </Text>
           </div>
           <div className="flex items-center justify-between gap-x-2 border-t border-stone-100 pt-4">
