@@ -312,6 +312,88 @@ export const getProductScenarioLabel = (product: HttpTypes.StoreProduct) => {
   return "Спальня, кабинет, жилые комнаты"
 }
 
+export const getProductEstimateItems = (product: HttpTypes.StoreProduct) => {
+  const category = getDoorCategoryLabel(product)
+  const glass = getMetadataValue(product, metadataAliases.glass) === "Да"
+  const mirror = getMetadataValue(product, metadataAliases.mirror) === "Да"
+  const thermalBreak =
+    getMetadataValue(product, metadataAliases.thermal_break) === "Да"
+
+  if (category === "Входные двери") {
+    const items = [
+      "Полотно и коробка под ваш проём",
+      "Основной комплект замков и ручка",
+      "Доставка, подъём и монтаж по смете",
+    ]
+
+    if (thermalBreak) {
+      items.push("Проверка наружного режима и теплового контура")
+    }
+
+    if (mirror) {
+      items.push("Согласование панели с зеркалом и отделки прихожей")
+    }
+
+    return items
+  }
+
+  const items = [
+    "Полотно, коробка, наличники и доборы",
+    "Петли, ручка и защёлка под сценарий помещения",
+    "Монтаж межкомнатной двери под ключ",
+  ]
+
+  if (glass) {
+    items.push("Подбор стеклянной вставки и безопасной фурнитуры")
+  }
+
+  return items
+}
+
+export const getProductOrderFlow = (product: HttpTypes.StoreProduct) => {
+  const category = getDoorCategoryLabel(product)
+
+  if (category === "Входные двери") {
+    return [
+      "Фиксируем адрес, тип проёма и сценарий эксплуатации",
+      "Подтверждаем комплектацию по замкам, панели и доставке",
+      "Согласовываем монтаж и дату установки",
+    ]
+  }
+
+  return [
+    "Собираем размеры, количество проёмов и состав комнат",
+    "Подтверждаем покрытие, погонаж и фурнитуру",
+    "Согласовываем монтаж, доставку и финальную смету",
+  ]
+}
+
+export const getProductMountingChecklist = (product: HttpTypes.StoreProduct) => {
+  const category = getDoorCategoryLabel(product)
+  const thermalBreak =
+    getMetadataValue(product, metadataAliases.thermal_break) === "Да"
+
+  if (category === "Входные двери") {
+    const items = [
+      "Ширина и высота проёма, состояние стен и откосов",
+      "Сторона открывания и удобство прохода",
+      "Подъём, занос и доступ на этаж",
+    ]
+
+    if (thermalBreak) {
+      items.push("Условия улицы, тамбура и теплового примыкания")
+    }
+
+    return items
+  }
+
+  return [
+    "Толщина стены и состав погонажа",
+    "Сторона открывания и расстановка мебели",
+    "Чистовая отделка пола и уровень примыкания",
+  ]
+}
+
 export const getDoorCategoryLabel = (product: HttpTypes.StoreProduct) => {
   const category = product.categories?.[0]?.name
 
