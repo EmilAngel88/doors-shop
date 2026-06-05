@@ -98,39 +98,55 @@ const RefinementList = ({
   }
 
   return (
-    <div className="flex small:flex-col gap-12 py-4 mb-8 small:px-0 pl-6 small:min-w-[250px] small:ml-[1.675rem]">
-      <FilterRadioGroup
-        title="Направление"
-        items={branchOptions}
-        value={branch || "all"}
-        handleChange={setBranch}
-      />
-      <FilterRadioGroup
-        title="Сценарий"
-        items={[...SHOWCASE_SEGMENTS]}
-        value={segment || "all"}
-        handleChange={setSegment}
-      />
-      <FilterRadioGroup
-        title="Стиль"
-        items={[...STYLE_FILTERS]}
-        value={style || "all"}
-        handleChange={(value) => setSimpleFilter("style", value)}
-      />
-      <FilterRadioGroup
-        title="Особенность"
-        items={[...FEATURE_FILTERS]}
-        value={feature || "all"}
-        handleChange={(value) => setSimpleFilter("feature", value)}
-      />
-      <FilterRadioGroup
-        title="Оттенок"
-        items={[...TONE_FILTERS]}
-        value={tone || "all"}
-        handleChange={(value) => setSimpleFilter("tone", value)}
-      />
-      <SortProducts sortBy={sortBy} setQueryParams={setQueryParams} data-testid={dataTestId} />
-    </div>
+    <aside className="mb-8 px-6 small:sticky small:top-28 small:mb-0 small:min-w-[290px] small:max-w-[290px] small:self-start small:px-0">
+      <div className="rounded-[30px] border border-[var(--door-line)] bg-[linear-gradient(180deg,_rgba(255,250,244,0.98)_0%,_rgba(246,234,218,0.94)_100%)] p-5 shadow-[0_24px_60px_rgba(57,35,23,0.08)]">
+        <div className="mb-5 border-b border-[var(--door-line)] pb-4">
+          <p className="text-xs uppercase tracking-[0.22em] text-[var(--door-muted)]">
+            Фильтры каталога
+          </p>
+          <p className="mt-2 text-sm leading-6 text-stone-600">
+            Сузьте подбор по бренду, сценарию, стилю и особенностям двери.
+          </p>
+        </div>
+        <div className="flex flex-col gap-4">
+          <FilterRadioGroup
+            title="Направление"
+            items={branchOptions}
+            value={branch || "all"}
+            handleChange={setBranch}
+          />
+          <FilterRadioGroup
+            title="Сценарий"
+            items={[...SHOWCASE_SEGMENTS]}
+            value={segment || "all"}
+            handleChange={setSegment}
+          />
+          <FilterRadioGroup
+            title="Стиль"
+            items={[...STYLE_FILTERS]}
+            value={style || "all"}
+            handleChange={(value) => setSimpleFilter("style", value)}
+          />
+          <FilterRadioGroup
+            title="Особенность"
+            items={[...FEATURE_FILTERS]}
+            value={feature || "all"}
+            handleChange={(value) => setSimpleFilter("feature", value)}
+          />
+          <FilterRadioGroup
+            title="Оттенок"
+            items={[...TONE_FILTERS]}
+            value={tone || "all"}
+            handleChange={(value) => setSimpleFilter("tone", value)}
+          />
+          <SortProducts
+            sortBy={sortBy}
+            setQueryParams={setQueryParams}
+            data-testid={dataTestId}
+          />
+        </div>
+      </div>
+    </aside>
   )
 }
 
