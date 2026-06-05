@@ -45,24 +45,24 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
   return (
     <>
       <div className="content-container py-8" data-testid="product-container">
-        <div className="grid gap-8 xl:grid-cols-[0.9fr_1.05fr_0.75fr] xl:items-start">
-          <div className="flex w-full flex-col gap-y-6 xl:sticky xl:top-32">
+        <div className="grid gap-6 xl:grid-cols-[0.9fr_1.05fr_0.75fr] xl:items-start xl:gap-8">
+          <div className="order-2 flex w-full flex-col gap-y-5 xl:order-1 xl:sticky xl:top-32 xl:gap-y-6">
             <ProductInfo product={product} />
             <ProductTabs product={product} />
           </div>
-          <div className="block w-full">
+          <div className="order-1 block w-full xl:order-2">
             <ImageGallery images={galleryImages} />
           </div>
-          <div className="flex w-full flex-col gap-y-8 xl:sticky xl:top-32">
-            <div className="door-card overflow-hidden rounded-[30px]">
-              <div className="border-b border-[var(--door-line)] bg-[linear-gradient(180deg,_#fcf5ec_0%,_#f1e1cf_100%)] px-6 py-6">
+          <div className="order-3 flex w-full flex-col gap-y-5 xl:sticky xl:top-32 xl:gap-y-8">
+            <div className="door-card overflow-hidden rounded-[24px] sm:rounded-[30px]">
+              <div className="border-b border-[var(--door-line)] bg-[linear-gradient(180deg,_#fcf5ec_0%,_#f1e1cf_100%)] px-5 py-5 sm:px-6 sm:py-6">
                 <p className="text-xs uppercase tracking-[0.3em] text-[var(--door-muted)]">
                   Заказ и комплектация
                 </p>
-                <h3 className="mt-3 font-serif text-3xl leading-tight text-stone-950">
+                <h3 className="mt-3 font-serif text-2xl leading-tight text-stone-950 sm:text-3xl">
                   Подтвердим состав, смету и монтаж до финального оформления
                 </h3>
-                <p className="mt-3 text-sm leading-7 text-stone-600">
+                <p className="mt-3 text-sm leading-6 text-stone-600 sm:leading-7">
                   Эта модель подходит для сценария:{" "}
                   <span className="font-medium text-stone-900">
                     {scenarioLabel}
@@ -82,12 +82,12 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
                   </div>
                 )}
               </div>
-              <div className="px-6 py-6">
-                <div className="door-card-muted rounded-[24px] px-5 py-5">
+              <div className="px-5 py-5 sm:px-6 sm:py-6">
+                <div className="door-card-muted rounded-[20px] px-4 py-4 sm:rounded-[24px] sm:px-5 sm:py-5">
                   <p className="text-xs uppercase tracking-[0.22em] text-[var(--door-muted)]">
                     Что обычно входит в расчёт
                   </p>
-                  <div className="mt-4 grid gap-3">
+                  <div className="mt-4 grid gap-2.5 sm:gap-3">
                     {estimateItems.map((item) => (
                       <div
                         key={item}
@@ -111,7 +111,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
                     <ProductActionsWrapper id={product.id} region={region} />
                   </Suspense>
                 </div>
-                <div className="mt-6 grid gap-3">
+                <div className="mt-5 grid gap-2.5 sm:mt-6 sm:gap-3">
                   {trustItems.map((item) => (
                     <div
                       key={item.title}
@@ -126,11 +126,11 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
                     </div>
                   ))}
                 </div>
-                <div className="door-dark-panel mt-6 rounded-[24px] px-5 py-5 text-white">
+                <div className="door-dark-panel mt-5 rounded-[20px] px-4 py-4 text-white sm:mt-6 sm:rounded-[24px] sm:px-5 sm:py-5">
                   <p className="text-xs uppercase tracking-[0.22em] text-stone-200">
                     Если сомневаетесь в размере
                   </p>
-                  <p className="mt-3 text-sm leading-7 text-stone-100">
+                  <p className="mt-3 text-sm leading-6 text-stone-100 sm:leading-7">
                     Оставьте заявку на подбор или замер. Менеджер поможет
                     проверить проём, открывание, доборы и монтаж ещё до
                     подтверждения заказа.
@@ -138,7 +138,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
                 </div>
               </div>
             </div>
-            <div className="door-card rounded-[30px] p-6">
+            <div className="door-card rounded-[24px] p-5 sm:rounded-[30px] sm:p-6">
               <p className="text-xs uppercase tracking-[0.3em] text-[var(--door-muted)]">
                 Быстрый вопрос по модели
               </p>
@@ -160,17 +160,17 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
           </div>
         </div>
       </div>
-      <div className="content-container my-16">
-        <div className="door-dark-panel grid gap-8 rounded-[36px] px-8 py-10 text-white lg:grid-cols-[1fr_0.95fr] lg:px-12">
+      <div className="content-container my-12 sm:my-16">
+        <div className="door-dark-panel grid gap-6 rounded-[28px] px-5 py-6 text-white sm:rounded-[36px] sm:px-8 sm:py-10 lg:grid-cols-[1fr_0.95fr] lg:px-12">
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-stone-400">
               Перед оформлением заказа
             </p>
-            <h2 className="mt-4 font-serif text-4xl leading-tight">
+            <h2 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl">
               Закажите замер и консультацию по установке, если дверь нужна под
               нестандартный проём.
             </h2>
-            <p className="mt-5 max-w-2xl text-sm leading-7 text-stone-300">
+            <p className="mt-4 max-w-2xl text-sm leading-6 text-stone-300 sm:mt-5 sm:leading-7">
               Для дверей важны не только цена и внешний вид. На итоговую
               комплектацию влияют размер проёма, тип стены, доборы, наличники,
               фурнитура и направление открывания.
@@ -184,10 +184,10 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
         </div>
       </div>
       <div
-        className="content-container my-16 small:my-24"
+        className="content-container my-12 small:my-20"
         data-testid="related-products-container"
       >
-        <h2 className="mb-8 font-serif text-3xl text-stone-950">
+        <h2 className="mb-6 font-serif text-3xl text-stone-950 sm:mb-8">
           Похожие модели
         </h2>
         <Suspense fallback={<SkeletonRelatedProducts />}>
