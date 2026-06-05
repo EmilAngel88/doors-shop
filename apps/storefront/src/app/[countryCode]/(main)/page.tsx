@@ -48,41 +48,41 @@ export default async function Home(props: {
   return (
     <>
       <Hero />
-      <section className="content-container py-16">
-        <div className="door-panel mb-10 rounded-[36px] px-8 py-10">
+      <section className="content-container py-10 sm:py-16">
+        <div className="door-panel mb-8 rounded-[28px] px-5 py-6 sm:mb-10 sm:rounded-[36px] sm:px-8 sm:py-10">
           <p className="text-xs uppercase tracking-[0.3em] text-[var(--door-muted)]">
             Основные направления
           </p>
-          <h2 className="mt-3 font-serif text-3xl text-stone-950 md:text-4xl">
+          <h2 className="mt-3 font-serif text-2xl text-stone-950 sm:text-3xl md:text-4xl">
             Подбираем двери не по одной серии, а по сценарию объекта: квартира,
             частный дом, комнаты, проходные зоны и монтажные ограничения.
           </h2>
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-2">
             {CATALOG_BRANCHES.map((branch) => (
               <LocalizedClientLink
                 key={branch.slug}
                 href={`/catalog/${branch.slug}`}
-                className="door-card-muted rounded-[28px] p-6 transition-transform hover:-translate-y-1"
+                className="door-card-muted rounded-[22px] p-5 transition-transform hover:-translate-y-1 sm:rounded-[28px] sm:p-6"
               >
                 <p className="text-xs uppercase tracking-[0.22em] text-[var(--door-muted)]">
                   {branch.shortTitle}
                 </p>
-                <h3 className="mt-4 font-serif text-3xl text-stone-950">
+                <h3 className="mt-3 font-serif text-2xl text-stone-950 sm:mt-4 sm:text-3xl">
                   {branch.title}
                 </h3>
-                <p className="mt-3 text-sm leading-7 text-stone-600">
+                <p className="mt-3 text-sm leading-6 text-stone-600 sm:leading-7">
                   {branch.description}
                 </p>
               </LocalizedClientLink>
             ))}
           </div>
         </div>
-        <div className="mb-10 flex items-end justify-between gap-6">
+        <div className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-[var(--door-muted)]">
               Основные ветки
             </p>
-            <h2 className="mt-3 font-serif text-3xl text-stone-950 md:text-4xl">
+            <h2 className="mt-3 font-serif text-2xl text-stone-950 sm:text-3xl md:text-4xl">
               Быстрый вход в ключевые разделы каталога
             </h2>
           </div>
@@ -93,40 +93,40 @@ export default async function Home(props: {
             Открыть весь каталог
           </LocalizedClientLink>
         </div>
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-4 sm:gap-6 md:grid-cols-2 xl:grid-cols-4">
           {CATALOG_BRANCHES.map((branch) => (
             <LocalizedClientLink
               key={branch.slug}
               href={`/catalog/${branch.slug}`}
-              className="door-card group rounded-[28px] p-7 transition-transform hover:-translate-y-1"
+              className="door-card group rounded-[22px] p-5 transition-transform hover:-translate-y-1 sm:rounded-[28px] sm:p-7"
             >
-              <h3 className="font-serif text-3xl text-stone-950">
+              <h3 className="font-serif text-2xl text-stone-950 sm:text-3xl">
                 {branch.shortTitle}
               </h3>
-              <p className="mt-3 text-sm leading-7 text-stone-600">
+              <p className="mt-3 text-sm leading-6 text-stone-600 sm:leading-7">
                 {branch.description}
               </p>
-              <span className="mt-8 inline-flex text-sm font-medium text-stone-900">
+              <span className="mt-6 inline-flex text-sm font-medium text-stone-900 sm:mt-8">
                 Смотреть раздел
               </span>
             </LocalizedClientLink>
           ))}
         </div>
       </section>
-      <section className="content-container py-8">
-        <div className="mb-10 grid gap-6 lg:grid-cols-4">
+      <section className="content-container py-6 sm:py-8">
+        <div className="mb-8 grid gap-4 sm:mb-10 sm:gap-6 lg:grid-cols-4">
           {COMMERCIAL_PROMISES.map((item) => (
             <div
               key={item.title}
-              className="door-card rounded-[28px] p-6"
+              className="door-card rounded-[22px] p-5 sm:rounded-[28px] sm:p-6"
             >
               <p className="text-xs uppercase tracking-[0.22em] text-[var(--door-muted)]">
                 Преимущество
               </p>
-              <h3 className="mt-4 font-serif text-2xl text-stone-950">
+              <h3 className="mt-3 font-serif text-2xl text-stone-950 sm:mt-4">
                 {item.title}
               </h3>
-              <p className="mt-3 text-sm leading-7 text-stone-600">
+              <p className="mt-3 text-sm leading-6 text-stone-600 sm:leading-7">
                 {item.text}
               </p>
             </div>
