@@ -46,7 +46,7 @@ export default async function ProductPreview({
   return (
     <div
       data-testid="product-wrapper"
-      className="door-card group flex h-full flex-col overflow-hidden rounded-[30px] p-4 transition-transform hover:-translate-y-1 hover:shadow-[0_28px_70px_rgba(57,35,23,0.14)]"
+      className="door-card group flex h-full flex-col overflow-hidden rounded-[30px] p-5 transition-transform hover:-translate-y-1 hover:shadow-[0_28px_70px_rgba(57,35,23,0.14)]"
     >
       <LocalizedClientLink
         href={`/products/${product.handle}`}
@@ -62,7 +62,7 @@ export default async function ProductPreview({
             </span>
           )}
         </div>
-        <div className="overflow-hidden rounded-[24px] border border-[var(--door-line)] bg-[radial-gradient(circle_at_top,_#fbf4eb,_#f0dfcd_62%,_#e6d3be_100%)]">
+        <div className="overflow-hidden rounded-[26px] border border-[var(--door-line)] bg-[radial-gradient(circle_at_top,_#fbf4eb,_#f0dfcd_62%,_#e6d3be_100%)]">
           <Thumbnail
             thumbnail={product.thumbnail || fallbackImage}
             images={getProductImageSet(product)}
@@ -71,10 +71,10 @@ export default async function ProductPreview({
             className="rounded-none border-0 bg-transparent p-0 shadow-none transition-transform duration-300 group-hover:scale-[1.02]"
           />
         </div>
-        <div className="mt-5 flex flex-1 flex-col justify-between gap-4">
+        <div className="mt-5 flex flex-1 flex-col justify-between gap-5">
           <div>
             <Text
-              className="text-lg font-medium leading-7 text-stone-950 transition-colors group-hover:text-stone-700"
+              className="text-xl font-medium leading-8 text-stone-950 transition-colors group-hover:text-stone-700"
               data-testid="product-title"
             >
               {product.title}
@@ -89,20 +89,20 @@ export default async function ProductPreview({
                 </span>
               ))}
             </div>
-            <Text className="mt-2 text-sm leading-6 text-stone-600">
+            <Text className="mt-3 text-sm leading-7 text-stone-600">
               {product.description?.slice(0, 110) ||
                 "Характеристики, комплектующие и актуальная цена по запросу менеджеру."}
             </Text>
-            <Text className="mt-3 text-xs uppercase tracking-[0.18em] text-stone-400">
+            <Text className="mt-4 text-xs uppercase tracking-[0.18em] text-stone-400">
               {scenarioLabel}
             </Text>
             {!!facts.length && (
-              <div className="mt-4 grid gap-2">
+              <div className="mt-4 grid gap-2.5">
                 {facts.map((fact) => (
                   <div
                     key={fact.label}
-                  className="door-card-muted flex items-start justify-between gap-3 rounded-2xl px-3 py-3 text-xs leading-5"
-                >
+                    className="door-card-muted flex items-start justify-between gap-3 rounded-2xl px-3 py-3 text-xs leading-5"
+                  >
                     <span className="text-stone-500">{fact.label}</span>
                     <span className="text-right font-medium text-stone-900">
                       {fact.value}
@@ -112,7 +112,7 @@ export default async function ProductPreview({
               </div>
             )}
           </div>
-          <div className="door-card-muted rounded-[22px] px-4 py-4">
+          <div className="door-card-muted rounded-[24px] px-4 py-4">
             <div className="flex items-center justify-between gap-x-3">
               <div>
                 <p className="text-[11px] uppercase tracking-[0.18em] text-stone-400">
@@ -120,7 +120,7 @@ export default async function ProductPreview({
                 </p>
                 {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
               </div>
-              <span className="text-sm font-medium text-stone-900">
+              <span className="rounded-full border border-[var(--door-line)] bg-white/80 px-3 py-2 text-sm font-medium text-stone-900">
                 Подробнее
               </span>
             </div>
@@ -128,7 +128,7 @@ export default async function ProductPreview({
         </div>
       </LocalizedClientLink>
       {product.handle && (
-        <div className="mt-4">
+        <div className="mt-5">
           <RequestSelectionButton
             slug={product.handle}
             title={product.title}

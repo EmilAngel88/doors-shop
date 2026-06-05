@@ -116,18 +116,41 @@ export default async function CatalogProducts({
     const safePage = Math.min(Math.max(page, 1), totalPages)
     const start = (safePage - 1) * PAGE_SIZE
     const items = filteredProducts.slice(start, start + PAGE_SIZE)
+    const activeFilterCount = [branch, segment, style, feature, tone].filter(
+      (value) => value && value !== "all"
+    ).length
 
     return (
       <div className="grid gap-6">
-        <div className="rounded-[24px] border border-stone-200 bg-white px-5 py-5 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
-          <p className="text-xs uppercase tracking-[0.24em] text-stone-500">
-            Актуальные позиции
-          </p>
-          <p className="mt-3 text-sm leading-7 text-stone-600">
-            В этом разделе собраны актуальные модели по выбранному направлению.
-            Используйте фильтры, чтобы сузить подбор по стилю, особенностям и
-            общему тону двери.
-          </p>
+        <div className="door-panel rounded-[28px] px-5 py-5">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="text-xs uppercase tracking-[0.24em] text-[var(--door-muted)]">
+                Актуальные позиции
+              </p>
+              <h2 className="mt-2 font-serif text-3xl text-stone-950">
+                Список моделей в каталоге
+              </h2>
+              <p className="mt-3 text-sm leading-7 text-stone-600">
+                Сначала смотрите живые позиции, а фильтрами слева быстро
+                сужайте подбор под бренд, стиль и особенности двери.
+              </p>
+            </div>
+            <div className="grid gap-2 rounded-[22px] border border-[var(--door-line)] bg-white/75 px-4 py-4 text-sm text-stone-700">
+              <div className="flex items-center justify-between gap-6">
+                <span>Найдено моделей</span>
+                <span className="font-semibold text-stone-950">
+                  {filteredProducts.length}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-6">
+                <span>Активных фильтров</span>
+                <span className="font-semibold text-stone-950">
+                  {activeFilterCount}
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
         {!items.length ? (
           <div className="rounded-[28px] border border-stone-200 bg-white p-8 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
@@ -144,7 +167,7 @@ export default async function CatalogProducts({
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-2 w-full small:grid-cols-3 medium:grid-cols-4 gap-x-6 gap-y-8">
+            <div className="grid w-full grid-cols-1 gap-x-6 gap-y-7 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
               {items.map((product) => (
                 <div key={product.id}>
                   <ProductPreview product={product} region={region} />
