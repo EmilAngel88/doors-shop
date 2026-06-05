@@ -1,7 +1,7 @@
 "use client"
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { useCallback } from "react"
+import { useCallback, useState } from "react"
 import { SHOWCASE_SEGMENTS } from "@lib/showcase-catalog"
 import {
   FEATURE_FILTERS,
@@ -11,6 +11,7 @@ import {
 
 import FilterRadioGroup from "@modules/common/components/filter-radio-group"
 import SortProducts, { SortOptions } from "./sort-products"
+import LeadForm from "@modules/site/components/lead-form"
 
 type RefinementListProps = {
   sortBy: SortOptions
@@ -41,6 +42,11 @@ const RefinementList = ({
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
+  const [isMobileOpen, setIsMobileOpen] = useState(false)
+
+  const activeFilterCount = [branch, segment, style, feature, tone].filter(
+    (value) => value && value !== "all"
+  ).length
 
   const createQueryString = useCallback(
     (name: string, value: string) => {
@@ -99,7 +105,30 @@ const RefinementList = ({
 
   return (
     <aside className="mb-8 px-6 small:sticky small:top-28 small:mb-0 small:min-w-[290px] small:max-w-[290px] small:self-start small:px-0">
-      <div className="rounded-[30px] border border-[var(--door-line)] bg-[linear-gradient(180deg,_rgba(255,250,244,0.98)_0%,_rgba(246,234,218,0.94)_100%)] p-5 shadow-[0_24px_60px_rgba(57,35,23,0.08)]">
+      <button
+        type="button"
+        onClick={() => setIsMobileOpen((prev) => !prev)}
+        className="mb-4 flex w-full items-center justify-between rounded-[22px] border border-[var(--door-line)] bg-[var(--door-surface)] px-4 py-4 text-left shadow-[0_16px_36px_rgba(57,35,23,0.06)] small:hidden"
+      >
+        <div>
+          <p className="text-xs uppercase tracking-[0.2em] text-[var(--door-muted)]">
+            Фильтры и сортировка
+          </p>
+          <p className="mt-1 text-sm text-stone-700">
+            {activeFilterCount > 0
+              ? `Активно фильтров: ${activeFilterCount}`
+              : "Откройте фильтры для быстрого подбора"}
+          </p>
+        </div>
+        <span className="rounded-full border border-[var(--door-line)] bg-white px-3 py-2 text-sm font-medium text-stone-900">
+          {isMobileOpen ? "Скрыть" : "Открыть"}
+        </span>
+      </button>
+      <div
+        className={`rounded-[30px] border border-[var(--door-line)] bg-[linear-gradient(180deg,_rgba(255,250,244,0.98)_0%,_rgba(246,234,218,0.94)_100%)] p-5 shadow-[0_24px_60px_rgba(57,35,23,0.08)] ${
+          isMobileOpen ? "block" : "hidden"
+        } small:block`}
+      >
         <div className="mb-5 border-b border-[var(--door-line)] pb-4">
           <p className="text-xs uppercase tracking-[0.22em] text-[var(--door-muted)]">
             Фильтры каталога
@@ -144,6 +173,16 @@ const RefinementList = ({
             setQueryParams={setQueryParams}
             data-testid={dataTestId}
           />
+        </div>
+        <div className="mt-5 border-t border-[var(--door-line)] pt-5">
+          <div className="rounded-[24px] border border-[var(--door-line)] bg-white/85 p-4 shadow-[0_16px_36px_rgba(57,35,23,0.06)]">
+            <LeadForm
+              type="consultation"
+              compact
+              title="Нужен быстрый подбор?"
+              description="Оставьте контакты. Поможем выбрать серию, уточним проём и подскажем, нужен ли замер до оформления."
+            />
+          </div>
         </div>
       </div>
     </aside>

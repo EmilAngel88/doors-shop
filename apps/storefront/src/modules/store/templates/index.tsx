@@ -3,7 +3,6 @@ import { SortOptions } from "@modules/store/components/refinement-list/sort-prod
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { CATALOG_BRANCHES } from "@lib/catalog-structure"
 import { COMMERCIAL_PROMISES } from "@lib/door-shop"
-import LeadForm from "@modules/site/components/lead-form"
 import CatalogProducts from "./catalog-products"
 
 const StoreTemplate = ({
@@ -51,16 +50,6 @@ const StoreTemplate = ({
             feature={feature}
             tone={tone}
           />
-          <div className="px-6 small:px-0">
-            <div className="rounded-[28px] border border-stone-200 bg-white p-4 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
-              <LeadForm
-                type="consultation"
-                compact
-                title="Нужен быстрый подбор?"
-                description="Оставьте контакты. Поможем выбрать серию, уточним проём и подскажем, нужен ли замер до оформления."
-              />
-            </div>
-          </div>
         </div>
         <div className="w-full min-w-0">
           <CatalogProducts
