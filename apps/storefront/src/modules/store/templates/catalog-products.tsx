@@ -122,36 +122,6 @@ export default async function CatalogProducts({
 
     return (
       <div className="grid gap-6">
-        <div className="door-panel rounded-[28px] px-5 py-5">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="text-xs uppercase tracking-[0.24em] text-[var(--door-muted)]">
-                Актуальные позиции
-              </p>
-              <h2 className="mt-2 font-serif text-3xl text-stone-950">
-                Список моделей в каталоге
-              </h2>
-              <p className="mt-3 text-sm leading-7 text-stone-600">
-                Сначала смотрите живые позиции, а фильтрами слева быстро
-                сужайте подбор под бренд, стиль и особенности двери.
-              </p>
-            </div>
-            <div className="grid gap-2 rounded-[22px] border border-[var(--door-line)] bg-white/75 px-4 py-4 text-sm text-stone-700">
-              <div className="flex items-center justify-between gap-6">
-                <span>Найдено моделей</span>
-                <span className="font-semibold text-stone-950">
-                  {filteredProducts.length}
-                </span>
-              </div>
-              <div className="flex items-center justify-between gap-6">
-                <span>Активных фильтров</span>
-                <span className="font-semibold text-stone-950">
-                  {activeFilterCount}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
         {!items.length ? (
           <div className="rounded-[28px] border border-stone-200 bg-white p-8 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
             <p className="text-xs uppercase tracking-[0.24em] text-stone-500">
@@ -181,6 +151,36 @@ export default async function CatalogProducts({
                 data-testid="product-pagination"
               />
             )}
+            <div className="door-panel rounded-[28px] px-5 py-5">
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                <div>
+                  <p className="text-xs uppercase tracking-[0.24em] text-[var(--door-muted)]">
+                    Актуальные позиции
+                  </p>
+                  <h2 className="mt-2 font-serif text-3xl text-stone-950">
+                    Список моделей в каталоге
+                  </h2>
+                  <p className="mt-3 text-sm leading-7 text-stone-600">
+                    Фильтрами слева можно быстро сузить подбор под бренд, стиль
+                    и особенности двери.
+                  </p>
+                </div>
+                <div className="grid gap-2 rounded-[22px] border border-[var(--door-line)] bg-white/75 px-4 py-4 text-sm text-stone-700">
+                  <div className="flex items-center justify-between gap-6">
+                    <span>Найдено моделей</span>
+                    <span className="font-semibold text-stone-950">
+                      {filteredProducts.length}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-6">
+                    <span>Активных фильтров</span>
+                    <span className="font-semibold text-stone-950">
+                      {activeFilterCount}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </>
         )}
       </div>
