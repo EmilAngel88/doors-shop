@@ -16,16 +16,16 @@ const Overview = ({ customer, orders }: OverviewProps) => {
       <div className="hidden small:block">
         <div className="text-xl-semi flex justify-between items-center mb-4">
           <span data-testid="welcome-message" data-value={customer?.first_name}>
-            Здравствуйте, {customer?.first_name}
+            Здравствуйте{customer?.first_name ? `, ${customer.first_name}` : ""}
           </span>
           <span className="text-small-regular text-ui-fg-base">
-            Вы вошли как:{" "}
+            Номер входа:{" "}
             <span
               className="font-semibold"
-              data-testid="customer-email"
-              data-value={customer?.email}
+              data-testid="customer-phone"
+              data-value={customer?.phone}
             >
-              {customer?.email}
+              {customer?.phone}
             </span>
           </span>
         </div>
@@ -142,10 +142,6 @@ const getProfileCompletion = (customer: HttpTypes.StoreCustomer | null) => {
     return 0
   }
 
-  if (customer.email) {
-    count++
-  }
-
   if (customer.first_name && customer.last_name) {
     count++
   }
@@ -162,7 +158,7 @@ const getProfileCompletion = (customer: HttpTypes.StoreCustomer | null) => {
     count++
   }
 
-  return (count / 4) * 100
+  return (count / 3) * 100
 }
 
 export default Overview

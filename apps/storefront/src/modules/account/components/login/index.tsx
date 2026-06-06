@@ -19,18 +19,18 @@ const Login = ({ setCurrentView }: Props) => {
     >
       <h1 className="text-large-semi uppercase mb-6">С возвращением</h1>
       <p className="text-center text-base-regular text-ui-fg-base mb-8">
-        Войдите, чтобы управлять заказами, адресами и заявками на подбор.
+        Войдите по номеру телефона, чтобы управлять заказами, адресами и
+        заявками на подбор.
       </p>
       <form className="w-full" action={formAction}>
         <div className="flex flex-col w-full gap-y-2">
           <Input
-            label="Эл. почта"
-            name="email"
-            type="email"
-            title="Укажите корректный адрес электронной почты."
-            autoComplete="email"
+            label="Телефон"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
             required
-            data-testid="email-input"
+            data-testid="phone-input"
           />
           <Input
             label="Пароль"

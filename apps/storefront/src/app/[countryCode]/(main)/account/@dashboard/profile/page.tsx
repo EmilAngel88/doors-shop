@@ -2,7 +2,6 @@ import { Metadata } from "next"
 
 import ProfilePhone from "@modules/account/components/profile-phone"
 import ProfileBillingAddress from "@modules/account/components/profile-billing-address"
-import ProfileEmail from "@modules/account/components/profile-email"
 import ProfileName from "@modules/account/components/profile-name"
 import { notFound } from "next/navigation"
 import { listRegions } from "@lib/data/regions"
@@ -26,14 +25,12 @@ export default async function Profile() {
       <div className="mb-8 flex flex-col gap-y-4">
         <h1 className="text-2xl-semi">Профиль</h1>
         <p className="text-base-regular">
-          Здесь можно обновить имя, email, телефон и платёжный адрес для
-          заявок и заказов.
+          Здесь можно обновить имя, телефон и платёжный адрес для заявок и
+          заказов.
         </p>
       </div>
       <div className="flex flex-col gap-y-8 w-full">
         <ProfileName customer={customer} />
-        <Divider />
-        <ProfileEmail customer={customer} />
         <Divider />
         <ProfilePhone customer={customer} />
         <Divider />

@@ -22,38 +22,17 @@ const Register = ({ setCurrentView }: Props) => {
     >
       <h1 className="text-large-semi uppercase mb-6">Создать аккаунт</h1>
       <p className="text-center text-base-regular text-ui-fg-base mb-4">
-        Создайте профиль, чтобы отслеживать заказы, адреса и заявки на
-        комплектацию.
+        Укажите номер телефона и пароль, чтобы отслеживать заказы, адреса и
+        заявки на комплектацию.
       </p>
       <form className="w-full flex flex-col" action={formAction}>
         <div className="flex flex-col w-full gap-y-2">
-          <Input
-            label="Имя"
-            name="first_name"
-            required
-            autoComplete="given-name"
-            data-testid="first-name-input"
-          />
-          <Input
-            label="Фамилия"
-            name="last_name"
-            required
-            autoComplete="family-name"
-            data-testid="last-name-input"
-          />
-          <Input
-            label="Эл. почта"
-            name="email"
-            required
-            type="email"
-            autoComplete="email"
-            data-testid="email-input"
-          />
           <Input
             label="Телефон"
             name="phone"
             type="tel"
             autoComplete="tel"
+            required
             data-testid="phone-input"
           />
           <Input

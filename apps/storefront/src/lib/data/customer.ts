@@ -16,6 +16,34 @@ import {
 } from "./cookies"
 import { canonicalizeCountryCode } from "@lib/storefront-country"
 
+const normalizePhone = (phone: string) => {
+  const digits = phone.replace(/\D/g, "")
+
+  if (!digits) {
+    return ""
+  }
+
+  if (digits.length === 11 && digits.startsWith("8")) {
+    return `7${digits.slice(1)}`
+  }
+
+  if (digits.length === 10) {
+    return `7${digits}`
+  }
+
+  return digits
+}
+
+const buildPhoneAuthEmail = (phone: string) => {
+  const normalized = normalizePhone(phone)
+
+  if (!normalized) {
+    return ""
+  }
+
+  return `phone-${normalized}@imperiyadoor.local`
+}
+
 export const retrieveCustomer =
   async (): Promise<HttpTypes.StoreCustomer | null> => {
     const authHeaders = await getAuthHeaders()
@@ -62,17 +90,25 @@ export const updateCustomer = async (body: HttpTypes.StoreUpdateCustomer) => {
 
 export async function signup(_currentState: unknown, formData: FormData) {
   const password = formData.get("password") as string
+  const phone = formData.get("phone") as string
+  const normalizedPhone = normalizePhone(phone)
+  const authEmail = buildPhoneAuthEmail(phone)
+
+  if (!normalizedPhone) {
+    return "Укажите номер телефона."
+  }
+
   const customerForm = {
-    email: formData.get("email") as string,
-    first_name: formData.get("first_name") as string,
-    last_name: formData.get("last_name") as string,
-    phone: formData.get("phone") as string,
+    email: authEmail,
+    first_name: "Клиент",
+    last_name: "",
+    phone: normalizedPhone,
   }
 
   try {
     const token = await sdk.auth.register("customer", "emailpass", {
-      email: customerForm.email,
-      password: password,
+      email: authEmail,
+      password,
     })
 
     await setAuthToken(token as string)
@@ -88,7 +124,7 @@ export async function signup(_currentState: unknown, formData: FormData) {
     )
 
     const loginToken = await sdk.auth.login("customer", "emailpass", {
-      email: customerForm.email,
+      email: authEmail,
       password,
     })
 
@@ -106,12 +142,17 @@ export async function signup(_currentState: unknown, formData: FormData) {
 }
 
 export async function login(_currentState: unknown, formData: FormData) {
-  const email = formData.get("email") as string
+  const phone = formData.get("phone") as string
   const password = formData.get("password") as string
+  const authEmail = buildPhoneAuthEmail(phone)
+
+  if (!authEmail) {
+    return "Укажите номер телефона."
+  }
 
   try {
     await sdk.auth
-      .login("customer", "emailpass", { email, password })
+      .login("customer", "emailpass", { email: authEmail, password })
       .then(async (token) => {
         await setAuthToken(token as string)
         const customerCacheTag = await getCacheTag("customers")
