@@ -7,8 +7,8 @@ import Divider from "@modules/common/components/divider"
 import TransferRequestForm from "@modules/account/components/transfer-request-form"
 
 export const metadata: Metadata = {
-  title: "Заказы",
-  description: "История заказов и их текущий статус.",
+  title: "Заявки и заказы",
+  description: "История оформленных заявок, заказов и их статусов.",
 }
 
 export default async function Orders() {
@@ -21,7 +21,7 @@ export default async function Orders() {
   return (
     <div className="w-full" data-testid="orders-page-wrapper">
       <div className="mb-8 flex flex-col gap-y-4">
-        <h1 className="text-2xl-semi">Заказы</h1>
+        <h1 className="text-2xl-semi">Заявки и заказы</h1>
         <p className="text-base-regular">
           Здесь собраны ваши оформленные заказы и их статус. Если заказ был
           сделан без входа в аккаунт, его можно привязать ниже по номеру.

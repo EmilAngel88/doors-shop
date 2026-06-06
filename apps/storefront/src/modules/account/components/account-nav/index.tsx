@@ -54,7 +54,7 @@ const AccountNav = ({
                       <>
                         <div className="flex items-center gap-x-2">
                           <User size={20} />
-                          <span>Профиль</span>
+                          <span>Контакты</span>
                         </div>
                         <ChevronDown className="transform -rotate-90" />
                       </>
@@ -69,7 +69,7 @@ const AccountNav = ({
                       <>
                         <div className="flex items-center gap-x-2">
                           <MapPin size={20} />
-                          <span>Адреса</span>
+                          <span>Адреса объекта</span>
                         </div>
                         <ChevronDown className="transform -rotate-90" />
                       </>
@@ -83,7 +83,7 @@ const AccountNav = ({
                   >
                     <div className="flex items-center gap-x-2">
                       <Package size={20} />
-                      <span>Заказы</span>
+                      <span>Заявки и заказы</span>
                     </div>
                     <ChevronDown className="transform -rotate-90" />
                   </LocalizedClientLink>
@@ -108,9 +108,13 @@ const AccountNav = ({
         )}
       </div>
       <div className="hidden small:block" data-testid="account-nav">
-        <div>
+        <div className="rounded-[24px] border border-black/5 bg-[#fcf8f3] p-5">
           <div className="pb-4">
-            <h3 className="text-base-semi">Личный кабинет</h3>
+            <h3 className="text-base-semi">Мой объект</h3>
+            <p className="mt-2 text-sm text-ui-fg-subtle">
+              Управляйте контактами, адресами и оформленными дверными
+              заявками.
+            </p>
           </div>
           <div className="text-base-regular">
             <ul className="flex mb-0 justify-start items-start flex-col gap-y-4">
@@ -120,7 +124,7 @@ const AccountNav = ({
                   route={route!}
                   data-testid="overview-link"
                 >
-                  Обзор
+                  Сводка
                 </AccountNavLink>
               </li>
               <li>
@@ -129,7 +133,7 @@ const AccountNav = ({
                   route={route!}
                   data-testid="profile-link"
                 >
-                  Профиль
+                  Контакты
                 </AccountNavLink>
               </li>
               <li>
@@ -138,7 +142,7 @@ const AccountNav = ({
                   route={route!}
                   data-testid="addresses-link"
                 >
-                  Адреса
+                  Адреса объекта
                 </AccountNavLink>
               </li>
               <li>
@@ -147,10 +151,10 @@ const AccountNav = ({
                   route={route!}
                   data-testid="orders-link"
                 >
-                  Заказы
+                  Заявки и заказы
                 </AccountNavLink>
               </li>
-              <li className="text-grey-700">
+              <li className="pt-2 text-grey-700">
                 <button
                   type="button"
                   onClick={handleLogout}
@@ -186,9 +190,13 @@ const AccountNavLink = ({
   return (
     <LocalizedClientLink
       href={href}
-      className={clx("text-ui-fg-subtle hover:text-ui-fg-base", {
-        "text-ui-fg-base font-semibold": active,
-      })}
+      className={clx(
+        "block w-full rounded-2xl px-4 py-3 text-ui-fg-subtle transition-colors hover:bg-white hover:text-ui-fg-base",
+        {
+          "bg-white text-ui-fg-base font-semibold shadow-[0_10px_28px_rgba(76,52,35,0.08)]":
+            active,
+        }
+      )}
       data-testid={dataTestId}
     >
       {children}

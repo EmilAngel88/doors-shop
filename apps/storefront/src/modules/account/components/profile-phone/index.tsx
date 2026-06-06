@@ -47,7 +47,7 @@ const ProfilePhone: React.FC<MyInformationProps> = ({ customer }) => {
   return (
     <form action={formAction} className="w-full">
       <AccountInfo
-        label="Телефон"
+        label="Телефон для связи"
         currentInfo={`${customer.phone}`}
         isSuccess={successState}
         isError={!!state.error}

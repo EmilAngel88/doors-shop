@@ -8,8 +8,8 @@ import { listRegions } from "@lib/data/regions"
 import { retrieveCustomer } from "@lib/data/customer"
 
 export const metadata: Metadata = {
-  title: "Профиль",
-  description: "Просмотр и редактирование профиля клиента.",
+  title: "Контакты",
+  description: "Имя, телефон и адрес для связи по заявкам и заказам.",
 }
 
 export default async function Profile() {
@@ -23,10 +23,10 @@ export default async function Profile() {
   return (
     <div className="w-full" data-testid="profile-page-wrapper">
       <div className="mb-8 flex flex-col gap-y-4">
-        <h1 className="text-2xl-semi">Профиль</h1>
+        <h1 className="text-2xl-semi">Контакты</h1>
         <p className="text-base-regular">
-          Здесь можно обновить имя, телефон и платёжный адрес для заявок и
-          заказов.
+          Здесь можно обновить имя, телефон и адрес, который менеджер будет
+          использовать для связи по замеру, доставке и монтажу.
         </p>
       </div>
       <div className="flex flex-col gap-y-8 w-full">

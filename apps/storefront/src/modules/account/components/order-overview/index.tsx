@@ -27,10 +27,10 @@ const OrderOverview = ({ orders }: { orders: HttpTypes.StoreOrder[] }) => {
       className="w-full flex flex-col items-center gap-y-4"
       data-testid="no-orders-container"
     >
-      <h2 className="text-large-semi">Пока пусто</h2>
+      <h2 className="text-large-semi">Пока нет оформленных заявок</h2>
       <p className="text-base-regular">
-        У вас ещё нет заказов. Начните с каталога, а мы поможем собрать
-        комплект.
+        Выберите модели в каталоге, а мы поможем собрать комплект и согласовать
+        монтаж.
       </p>
       <div className="mt-4">
         <LocalizedClientLink href="/store" passHref>

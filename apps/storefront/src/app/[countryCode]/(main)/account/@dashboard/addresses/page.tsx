@@ -7,8 +7,8 @@ import { getRegion } from "@lib/data/regions"
 import { retrieveCustomer } from "@lib/data/customer"
 
 export const metadata: Metadata = {
-  title: "Адреса",
-  description: "Список сохранённых адресов клиента.",
+  title: "Адреса объекта",
+  description: "Адреса для замера, доставки и монтажа.",
 }
 
 export default async function Addresses(props: {
@@ -26,10 +26,11 @@ export default async function Addresses(props: {
   return (
     <div className="w-full" data-testid="addresses-page-wrapper">
       <div className="mb-8 flex flex-col gap-y-4">
-        <h1 className="text-2xl-semi">Адреса доставки</h1>
+        <h1 className="text-2xl-semi">Адреса объекта</h1>
         <p className="text-base-regular">
           Здесь можно хранить адреса для доставки и замера. Сохранённые адреса
-          будут доступны при оформлении заказа.
+          будут доступны при оформлении заказа и при согласовании объекта с
+          менеджером.
         </p>
       </div>
       <AddressBook customer={customer} region={region} />

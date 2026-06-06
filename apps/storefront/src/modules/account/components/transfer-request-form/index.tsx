@@ -27,11 +27,11 @@ export default function TransferRequestForm() {
       <div className="grid sm:grid-cols-2 items-center gap-x-8 gap-y-4 w-full">
         <div className="flex flex-col gap-y-1">
           <Heading level="h3" className="!text-sm font-semibold text-neutral-950">
-            Привязка заказа
+            Привязка заказа к кабинету
           </Heading>
           <p className="text-small-regular text-neutral-500">
-            Не видите нужный заказ в кабинете?
-            <br /> Привяжите его к своему аккаунту.
+            Если оформляли заявку без входа, добавьте её по номеру.
+            <br /> После подтверждения она появится в кабинете.
           </p>
         </div>
         <form
@@ -64,7 +64,8 @@ export default function TransferRequestForm() {
                 Запрос на привязку заказа {state.order?.id} отправлен
               </Text>
               <Text className="text-base-regular text-neutral-600">
-                Письмо с подтверждением отправлено на {state.order?.email}
+                Менеджер проверит заявку и свяжется с вами по сохранённым
+                контактам.
               </Text>
             </div>
           </div>

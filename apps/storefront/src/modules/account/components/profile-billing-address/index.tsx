@@ -63,7 +63,7 @@ const ProfileBillingAddress: React.FC<MyInformationProps> = ({
 
   const currentInfo = useMemo(() => {
     if (!billingAddress) {
-      return "Платёжный адрес не указан"
+      return "Адрес объекта ещё не указан"
     }
 
     const country =
@@ -93,7 +93,7 @@ const ProfileBillingAddress: React.FC<MyInformationProps> = ({
     <form action={formAction} onReset={() => clearState()} className="w-full">
       <input type="hidden" name="addressId" value={billingAddress?.id} />
       <AccountInfo
-        label="Платёжный адрес"
+        label="Основной адрес объекта"
         currentInfo={currentInfo}
         isSuccess={successState}
         isError={!!state.error}

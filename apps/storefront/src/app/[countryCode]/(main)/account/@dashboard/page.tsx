@@ -6,8 +6,8 @@ import { retrieveCustomer } from "@lib/data/customer"
 import { listOrders } from "@lib/data/orders"
 
 export const metadata: Metadata = {
-  title: "Личный кабинет",
-  description: "Обзор заказов, адресов и активности клиента.",
+  title: "Кабинет клиента",
+  description: "Сводка по заказам, адресам объекта и контактам для связи.",
 }
 
 export default async function OverviewTemplate() {
