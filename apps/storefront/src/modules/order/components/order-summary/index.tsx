@@ -18,9 +18,13 @@ const OrderSummary = ({ order }: OrderSummaryProps) => {
   }
 
   return (
-    <div>
-      <h2 className="text-base-semi">Смета заказа</h2>
-      <div className="text-small-regular text-ui-fg-base my-2">
+    <div className="rounded-[24px] border border-black/5 bg-[#fcf8f3] px-5 py-5">
+      <h2 className="text-base-semi">Предварительная смета</h2>
+      <p className="mt-2 text-sm leading-6 text-ui-fg-subtle">
+        Итоговая сумма может уточняться после подтверждения размеров, монтажа,
+        подъёма и комплектации.
+      </p>
+      <div className="my-4 text-small-regular text-ui-fg-base">
         <div className="flex items-center justify-between text-base-regular text-ui-fg-base mb-2">
           <span>Товары и комплектующие</span>
           <span>{getAmount(order.subtotal)}</span>
@@ -43,13 +47,13 @@ const OrderSummary = ({ order }: OrderSummaryProps) => {
             <span>{getAmount(order.shipping_total)}</span>
           </div>
           <div className="flex items-center justify-between">
-            <span>Налоги</span>
+            <span>Служебные сборы</span>
             <span>{getAmount(order.tax_total)}</span>
           </div>
         </div>
         <div className="h-px w-full border-b border-gray-200 border-dashed my-4" />
         <div className="flex items-center justify-between text-base-regular text-ui-fg-base mb-2">
-          <span>Итог</span>
+          <span>Ориентировочный итог</span>
           <span>{getAmount(order.total)}</span>
         </div>
       </div>

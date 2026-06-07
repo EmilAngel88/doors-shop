@@ -4,9 +4,9 @@ import React from "react"
 
 const Help = () => {
   return (
-    <div className="mt-6">
-      <Heading className="text-base-semi">Нужна помощь?</Heading>
-      <div className="text-base-regular my-2">
+    <div className="rounded-[24px] border border-[#eadbc9] bg-[linear-gradient(135deg,#fcf7f1_0%,#f4e7da_100%)] px-5 py-5">
+      <Heading className="text-base-semi">Нужна помощь по заявке?</Heading>
+      <div className="my-3 text-base-regular">
         <ul className="gap-y-2 flex flex-col">
           <li>
             <LocalizedClientLink href="/contacts">Связаться с менеджером</LocalizedClientLink>

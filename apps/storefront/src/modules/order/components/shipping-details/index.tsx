@@ -10,13 +10,13 @@ type ShippingDetailsProps = {
 
 const ShippingDetails = ({ order }: ShippingDetailsProps) => {
   return (
-    <div>
-      <Heading level="h2" className="flex flex-row text-3xl-regular my-6">
+    <div className="rounded-[24px] border border-black/5 bg-[#fcf8f3] px-5 py-5">
+      <Heading level="h2" className="flex flex-row text-2xl-semi">
         Доставка и объект
       </Heading>
-      <div className="flex items-start gap-x-8">
+      <div className="mt-5 flex flex-col gap-6 small:flex-row small:items-start small:gap-x-8">
         <div
-          className="flex flex-col w-1/3"
+          className="flex flex-col small:w-1/3"
           data-testid="shipping-address-summary"
         >
           <Text className="txt-medium-plus text-ui-fg-base mb-1">
@@ -40,7 +40,7 @@ const ShippingDetails = ({ order }: ShippingDetailsProps) => {
         </div>
 
         <div
-          className="flex flex-col w-1/3 "
+          className="flex flex-col small:w-1/3"
           data-testid="shipping-contact-summary"
         >
           <Text className="txt-medium-plus text-ui-fg-base mb-1">Контакт</Text>
@@ -51,7 +51,7 @@ const ShippingDetails = ({ order }: ShippingDetailsProps) => {
         </div>
 
         <div
-          className="flex flex-col w-1/3"
+          className="flex flex-col small:w-1/3"
           data-testid="shipping-method-summary"
         >
           <Text className="txt-medium-plus text-ui-fg-base mb-1">Сценарий</Text>
@@ -65,7 +65,7 @@ const ShippingDetails = ({ order }: ShippingDetailsProps) => {
           </Text>
         </div>
       </div>
-      <Divider className="mt-8" />
+      <Divider className="mt-6" />
     </div>
   )
 }

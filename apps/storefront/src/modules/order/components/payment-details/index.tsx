@@ -13,14 +13,14 @@ const PaymentDetails = ({ order }: PaymentDetailsProps) => {
   const payment = order.payment_collections?.[0].payments?.[0]
 
   return (
-    <div>
-      <Heading level="h2" className="flex flex-row text-3xl-regular my-6">
+    <div className="rounded-[24px] border border-black/5 bg-[#fcf8f3] px-5 py-5">
+      <Heading level="h2" className="flex flex-row text-2xl-semi">
         Оплата
       </Heading>
-      <div>
+      <div className="mt-5">
         {payment && (
-          <div className="flex items-start gap-x-1 w-full">
-            <div className="flex flex-col w-1/3">
+          <div className="flex w-full flex-col gap-6 small:flex-row small:items-start small:gap-x-1">
+            <div className="flex flex-col small:w-1/3">
               <Text className="txt-medium-plus text-ui-fg-base mb-1">
                 Способ оплаты
               </Text>
@@ -31,7 +31,7 @@ const PaymentDetails = ({ order }: PaymentDetailsProps) => {
                 {paymentInfoMap[payment.provider_id].title}
               </Text>
             </div>
-            <div className="flex flex-col w-2/3">
+            <div className="flex flex-col small:w-2/3">
               <Text className="txt-medium-plus text-ui-fg-base mb-1">
                 Детали оплаты
               </Text>
@@ -53,9 +53,15 @@ const PaymentDetails = ({ order }: PaymentDetailsProps) => {
             </div>
           </div>
         )}
+        {!payment && (
+          <Text className="text-sm leading-6 text-ui-fg-subtle">
+            Способ оплаты будет окончательно подтверждён менеджером после
+            проверки состава заказа и адреса объекта.
+          </Text>
+        )}
       </div>
 
-      <Divider className="mt-8" />
+      <Divider className="mt-6" />
     </div>
   )
 }
