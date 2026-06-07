@@ -152,7 +152,7 @@ const Shipping: React.FC<ShippingProps> = ({
   }, [isOpen])
 
   return (
-    <div className="bg-white">
+    <div className="rounded-[28px] border border-black/5 bg-white px-5 py-5 shadow-[0_20px_60px_rgba(76,52,35,0.04)]">
       <div className="flex flex-row items-center justify-between mb-6">
         <Heading
           level="h2"
@@ -408,7 +408,6 @@ const Shipping: React.FC<ShippingProps> = ({
           </div>
         </div>
       )}
-      <Divider className="mt-8" />
     </div>
   )
 }

@@ -112,7 +112,7 @@ const Payment = ({
   }, [isOpen])
 
   return (
-    <div className="bg-white">
+    <div className="rounded-[28px] border border-black/5 bg-white px-5 py-5 shadow-[0_20px_60px_rgba(76,52,35,0.04)]">
       <div className="flex flex-row items-center justify-between mb-6">
         <Heading
           level="h2"
@@ -177,15 +177,15 @@ const Payment = ({
           )}
 
           {paidByGiftcard && (
-            <div className="flex flex-col w-1/3">
+            <div className="flex flex-col small:w-1/3">
               <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                Payment method
+                Способ оплаты
               </Text>
               <Text
                 className="txt-medium text-ui-fg-subtle"
                 data-testid="payment-method-summary"
               >
-                Gift card
+                Подарочная карта
               </Text>
             </div>
           )}
@@ -214,8 +214,8 @@ const Payment = ({
 
         <div className={isOpen ? "hidden" : "block"}>
           {cart && paymentReady && activeSession ? (
-            <div className="flex items-start gap-x-1 w-full">
-              <div className="flex flex-col w-1/3">
+            <div className="flex w-full flex-col items-start gap-4 small:flex-row small:gap-x-1">
+              <div className="flex flex-col small:w-1/3">
                 <Text className="txt-medium-plus text-ui-fg-base mb-1">
                   Способ оплаты
                 </Text>
@@ -227,7 +227,7 @@ const Payment = ({
                     activeSession?.provider_id}
                 </Text>
               </div>
-              <div className="flex flex-col w-1/3">
+              <div className="flex flex-col small:w-1/3">
                 <Text className="txt-medium-plus text-ui-fg-base mb-1">
                   Статус шага
                 </Text>
@@ -249,7 +249,7 @@ const Payment = ({
               </div>
             </div>
           ) : paidByGiftcard ? (
-            <div className="flex flex-col w-1/3">
+            <div className="flex flex-col small:w-1/3">
               <Text className="txt-medium-plus text-ui-fg-base mb-1">
                 Способ оплаты
               </Text>
@@ -263,7 +263,6 @@ const Payment = ({
           ) : null}
         </div>
       </div>
-      <Divider className="mt-8" />
     </div>
   )
 }

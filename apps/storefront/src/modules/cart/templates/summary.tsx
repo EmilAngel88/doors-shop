@@ -51,6 +51,10 @@ const Summary = ({ cart }: SummaryProps) => {
           Перейти к подтверждению заявки
         </Button>
       </LocalizedClientLink>
+      <div className="rounded-[24px] border border-[#eadbc9] bg-[linear-gradient(135deg,#fcf7f1_0%,#f4e7da_100%)] px-4 py-4 text-sm leading-7 text-stone-700">
+        На этапе подтверждения вы оставите адрес объекта, отметите услуги и
+        отправите заявку менеджеру на согласование.
+      </div>
     </div>
   )
 }
