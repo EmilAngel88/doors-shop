@@ -1,6 +1,7 @@
 "use client"
 
 import { useActionState } from "react"
+import { useParams } from "next/navigation"
 import Input from "@modules/common/components/input"
 import { LOGIN_VIEW } from "@modules/account/templates/login-template"
 import ErrorMessage from "@modules/checkout/components/error-message"
@@ -13,6 +14,7 @@ type Props = {
 }
 
 const Register = ({ setCurrentView }: Props) => {
+  const { countryCode } = useParams() as { countryCode: string }
   const [message, formAction] = useActionState(signup as (state: string | null, formData: FormData) => Promise<string | null>, null as string | null)
 
   return (
@@ -22,11 +24,12 @@ const Register = ({ setCurrentView }: Props) => {
     >
       <h1 className="text-large-semi uppercase mb-6">Создать аккаунт</h1>
       <p className="text-center text-base-regular text-ui-fg-base mb-4">
-        Укажите номер телефона и пароль, чтобы отслеживать заказы, адреса и
-        заявки на комплектацию.
+        Укажите номер телефона. После создания аккаунта вы сразу попадёте в
+        кабинет и зададите пароль для следующих входов.
       </p>
       <form className="w-full flex flex-col" action={formAction}>
         <div className="flex flex-col w-full gap-y-2">
+          <input type="hidden" name="country_code" value={countryCode} />
           <Input
             label="Телефон"
             name="phone"
@@ -34,14 +37,6 @@ const Register = ({ setCurrentView }: Props) => {
             autoComplete="tel"
             required
             data-testid="phone-input"
-          />
-          <Input
-            label="Пароль"
-            name="password"
-            required
-            type="password"
-            autoComplete="new-password"
-            data-testid="password-input"
           />
         </div>
         <ErrorMessage error={message} data-testid="register-error" />

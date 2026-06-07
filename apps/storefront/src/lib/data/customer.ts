@@ -1,5 +1,6 @@
 "use server"
 
+import { randomUUID } from "crypto"
 import { sdk } from "@lib/config"
 import medusaError from "@lib/util/medusa-error"
 import { HttpTypes } from "@medusajs/types"
@@ -7,12 +8,16 @@ import { revalidateTag } from "next/cache"
 import { redirect } from "next/navigation"
 import {
   getAuthHeaders,
+  getAuthToken,
   getCacheOptions,
   getCacheTag,
   getCartId,
+  getTemporarySignupPassword,
   removeAuthToken,
   removeCartId,
+  removeTemporarySignupPassword,
   setAuthToken,
+  setTemporarySignupPassword,
 } from "./cookies"
 import { canonicalizeCountryCode } from "@lib/storefront-country"
 
@@ -89,10 +94,11 @@ export const updateCustomer = async (body: HttpTypes.StoreUpdateCustomer) => {
 }
 
 export async function signup(_currentState: unknown, formData: FormData) {
-  const password = formData.get("password") as string
   const phone = formData.get("phone") as string
+  const countryCode = String(formData.get("country_code") || "ru")
   const normalizedPhone = normalizePhone(phone)
   const authEmail = buildPhoneAuthEmail(phone)
+  const temporaryPassword = `door-${normalizedPhone}-${randomUUID()}`
 
   if (!normalizedPhone) {
     return "Укажите номер телефона."
@@ -108,10 +114,11 @@ export async function signup(_currentState: unknown, formData: FormData) {
   try {
     const token = await sdk.auth.register("customer", "emailpass", {
       email: authEmail,
-      password,
+      password: temporaryPassword,
     })
 
     await setAuthToken(token as string)
+    await setTemporarySignupPassword(temporaryPassword)
 
     const headers = {
       ...(await getAuthHeaders()),
@@ -125,7 +132,7 @@ export async function signup(_currentState: unknown, formData: FormData) {
 
     const loginToken = await sdk.auth.login("customer", "emailpass", {
       email: authEmail,
-      password,
+      password: temporaryPassword,
     })
 
     await setAuthToken(loginToken as string)
@@ -135,7 +142,10 @@ export async function signup(_currentState: unknown, formData: FormData) {
 
     await transferCart()
 
-    return createdCustomer
+    void createdCustomer
+    redirect(
+      `/${canonicalizeCountryCode(countryCode)}/account/profile?setup-password=1`
+    )
   } catch (error) {
     return String(error)
   }
@@ -166,6 +176,65 @@ export async function login(_currentState: unknown, formData: FormData) {
     await transferCart()
   } catch (error) {
     return String(error)
+  }
+}
+
+export async function updateCustomerPassword(
+  _currentState: { success: boolean; error: string | null },
+  formData: FormData
+) {
+  const oldPassword = String(formData.get("old_password") || "").trim()
+  const newPassword = String(formData.get("new_password") || "").trim()
+  const confirmPassword = String(formData.get("confirm_password") || "").trim()
+  const temporaryPassword = await getTemporarySignupPassword()
+  const currentPassword = oldPassword || temporaryPassword || ""
+  const token = await getAuthToken()
+
+  if (!newPassword) {
+    return { success: false, error: "Укажите новый пароль." }
+  }
+
+  if (newPassword.length < 8) {
+    return {
+      success: false,
+      error: "Пароль должен содержать не меньше 8 символов.",
+    }
+  }
+
+  if (newPassword !== confirmPassword) {
+    return { success: false, error: "Пароли не совпадают." }
+  }
+
+  if (!currentPassword) {
+    return {
+      success: false,
+      error: "Укажите текущий пароль, чтобы задать новый.",
+    }
+  }
+
+  if (!token) {
+    return {
+      success: false,
+      error: "Сессия истекла. Войдите в аккаунт ещё раз.",
+    }
+  }
+
+  try {
+    await sdk.auth.updateProvider(
+      "customer",
+      "emailpass",
+      {
+        old_password: currentPassword,
+        new_password: newPassword,
+      } as never,
+      token
+    )
+
+    await removeTemporarySignupPassword()
+
+    return { success: true, error: null }
+  } catch (error) {
+    return { success: false, error: String(error) }
   }
 }
 

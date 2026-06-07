@@ -18,6 +18,15 @@ export const getAuthHeaders = async (): Promise<
   }
 }
 
+export const getAuthToken = async () => {
+  try {
+    const cookies = await nextCookies()
+    return cookies.get("_medusa_jwt")?.value || null
+  } catch {
+    return null
+  }
+}
+
 export const getCacheTag = async (tag: string): Promise<string> => {
   try {
     const cookies = await nextCookies()
@@ -62,6 +71,32 @@ export const setAuthToken = async (token: string) => {
 export const removeAuthToken = async () => {
   const cookies = await nextCookies()
   cookies.set("_medusa_jwt", "", {
+    maxAge: -1,
+  })
+}
+
+export const getTemporarySignupPassword = async () => {
+  try {
+    const cookies = await nextCookies()
+    return cookies.get("_door_signup_password")?.value || null
+  } catch {
+    return null
+  }
+}
+
+export const setTemporarySignupPassword = async (password: string) => {
+  const cookies = await nextCookies()
+  cookies.set("_door_signup_password", password, {
+    maxAge: 60 * 60 * 24 * 7,
+    httpOnly: true,
+    sameSite: "strict",
+    secure: process.env.NODE_ENV === "production",
+  })
+}
+
+export const removeTemporarySignupPassword = async () => {
+  const cookies = await nextCookies()
+  cookies.set("_door_signup_password", "", {
     maxAge: -1,
   })
 }

@@ -4,28 +4,35 @@ import React from "react"
 import Input from "@modules/common/components/input"
 import AccountInfo from "../account-info"
 import { HttpTypes } from "@medusajs/types"
-// TODO: Вернуть toast-уведомления после подключения Toaster
+import { updateCustomerPassword } from "@lib/data/customer"
+import { useActionState, useEffect } from "react"
 
 type MyInformationProps = {
   customer: HttpTypes.StoreCustomer
+  requiresCurrentPassword?: boolean
 }
 
-const ProfilePassword: React.FC<MyInformationProps> = ({ customer: _customer }) => {
+const ProfilePassword: React.FC<MyInformationProps> = ({
+  customer: _customer,
+  requiresCurrentPassword = true,
+}) => {
   const [successState, setSuccessState] = React.useState(false)
-
-  // TODO: Добавить поддержку смены пароля
-  const updatePassword = async () => {
-    // TODO: Вернуть toast-уведомление после подключения Toaster
-    console.info("Смена пароля пока не реализована")
-  }
+  const [state, formAction] = useActionState(updateCustomerPassword, {
+    success: false,
+    error: null as string | null,
+  })
 
   const clearState = () => {
     setSuccessState(false)
   }
 
+  useEffect(() => {
+    setSuccessState(state.success)
+  }, [state.success])
+
   return (
     <form
-      action={updatePassword}
+      action={formAction}
       onReset={() => clearState()}
       className="w-full"
     >
@@ -35,19 +42,21 @@ const ProfilePassword: React.FC<MyInformationProps> = ({ customer: _customer }) 
           <span>Пароль не показывается из соображений безопасности</span>
         }
         isSuccess={successState}
-        isError={false}
-        errorMessage={undefined}
+        isError={!!state.error}
+        errorMessage={state.error || undefined}
         clearState={clearState}
         data-testid="account-password-editor"
       >
         <div className="grid grid-cols-2 gap-4">
-          <Input
-            label="Старый пароль"
-            name="old_password"
-            required
-            type="password"
-            data-testid="old-password-input"
-          />
+          {requiresCurrentPassword && (
+            <Input
+              label="Текущий пароль"
+              name="old_password"
+              required
+              type="password"
+              data-testid="old-password-input"
+            />
+          )}
           <Input
             label="Новый пароль"
             type="password"
