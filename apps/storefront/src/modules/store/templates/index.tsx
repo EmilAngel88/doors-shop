@@ -26,6 +26,7 @@ const StoreTemplate = async ({
   const sort = sortBy || "created_at"
   const facetData = await getCatalogFacetData({
     branch,
+    countryCode,
     facets: selectedFacets,
   })
 
@@ -39,19 +40,23 @@ const StoreTemplate = async ({
           data-testid="store-page-title"
           className="font-serif text-4xl text-stone-950 md:text-5xl"
         >
-          Подберите модель, покрытие и комплектацию под ваш объект
+          Подберите дверь под интерьер, объект и бюджет
         </h1>
+        <p className="max-w-3xl text-sm leading-7 text-stone-600">
+          Каталог собран так, чтобы за несколько шагов перейти от общего выбора
+          к подходящей модели по цене, бренду и ключевым характеристикам.
+        </p>
       </div>
-      <div className="flex flex-col gap-8 small:flex-row small:items-start">
-        <div className="small:min-w-[290px] small:max-w-[290px]">
-          <RefinementList
-            sortBy={sort}
-            branch={branch}
-            segment={segment}
-            facets={facetData.facets}
-            selectedFacets={selectedFacets}
-          />
-        </div>
+      <div className="grid gap-8">
+        <RefinementList
+          sortBy={sort}
+          branch={branch}
+          segment={segment}
+          facets={facetData.facets}
+          selectedFacets={selectedFacets}
+          resultsCount={facetData.count}
+          layout="top"
+        />
         <div className="w-full min-w-0">
           <CatalogProducts
             page={pageNumber}
@@ -84,16 +89,16 @@ const StoreTemplate = async ({
       </div>
       <div className="mt-10 rounded-[28px] border border-stone-200 bg-white p-7 shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
         <p className="text-xs uppercase tracking-[0.25em] text-stone-500">
-          Как пользоваться каталогом
+          Подбор без перегруза
         </p>
         <h2 className="mt-4 font-serif text-3xl text-stone-950">
-          Выбирайте фасеты по бренду, коллекции, отделке и особенностям, чтобы
-          быстрее выйти на нужную серию двери.
+          Сначала выберите стоимость и бренд, затем откройте дополнительные
+          параметры, если нужно сузить подбор.
         </h2>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-stone-600">
           Каталог собран вокруг входных дверей Ferroni и межкомнатных моделей
-          Мои Двери. Фасетный фильтр показывает только актуальные параметры из
-          текущих товаров каталога и помогает быстро собрать релевантную выдачу.
+          Мои Двери. Основные фильтры всегда перед глазами, а расширенные
+          параметры открываются только по запросу.
         </p>
       </div>
       <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

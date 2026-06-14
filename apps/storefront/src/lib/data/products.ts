@@ -105,9 +105,11 @@ export const getProductByHandle = async ({
 
 export const getCatalogFacetData = async ({
   branch,
+  countryCode,
   facets,
 }: {
   branch?: string
+  countryCode: string
   facets: CatalogFacetMap
 }): Promise<{
   matching_ids: string[]
@@ -125,6 +127,7 @@ export const getCatalogFacetData = async ({
   return sdk.client.fetch("/store/custom/catalog", {
     method: "GET",
     query: {
+      countryCode,
       ...(branch && branch !== "all" ? { branch } : {}),
       ...getFacetQueryParams(facets),
     },

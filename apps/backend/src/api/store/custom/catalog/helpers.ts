@@ -1,6 +1,6 @@
 type CatalogMetadata = Record<string, unknown>
 
-type CatalogSourceProduct = {
+export type CatalogSourceProduct = {
   id: string
   title?: string | null
   handle?: string | null
@@ -18,9 +18,14 @@ type CatalogSourceProduct = {
       } | null)[]
     | null
   status?: string | null
+  variants?: {
+    calculated_price?: {
+      calculated_amount?: number | null
+    } | null
+  }[] | null
 }
 
-type FacetType = "text" | "boolean"
+type FacetType = "text" | "boolean" | "range"
 
 type FacetDefinition = {
   key: string
@@ -53,6 +58,7 @@ const BOOLEAN_TRUE_VALUES = new Set(["1", "true", "yes", "да"])
 const BOOLEAN_FALSE_VALUES = new Set(["0", "false", "no", "нет"])
 
 const FACET_DEFINITIONS: FacetDefinition[] = [
+  { key: "price", label: "Цена", type: "range" },
   { key: "manufacturer", label: "Бренд", type: "text", aliases: ["manufacturer", "brand", "factory"] },
   { key: "collection", label: "Коллекция", type: "text", aliases: ["collection", "series"] },
   { key: "style", label: "Стиль", type: "text", aliases: ["style"] },
@@ -64,6 +70,29 @@ const FACET_DEFINITIONS: FacetDefinition[] = [
   { key: "custom_size", label: "Под заказ", type: "boolean", aliases: ["custom_size", "made_to_measure", "nonstandard"] },
   { key: "sale", label: "Акция", type: "boolean", aliases: ["sale", "promo", "hit", "best_seller"] },
 ]
+
+const PRICE_BUCKETS = [
+  {
+    value: "0-30000",
+    label: "До 30 000 ₽",
+    match: (price: number) => price < 30000,
+  },
+  {
+    value: "30000-60000",
+    label: "30 000-60 000 ₽",
+    match: (price: number) => price >= 30000 && price < 60000,
+  },
+  {
+    value: "60000-90000",
+    label: "60 000-90 000 ₽",
+    match: (price: number) => price >= 60000 && price < 90000,
+  },
+  {
+    value: "90000-plus",
+    label: "90 000 ₽ и выше",
+    match: (price: number) => price >= 90000,
+  },
+] as const
 
 const normalizeText = (value: unknown) =>
   String(value ?? "").trim().replace(/\s+/g, " ")
@@ -138,11 +167,43 @@ const getBranchValue = (product: CatalogSourceProduct) => {
   return product.collection?.handle || (manufacturer ? toBranchToken(manufacturer) : null)
 }
 
+const getMinPrice = (product: CatalogSourceProduct) => {
+  const amounts =
+    product.variants
+      ?.map((variant) => variant?.calculated_price?.calculated_amount ?? null)
+      .filter((value): value is number => typeof value === "number" && value > 0) || []
+
+  if (!amounts.length) {
+    return null
+  }
+
+  return Math.min(...amounts)
+}
+
+const getPriceBucket = (product: CatalogSourceProduct) => {
+  const minPrice = getMinPrice(product)
+
+  if (minPrice === null) {
+    return null
+  }
+
+  return PRICE_BUCKETS.find((bucket) => bucket.match(minPrice)) || null
+}
+
 const getFacetEntries = (product: CatalogSourceProduct) => {
   const metadata = (product.metadata ?? {}) as CatalogMetadata
   const values = new Map<string, { value: string; label: string }[]>()
 
   for (const facet of FACET_DEFINITIONS) {
+    if (facet.key === "price") {
+      const bucket = getPriceBucket(product)
+
+      if (bucket) {
+        values.set(facet.key, [{ value: bucket.value, label: bucket.label }])
+      }
+      continue
+    }
+
     if (facet.type === "boolean") {
       if (getBooleanValue(metadata, facet.aliases || [])) {
         values.set(facet.key, [{ value: "yes", label: facet.label }])
@@ -174,6 +235,41 @@ const getFacetEntries = (product: CatalogSourceProduct) => {
   }
 
   return values
+}
+
+const formatFallbackLabel = (value: string) =>
+  value
+    .split(/[\s/-]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ")
+
+const getFacetValueLabel = (
+  facet: FacetDefinition,
+  value: string,
+  preparedProducts: {
+    facetEntries: Map<string, { value: string; label: string }[]>
+  }[]
+) => {
+  if (facet.type === "range") {
+    return PRICE_BUCKETS.find((bucket) => bucket.value === value)?.label || value
+  }
+
+  if (facet.type === "boolean") {
+    return facet.label
+  }
+
+  for (const item of preparedProducts) {
+    const entry = (item.facetEntries.get(facet.key) || []).find(
+      (facetEntry) => facetEntry.value === value
+    )
+
+    if (entry?.label) {
+      return entry.label
+    }
+  }
+
+  return formatFallbackLabel(value)
 }
 
 const matchesFacetFilters = (
@@ -267,6 +363,15 @@ export const buildCatalogFacetResponse = ({
       }
     }
 
+    for (const value of activeFacets[facet.key] || []) {
+      if (!counts.has(value)) {
+        counts.set(value, {
+          label: getFacetValueLabel(facet, value, preparedProducts),
+          count: 0,
+        })
+      }
+    }
+
     return {
       key: facet.key,
       label: facet.label,
@@ -279,6 +384,10 @@ export const buildCatalogFacetResponse = ({
           selected: (activeFacets[facet.key] || []).includes(value),
         }))
         .sort((left, right) => {
+          if (left.selected !== right.selected) {
+            return left.selected ? -1 : 1
+          }
+
           if (right.count !== left.count) {
             return right.count - left.count
           }

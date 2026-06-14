@@ -10,7 +10,7 @@ export type CatalogFacetValue = {
 export type CatalogFacet = {
   key: string
   label: string
-  type: "text" | "boolean"
+  type: "text" | "boolean" | "range"
   values: CatalogFacetValue[]
 }
 
@@ -53,6 +53,15 @@ export const countSelectedFacetValues = (facets: CatalogFacet[]) =>
       total + facet.values.filter((value) => value.selected).length,
     0
   )
+
+export const splitCatalogFacets = (facets: CatalogFacet[]) => {
+  const primaryKeys = new Set(["price", "manufacturer"])
+
+  return {
+    primary: facets.filter((facet) => primaryKeys.has(facet.key)),
+    secondary: facets.filter((facet) => !primaryKeys.has(facet.key)),
+  }
+}
 
 const normalize = (value: unknown) => String(value || "").toLowerCase()
 
