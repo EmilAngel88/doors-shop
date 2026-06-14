@@ -1,31 +1,33 @@
+import { CatalogFacetMap } from "@lib/catalog-filters"
 import RefinementList from "@modules/store/components/refinement-list"
+import { getCatalogFacetData } from "@lib/data/products"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { CATALOG_BRANCHES } from "@lib/catalog-structure"
 import { COMMERCIAL_PROMISES } from "@lib/door-shop"
 import CatalogProducts from "./catalog-products"
 
-const StoreTemplate = ({
+const StoreTemplate = async ({
   sortBy,
   page,
   branch,
   segment,
-  style,
-  feature,
-  tone,
+  selectedFacets,
   countryCode,
 }: {
   sortBy?: SortOptions
   page?: string
   branch?: string
   segment?: string
-  style?: string
-  feature?: string
-  tone?: string
+  selectedFacets: CatalogFacetMap
   countryCode: string
 }) => {
   const pageNumber = page ? parseInt(page) : 1
   const sort = sortBy || "created_at"
+  const facetData = await getCatalogFacetData({
+    branch,
+    facets: selectedFacets,
+  })
 
   return (
     <div className="content-container py-8" data-testid="category-container">
@@ -46,9 +48,8 @@ const StoreTemplate = ({
             sortBy={sort}
             branch={branch}
             segment={segment}
-            style={style}
-            feature={feature}
-            tone={tone}
+            facets={facetData.facets}
+            selectedFacets={selectedFacets}
           />
         </div>
         <div className="w-full min-w-0">
@@ -57,9 +58,7 @@ const StoreTemplate = ({
             sortBy={sort}
             branch={branch}
             segment={segment}
-            style={style}
-            feature={feature}
-            tone={tone}
+            facetData={facetData}
             countryCode={countryCode}
           />
         </div>
@@ -88,13 +87,13 @@ const StoreTemplate = ({
           Как пользоваться каталогом
         </p>
         <h2 className="mt-4 font-serif text-3xl text-stone-950">
-          Выбирайте бренд, стиль, особенность и оттенок, чтобы быстрее выйти на
-          нужную серию двери.
+          Выбирайте фасеты по бренду, коллекции, отделке и особенностям, чтобы
+          быстрее выйти на нужную серию двери.
         </h2>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-stone-600">
           Каталог собран вокруг входных дверей Ferroni и межкомнатных моделей
-          Мои Двери. Фильтры помогают быстро выделить решения для квартиры,
-          частного дома, современного интерьера или проектов под заказ.
+          Мои Двери. Фасетный фильтр показывает только актуальные параметры из
+          текущих товаров каталога и помогает быстро собрать релевантную выдачу.
         </p>
       </div>
       <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

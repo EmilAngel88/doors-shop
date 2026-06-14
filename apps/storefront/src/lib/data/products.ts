@@ -1,5 +1,10 @@
 "use server"
 
+import {
+  CatalogFacet,
+  CatalogFacetMap,
+  getFacetQueryParams,
+} from "@lib/catalog-filters"
 import { sdk } from "@lib/config"
 import { sortProducts } from "@lib/util/sort-products"
 import { HttpTypes } from "@medusajs/types"
@@ -96,6 +101,37 @@ export const getProductByHandle = async ({
     countryCode,
     queryParams: { handle },
   }).then(({ response }) => response.products[0] || null)
+}
+
+export const getCatalogFacetData = async ({
+  branch,
+  facets,
+}: {
+  branch?: string
+  facets: CatalogFacetMap
+}): Promise<{
+  matching_ids: string[]
+  count: number
+  facets: CatalogFacet[]
+}> => {
+  const headers = {
+    ...(await getAuthHeaders()),
+  }
+
+  const next = {
+    ...(await getCacheOptions("products")),
+  }
+
+  return sdk.client.fetch("/store/custom/catalog", {
+    method: "GET",
+    query: {
+      ...(branch && branch !== "all" ? { branch } : {}),
+      ...getFacetQueryParams(facets),
+    },
+    headers,
+    next,
+    cache: "no-store",
+  })
 }
 
 /**

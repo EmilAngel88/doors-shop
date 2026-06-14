@@ -1,109 +1,63 @@
-import { HttpTypes } from "@medusajs/types"
+export const FACET_QUERY_PREFIX = "facet_"
 
-export const STYLE_FILTERS = [
-  { value: "all", label: "Все стили" },
-  { value: "modern", label: "Современные" },
-  { value: "classic", label: "Классика" },
-  { value: "loft", label: "Loft / Studio" },
-] as const
+export type CatalogFacetValue = {
+  value: string
+  label: string
+  count: number
+  selected: boolean
+}
 
-export const FEATURE_FILTERS = [
-  { value: "all", label: "Все особенности" },
-  { value: "glass", label: "Со стеклом" },
-  { value: "mirror", label: "С зеркалом" },
-  { value: "thermal_break", label: "С терморазрывом" },
-  { value: "custom_size", label: "Под заказ" },
-  { value: "sale", label: "Акция / спецсерия" },
-] as const
+export type CatalogFacet = {
+  key: string
+  label: string
+  type: "text" | "boolean"
+  values: CatalogFacetValue[]
+}
 
-export const TONE_FILTERS = [
-  { value: "all", label: "Все оттенки" },
-  { value: "light", label: "Светлые" },
-  { value: "dark", label: "Тёмные" },
-] as const
+export type CatalogFacetMap = Record<string, string[]>
 
-export type CatalogStyleFilter = (typeof STYLE_FILTERS)[number]["value"]
-export type CatalogFeatureFilter = (typeof FEATURE_FILTERS)[number]["value"]
-export type CatalogToneFilter = (typeof TONE_FILTERS)[number]["value"]
+export const parseFacetSearchParams = (
+  searchParams: Record<string, string | string[] | undefined>
+) => {
+  const facets: CatalogFacetMap = {}
+
+  for (const [key, rawValue] of Object.entries(searchParams)) {
+    if (!key.startsWith(FACET_QUERY_PREFIX)) {
+      continue
+    }
+
+    const facetKey = key.replace(FACET_QUERY_PREFIX, "")
+    const items = (Array.isArray(rawValue) ? rawValue.join(",") : rawValue || "")
+      .split(",")
+      .map((value) => value.trim().toLowerCase())
+      .filter(Boolean)
+
+    if (items.length) {
+      facets[facetKey] = Array.from(new Set(items))
+    }
+  }
+
+  return facets
+}
+
+export const getFacetQueryParams = (facets: CatalogFacetMap) =>
+  Object.fromEntries(
+    Object.entries(facets)
+      .filter(([, values]) => values.length > 0)
+      .map(([key, values]) => [`${FACET_QUERY_PREFIX}${key}`, values.join(",")])
+  )
+
+export const countSelectedFacetValues = (facets: CatalogFacet[]) =>
+  facets.reduce(
+    (total, facet) =>
+      total + facet.values.filter((value) => value.selected).length,
+    0
+  )
 
 const normalize = (value: unknown) => String(value || "").toLowerCase()
 
 const includesAny = (value: string, patterns: string[]) =>
   patterns.some((pattern) => value.includes(pattern))
-
-const isTruthyMetadata = (value: unknown) => {
-  if (typeof value === "boolean") {
-    return value
-  }
-
-  const normalized = normalize(value)
-
-  return ["да", "true", "1", "yes"].includes(normalized)
-}
-
-const getMetadata = (product: HttpTypes.StoreProduct) =>
-  (product.metadata || {}) as Record<string, unknown>
-
-export const matchesLiveCatalogFilters = (
-  product: HttpTypes.StoreProduct,
-  {
-    style = "all",
-    feature = "all",
-    tone = "all",
-  }: {
-    style?: string
-    feature?: string
-    tone?: string
-  }
-) => {
-  const metadata = getMetadata(product)
-  const styleValue = normalize(metadata.style)
-  const colorValue = normalize(metadata.color)
-  const coatingValue = normalize(metadata.coating)
-  const textValue = [styleValue, colorValue, coatingValue].join(" ")
-
-  const matchesStyle =
-    style === "all" ||
-    (style === "modern" && includesAny(styleValue, ["соврем", "modern"])) ||
-    (style === "classic" &&
-      includesAny(styleValue, ["класс", "classic", "неокласс"])) ||
-    (style === "loft" && includesAny(styleValue, ["loft", "studio", "студи"]))
-
-  const matchesFeature =
-    feature === "all" ||
-    (feature === "glass" && !["нет", ""].includes(normalize(metadata.glass))) ||
-    (feature === "mirror" && isTruthyMetadata(metadata.mirror)) ||
-    (feature === "thermal_break" && isTruthyMetadata(metadata.thermal_break)) ||
-    (feature === "custom_size" &&
-      (isTruthyMetadata(metadata.custom_size) ||
-        isTruthyMetadata(metadata.made_to_measure))) ||
-    (feature === "sale" &&
-      (isTruthyMetadata(metadata.sale) ||
-        isTruthyMetadata(metadata.promo) ||
-        isTruthyMetadata(metadata.hit)))
-
-  const matchesTone =
-    tone === "all" ||
-    (tone === "light" &&
-      includesAny(textValue, [
-        "светл",
-        "ясень",
-        "слонов",
-        "молоч",
-        "дуб",
-        "беж",
-      ])) ||
-    (tone === "dark" &&
-      includesAny(textValue, [
-        "графит",
-        "тём",
-        "черн",
-        "сланц",
-        "dark",
-      ]))
-
-  return matchesStyle && matchesFeature && matchesTone
-}
 
 export const matchesShowcaseCatalogFilters = (
   product: {

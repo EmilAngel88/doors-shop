@@ -3,11 +3,8 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useCallback, useState } from "react"
 import { SHOWCASE_SEGMENTS } from "@lib/showcase-catalog"
-import {
-  FEATURE_FILTERS,
-  STYLE_FILTERS,
-  TONE_FILTERS,
-} from "@lib/catalog-filters"
+import type { CatalogFacet, CatalogFacetMap } from "@lib/catalog-filters"
+import { FACET_QUERY_PREFIX } from "@lib/catalog-filters"
 
 import FilterRadioGroup from "@modules/common/components/filter-radio-group"
 import SortProducts, { SortOptions } from "./sort-products"
@@ -17,9 +14,8 @@ type RefinementListProps = {
   sortBy: SortOptions
   branch?: string
   segment?: string
-  style?: string
-  feature?: string
-  tone?: string
+  facets?: CatalogFacet[]
+  selectedFacets?: CatalogFacetMap
   search?: boolean
   'data-testid'?: string
 }
@@ -34,19 +30,20 @@ const RefinementList = ({
   sortBy,
   branch,
   segment,
-  style,
-  feature,
-  tone,
+  facets = [],
+  selectedFacets = {},
   'data-testid': dataTestId,
 }: RefinementListProps) => {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const [isMobileOpen, setIsMobileOpen] = useState(false)
+  const hasFacetMode =
+    facets.length > 0 || Object.keys(selectedFacets).length > 0
 
-  const activeFilterCount = [branch, segment, style, feature, tone].filter(
-    (value) => value && value !== "all"
-  ).length
+  const activeFilterCount =
+    Object.values(selectedFacets).reduce((total, values) => total + values.length, 0) +
+    (branch && branch !== "all" ? 1 : 0)
 
   const createQueryString = useCallback(
     (name: string, value: string) => {
@@ -90,13 +87,35 @@ const RefinementList = ({
     router.push(`${pathname}?${params.toString()}`)
   }
 
-  const setSimpleFilter = (name: string, value: string) => {
+  const toggleFacetValue = (facetKey: string, value: string) => {
+    const params = new URLSearchParams(searchParams)
+    const paramKey = `${FACET_QUERY_PREFIX}${facetKey}`
+    const currentValues = (params.get(paramKey) || "")
+      .split(",")
+      .map((item) => item.trim().toLowerCase())
+      .filter(Boolean)
+
+    const nextValues = currentValues.includes(value)
+      ? currentValues.filter((item) => item !== value)
+      : [...currentValues, value]
+
+    if (nextValues.length) {
+      params.set(paramKey, nextValues.join(","))
+    } else {
+      params.delete(paramKey)
+    }
+
+    params.delete("page")
+    router.push(`${pathname}?${params.toString()}`)
+  }
+
+  const clearFacetFilters = () => {
     const params = new URLSearchParams(searchParams)
 
-    if (value === "all") {
-      params.delete(name)
-    } else {
-      params.set(name, value)
+    for (const key of Array.from(params.keys())) {
+      if (key.startsWith(FACET_QUERY_PREFIX)) {
+        params.delete(key)
+      }
     }
 
     params.delete("page")
@@ -134,7 +153,9 @@ const RefinementList = ({
             Фильтры каталога
           </p>
           <p className="mt-2 text-sm leading-6 text-stone-600">
-            Сузьте подбор по бренду, сценарию, стилю и особенностям двери.
+            {hasFacetMode
+              ? "Сузьте подбор по актуальным параметрам каталога и комбинируйте несколько значений внутри фасета."
+              : "Сузьте подбор по бренду, сценарию, стилю и особенностям двери."}
           </p>
         </div>
         <div className="flex flex-col gap-4">
@@ -144,30 +165,58 @@ const RefinementList = ({
             value={branch || "all"}
             handleChange={setBranch}
           />
-          <FilterRadioGroup
-            title="Сценарий"
-            items={[...SHOWCASE_SEGMENTS]}
-            value={segment || "all"}
-            handleChange={setSegment}
-          />
-          <FilterRadioGroup
-            title="Стиль"
-            items={[...STYLE_FILTERS]}
-            value={style || "all"}
-            handleChange={(value) => setSimpleFilter("style", value)}
-          />
-          <FilterRadioGroup
-            title="Особенность"
-            items={[...FEATURE_FILTERS]}
-            value={feature || "all"}
-            handleChange={(value) => setSimpleFilter("feature", value)}
-          />
-          <FilterRadioGroup
-            title="Оттенок"
-            items={[...TONE_FILTERS]}
-            value={tone || "all"}
-            handleChange={(value) => setSimpleFilter("tone", value)}
-          />
+          {!hasFacetMode && (
+            <FilterRadioGroup
+              title="Сценарий"
+              items={[...SHOWCASE_SEGMENTS]}
+              value={segment || "all"}
+              handleChange={setSegment}
+            />
+          )}
+          {hasFacetMode &&
+            facets.map((facet) => (
+              <div
+                key={facet.key}
+                className="rounded-[24px] border border-[var(--door-line)] bg-white/90 p-4 shadow-[0_16px_36px_rgba(57,35,23,0.06)]"
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <p className="text-xs uppercase tracking-[0.18em] text-[var(--door-muted)]">
+                    {facet.label}
+                  </p>
+                  <span className="rounded-full bg-[var(--door-surface)] px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-stone-700">
+                    {facet.values.length}
+                  </span>
+                </div>
+                <div className="mt-4 grid gap-2">
+                  {facet.values.map((item) => (
+                    <button
+                      key={`${facet.key}:${item.value}`}
+                      type="button"
+                      onClick={() => toggleFacetValue(facet.key, item.value)}
+                      className={`flex items-center justify-between gap-4 rounded-2xl border px-4 py-3 text-left text-sm transition-colors ${
+                        item.selected
+                          ? "border-[var(--door-accent)] bg-[var(--door-accent-soft)] text-[var(--door-ink)]"
+                          : "border-[var(--door-line)] bg-[var(--door-surface)] text-stone-700 hover:border-[var(--door-accent)] hover:bg-white"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <span className="text-xs font-medium uppercase tracking-[0.12em] text-stone-500">
+                        {item.count}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          {hasFacetMode && activeFilterCount > 0 && (
+            <button
+              type="button"
+              onClick={clearFacetFilters}
+              className="rounded-full border border-[var(--door-line)] bg-white px-4 py-3 text-sm font-medium text-stone-900 transition-colors hover:border-[var(--door-accent)]"
+            >
+              Сбросить фасеты
+            </button>
+          )}
           <SortProducts
             sortBy={sortBy}
             setQueryParams={setQueryParams}
